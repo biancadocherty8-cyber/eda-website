@@ -269,7 +269,7 @@ footer a{color:rgba(244,236,220,.75)}
       (function(){
         var KID='RqySRe', LIST='XgEAAe';
         var f=document.getElementById('wlForm'), em=document.getElementById('wlEmail'), nm=document.getElementById('wlName'), b=document.getElementById('wlBtn'), m=document.getElementById('wlMsg');
-        function msg(t,ok){m.textContent=t;m.className='wl-msg show '+(ok?'ok':'err');}
+        function msg(t,ok){m.textContent=t;m.className='wl-msg show '+(ok?'ok':'err');}function fail(){var mail='mailto:info@exceptionaldentalacademy.com?subject='+encodeURIComponent('2027 waitlist: Exceptional Porcelain Veneers')+'&body='+encodeURIComponent('Please add me to the 2027 waitlist.')+'%0D%0A%0D%0A'+encodeURIComponent('Name: '+nm.value.trim())+'%0D%0A'+encodeURIComponent('Email: '+em.value.trim());m.innerHTML='We could not add you automatically. This is usually a browser privacy extension blocking our signup. '+'<a href="'+mail+'" style="color:#f4ecdc;text-decoration:underline">Email us instead</a>'+' and we will add you by hand.';m.className='wl-msg show err';}
         f.addEventListener('submit',function(e){
           e.preventDefault();
           if(!/.+@.+\..+/.test(em.value.trim())){msg('Please enter a valid email.',false);return;}
@@ -283,8 +283,8 @@ footer a{color:rgba(244,236,220,.75)}
             if(r.ok||r.status===202){
               if(window.fbq){fbq('track','Lead',{content_name:'EPV 2027 Waitlist'});}
               f.style.display='none'; msg("You're on the list. We'll email you the moment 2027 dates open.",true);
-            } else { b.disabled=false; b.textContent=old; msg('Something went wrong. Please try again.',false); }
-          }).catch(function(){ b.disabled=false; b.textContent=old; msg('Something went wrong. Please try again.',false); });
+            } else { b.disabled=false; b.textContent=old; fail(); }
+          }).catch(function(){ b.disabled=false; b.textContent=old; fail(); });
         });
       })();
       </script>
