@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" data-pal="logo1" data-corners="curved">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,7 @@
 <meta name="description" content="Hands-on clinical masterclasses for Australian dentists. Composite veneers, porcelain veneers, full-mouth aesthetic rehabilitation. Founded by Dr. Aodhan Docherty and Dr. Kamran Ashraf.">
 <link rel="canonical" href="https://www.exceptionaldentalacademy.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0B2345">
+<meta name="theme-color" content="#F3EEE8">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img-d7ea579f38.jpg">
@@ -45,16 +45,16 @@
 </template>
 <style>
 :root {
-  --navy: #0B2345;
-  --navy-deep: #07182F;
-  --navy-soft: #16335C;
-  --gold: #0B2345;
-  --gold-soft: #16335C;
+  --navy: initial;
+  --navy-deep: initial;
+  --navy-soft: initial;
+  --gold: var(--navy);
+  --gold-soft: var(--navy-soft);
   --cream: #F4ECDC;
   --paper: #F4F0E6;
   --bone: #ECE6D7;
   --btn-fg: #F4ECDC;
-  --btn-bg: #0B2345;
+  --btn-bg: var(--navy);
   --ink: #0E1626;
   --ink-soft: #4A4640;
   --ink-faded: #888278;
@@ -70,7 +70,7 @@
 nav, .hero, .urgency-strip, .results, .final-cta, footer, .mobile-cta-bar, .video-tile, .featured-img-cap {
   --gold: #E3DCC9;
   --gold-soft: #EFEADB;
-  --btn-fg: #0B2345;
+  --btn-fg: var(--navy);
   --btn-bg: #F4ECDC;
 }
 
@@ -97,13 +97,13 @@ image-slot {
   width: 100%;
   height: 100%;
   background: linear-gradient(135deg, #1a2d52, #0a1932);
-  color: rgba(244, 236, 220, 0.92);
+  color: rgba(var(--on-rgb), 0.92);
 }
 
 /* ============ NAV ============ */
 nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(10, 25, 50, 0.94);
+  background: rgba(var(--navy-rgb), 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--rule);
@@ -133,7 +133,7 @@ nav {
 .nav-links { display: flex; gap: 30px; align-items: center; }
 .nav-links a {
   font-size: 14px;
-  color: rgba(244,236,220,0.78);
+  color: rgba(var(--on-rgb),0.78);
   font-weight: 500;
   transition: color 0.2s;
 }
@@ -214,7 +214,7 @@ h1.hero-h em {
 .hero-sub {
   font-size: 18px;
   line-height: 1.6;
-  color: rgba(244, 236, 220, 0.78);
+  color: rgba(var(--on-rgb), 0.78);
   max-width: 540px;
   margin-bottom: 32px;
   font-weight: 400;
@@ -237,7 +237,7 @@ h1.hero-h em {
 .btn-ghost {
   background: transparent;
   color: var(--cream);
-  border-color: rgba(244,236,220,0.28);
+  border-color: rgba(var(--on-rgb),0.28);
 }
 .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 .btn-dark { background: var(--navy); color: var(--cream); }
@@ -257,7 +257,7 @@ h1.hero-h em {
 .hero-trust .avatars image-slot:first-child { margin-left: 0; }
 .hero-trust .trust-text {
   font-size: 13px;
-  color: rgba(244,236,220,0.7);
+  color: rgba(var(--on-rgb),0.7);
   line-height: 1.35;
 }
 .hero-trust .trust-text strong { color: var(--cream); font-weight: 700; }
@@ -335,7 +335,7 @@ h1.hero-h em {
   animation: scroll 40s linear infinite;
   font-family: var(--sans);
   font-size: 13px;
-  color: rgba(244,236,220,0.65);
+  color: rgba(var(--on-rgb),0.65);
   letter-spacing: 0.02em;
   font-weight: 500;
 }
@@ -504,7 +504,7 @@ section {
 }
 .date-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 40px rgba(10, 25, 50, 0.1);
+  box-shadow: 0 18px 40px rgba(var(--navy-rgb), 0.1);
   border-color: var(--gold-soft);
 }
 .date-card-img {
@@ -524,8 +524,8 @@ section {
   z-index: 2;
 }
 .badge-fast { background: rgba(194,57,63,0.95); color: white; }
-.badge-open { background: rgba(10,25,50,0.85); color: var(--cream); }
-.badge-tba { background: rgba(11,35,69,0.9); color: var(--cream); }
+.badge-open { background: rgba(var(--navy-rgb),0.85); color: var(--cream); }
+.badge-tba { background: rgba(var(--navy-rgb),0.9); color: var(--cream); }
 .date-card-city {
   position: absolute;
   bottom: 12px; left: 12px;
@@ -577,7 +577,7 @@ section {
 .cohort-tier-label{font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 18px;}
 .cohort-banners{display:flex;flex-direction:column;gap:16px;margin-bottom:56px;}
 .cohort-banner{display:flex;align-items:stretch;background:var(--bone);border:1px solid var(--rule-dark);border-radius:8px;overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s;}
-.cohort-banner:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(10,25,50,.1);border-color:var(--gold-soft);}
+.cohort-banner:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(var(--navy-rgb),.1);border-color:var(--gold-soft);}
 .cohort-banner-img{position:relative;width:230px;min-width:230px;height:124px;flex-shrink:0;overflow:hidden;background:var(--navy);}
 .cohort-banner-img image-slot{display:block;width:100%;height:100%;}
 .cohort-banner-img img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -598,9 +598,9 @@ section {
 
 .cohort-pill{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:7px 14px;border-radius:999px;white-space:nowrap;}
 .pill-fast{background:rgba(194,57,63,.12);color:#C2393F;}
-.pill-open{background:rgba(10,25,50,.07);color:var(--ink-soft);}
+.pill-open{background:rgba(var(--navy-rgb),.07);color:var(--ink-soft);}
 .pill-wait{background:rgba(176,141,87,.18);color:#94733b;}
-.pill-sold{background:rgba(10,25,50,.06);color:var(--ink-faded);}
+.pill-sold{background:rgba(var(--navy-rgb),.06);color:var(--ink-faded);}
 .cohort-btn{font-size:13.5px;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:11px 26px;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s,border-color .2s;display:inline-block;}
 .cohort-btn:hover,.cohort-banner:hover .cohort-btn{background:var(--navy);color:var(--gold);border-color:var(--navy);}
 
@@ -742,7 +742,7 @@ section {
 }
 .course-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 22px 50px rgba(10, 25, 50, 0.1);
+  box-shadow: 0 22px 50px rgba(var(--navy-rgb), 0.1);
   border-color: var(--gold-soft);
 }
 .course-card.coming-soon { opacity: 0.85; }
@@ -763,8 +763,8 @@ section {
   z-index: 2;
 }
 .tag-fast { background: rgba(194,57,63,0.95); color: white; }
-.tag-new { background: rgba(11,35,69,0.9); color: var(--cream); }
-.tag-soon { background: rgba(10,25,50,0.85); color: var(--cream); }
+.tag-new { background: rgba(var(--navy-rgb),0.9); color: var(--cream); }
+.tag-soon { background: rgba(var(--navy-rgb),0.85); color: var(--cream); }
 .tag-sold { background: rgba(74,70,64,0.6); color: var(--cream); }
 .course-card-body {
   padding: 24px 24px 26px;
@@ -816,7 +816,7 @@ section {
 }
 .results .section-h { color: var(--cream); }
 .results .section-eyebrow { color: var(--gold); }
-.results .section-lede { color: rgba(244,236,220,0.7); }
+.results .section-lede { color: rgba(var(--on-rgb),0.7); }
 .results-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -873,7 +873,7 @@ section {
 }
 .case-meta {
   font-size: 12.5px;
-  color: rgba(244,236,220,0.55);
+  color: rgba(var(--on-rgb),0.55);
   font-weight: 500;
 }
 .case-meta strong { color: var(--gold); font-weight: 600; }
@@ -1017,7 +1017,7 @@ section {
 }
 .video-tile:hover {
   transform: translateY(-3px);
-  box-shadow: 0 22px 50px rgba(10, 25, 50, 0.18);
+  box-shadow: 0 22px 50px rgba(var(--navy-rgb), 0.18);
 }
 .video-tile-overlay {
   position: absolute; inset: 0;
@@ -1056,7 +1056,7 @@ section {
   color: var(--navy);
   display: flex; align-items: center; justify-content: center;
   z-index: 3;
-  box-shadow: 0 12px 30px rgba(11, 35, 69, 0.35);
+  box-shadow: 0 12px 30px rgba(var(--navy-rgb), 0.35);
   transition: transform 0.3s, background 0.3s;
 }
 .video-tile:hover .play-btn {
@@ -1229,7 +1229,7 @@ section {
   color: var(--gold);
 }
 .final-cta p {
-  color: rgba(244,236,220,0.78);
+  color: rgba(var(--on-rgb),0.78);
   font-size: 17px;
   margin-bottom: 36px;
   font-weight: 400;
@@ -1239,7 +1239,7 @@ section {
 /* ============ FOOTER ============ */
 footer {
   background: var(--navy-deep);
-  color: rgba(244,236,220,0.6);
+  color: rgba(var(--on-rgb),0.6);
   padding: 72px 32px 36px;
   border-top: 1px solid var(--rule);
 }
@@ -1282,7 +1282,7 @@ footer {
   display: block;
   font-size: 14px;
   padding: 5px 0;
-  color: rgba(244,236,220,0.62);
+  color: rgba(var(--on-rgb),0.62);
   transition: color 0.2s;
   font-weight: 400;
 }
@@ -1293,7 +1293,7 @@ footer {
   border-top: 1px solid var(--rule);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
   font-size: 12.5px;
-  color: rgba(244,236,220,0.4);
+  color: rgba(var(--on-rgb),0.4);
 }
 
 /* ============ MOBILE STICKY BAR ============ */
@@ -1398,19 +1398,19 @@ footer {
 .nav-dropdown{position:relative;display:inline-block}
 .nav-dd-toggle{display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;margin:0;cursor:pointer;
   font-family:inherit;font-size:14px;font-weight:500;line-height:inherit;
-  color:rgba(244,236,220,0.78);transition:color .2s}
+  color:rgba(var(--on-rgb),0.78);transition:color .2s}
 .nav-dd-toggle:hover,.nav-dropdown.open .nav-dd-toggle,.nav-dd-toggle:focus-visible{color:#F4ECDC}
 .nav-dd-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
 .nav-dropdown.open .nav-dd-toggle svg{transform:rotate(180deg)}
 .nav-dd-menu{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);
-  min-width:266px;background:#fff;border:1px solid rgba(11,35,69,.12);border-radius:10px;
+  min-width:266px;background:#fff;border:1px solid rgba(var(--navy-rgb),.12);border-radius:10px;
   box-shadow:0 24px 60px rgba(7,24,47,.22);padding:8px;display:flex;flex-direction:column;
   opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;z-index:200}
 .nav-dropdown.open .nav-dd-menu,.nav-dropdown:hover .nav-dd-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
 .nav-dd-menu a{display:block;padding:10px 14px;border-radius:7px;font-size:14.5px;font-weight:600;
-  color:#0B2345;text-decoration:none;white-space:nowrap;line-height:1.3}
-.nav-dd-menu a:hover,.nav-dd-menu a:focus-visible{background:#F4ECDC;color:#0B2345}
-.nav-dd-menu .nav-dd-all{margin-top:6px;padding-top:12px;border-top:1px solid rgba(11,35,69,.1);
+  color:var(--navy);text-decoration:none;white-space:nowrap;line-height:1.3}
+.nav-dd-menu a:hover,.nav-dd-menu a:focus-visible{background:#F4ECDC;color:var(--navy)}
+.nav-dd-menu .nav-dd-all{margin-top:6px;padding-top:12px;border-top:1px solid rgba(var(--navy-rgb),.1);
   font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#96742c;border-radius:0}
 .nav-dd-menu .nav-dd-all:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){ .nav-dropdown{display:none} }
@@ -1442,7 +1442,7 @@ document.addEventListener('DOMContentLoaded',function(){
   /* the links become a drop-down panel under the bar */
   nav .nav-links{position:absolute;top:100%;left:0;right:0;
     flex-direction:column;align-items:stretch;gap:0;
-    background:#0B2345;border-top:1px solid rgba(244,236,220,.14);
+    background:var(--navy);border-top:1px solid rgba(var(--on-rgb),.14);
     box-shadow:0 24px 50px rgba(5,14,30,.45);
     padding:6px 0 14px;margin:0;
     max-height:calc(100vh - 100%);overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -1451,24 +1451,24 @@ document.addEventListener('DOMContentLoaded',function(){
 
   nav.nav-open .nav-links a:not(.nav-cta){display:flex;align-items:center;
     min-height:48px;padding:0 22px;font-size:16px;color:#F4ECDC;
-    border-bottom:1px solid rgba(244,236,220,.08)}
-  nav.nav-open .nav-links a:not(.nav-cta):active{background:rgba(244,236,220,.08)}
+    border-bottom:1px solid rgba(var(--on-rgb),.08)}
+  nav.nav-open .nav-links a:not(.nav-cta):active{background:rgba(var(--on-rgb),.08)}
 
   /* courses list sits open inside the panel, no hover needed */
   nav.nav-open .nav-dropdown{display:block;position:static}
   nav.nav-open .nav-dd-toggle{display:flex;width:100%;min-height:48px;padding:0 22px;
     font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-    color:#D4AE5C;border-bottom:1px solid rgba(244,236,220,.08)}
+    color:#D4AE5C;border-bottom:1px solid rgba(var(--on-rgb),.08)}
   nav.nav-open .nav-dd-toggle svg{display:none}
   nav.nav-open .nav-dd-menu{position:static;transform:none;opacity:1;visibility:visible;
     min-width:0;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0}
   nav.nav-open .nav-links .nav-dd-menu a:not(.nav-cta){min-height:46px;padding:0 22px 0 34px;
     font-size:15px;font-weight:500;text-transform:none;letter-spacing:normal;
-    color:rgba(244,236,220,.82);background:transparent;border-bottom:1px solid rgba(244,236,220,.06)}
-  nav.nav-open .nav-links .nav-dd-menu a:not(.nav-cta):active{background:rgba(244,236,220,.08)}
+    color:rgba(var(--on-rgb),.82);background:transparent;border-bottom:1px solid rgba(var(--on-rgb),.06)}
+  nav.nav-open .nav-links .nav-dd-menu a:not(.nav-cta):active{background:rgba(var(--on-rgb),.08)}
   nav.nav-open .nav-links .nav-dd-menu a.nav-dd-all{font-size:13.5px;font-weight:600;
-    text-transform:none;letter-spacing:normal;color:rgba(244,236,220,.6);
-    border-bottom:1px solid rgba(244,236,220,.08)}
+    text-transform:none;letter-spacing:normal;color:rgba(var(--on-rgb),.6);
+    border-bottom:1px solid rgba(var(--on-rgb),.08)}
 
   /* Book a Seat stays in the bar, and repeats at the foot of the panel */
   nav.nav-open .nav-links .nav-cta{margin:14px 22px 0;justify-content:center;
@@ -1485,18 +1485,18 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <style>
 /* ===== compact 2027 waitlist strip ===== */
-.wlt{background:#0B2345;border-top:1px solid rgba(212,174,92,.3);border-bottom:1px solid rgba(212,174,92,.3);padding:0;margin:0}
+.wlt{background:var(--navy);border-top:1px solid rgba(212,174,92,.3);border-bottom:1px solid rgba(212,174,92,.3);padding:0;margin:0}
 .wlt-in{max-width:1100px;margin:0 auto;padding:26px 22px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .wlt-copy{flex:1 1 300px;min-width:0}
 .wlt-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D4AE5C;margin-bottom:5px}
 .wlt-copy strong{display:block;font-size:17px;font-weight:700;color:#fff;line-height:1.25;letter-spacing:-.01em}
-.wlt-copy span{display:block;font-size:13.5px;color:rgba(244,236,220,.72);margin-top:4px}
+.wlt-copy span{display:block;font-size:13.5px;color:rgba(var(--on-rgb),.72);margin-top:4px}
 .wlt-form{flex:1 1 420px;display:flex;gap:9px;flex-wrap:wrap;min-width:0}
 .wlt-form input{flex:1 1 150px;min-width:0;padding:12px 13px;border:1px solid rgba(255,255,255,.2);border-radius:6px;
   font-family:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.07)}
-.wlt-form input::placeholder{color:rgba(244,236,220,.55)}
+.wlt-form input::placeholder{color:rgba(var(--on-rgb),.55)}
 .wlt-form input:focus{outline:2px solid #D4AE5C;outline-offset:-1px;background:rgba(255,255,255,.11)}
-.wlt-form button{flex:0 0 auto;min-height:46px;background:#D4AE5C;color:#0B2345;font-family:inherit;font-weight:800;
+.wlt-form button{flex:0 0 auto;min-height:46px;background:#D4AE5C;color:var(--navy);font-family:inherit;font-weight:800;
   font-size:15px;padding:0 22px;border:0;border-radius:6px;cursor:pointer;transition:background .15s}
 .wlt-form button:hover{background:#c39a44}
 .wlt-form button:disabled{opacity:.6;cursor:default}
@@ -1510,8 +1510,598 @@ document.addEventListener('DOMContentLoaded',function(){
   .wlt-form button{flex:1 1 100%;min-height:48px}
 }
 </style>
+
+<style>
+/* ======================================================================
+   Homepage refresh, December 2026
+   ====================================================================== */
+
+/* --- static announcement line (replaces the marquee ticker) --- */
+.cal-strip{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  background:var(--navy-deep);color:rgba(var(--on-rgb),.72);text-decoration:none;
+  padding:15px 22px;font-size:14px;line-height:1.35;border-top:1px solid var(--rule);text-align:center;
+  transition:background .2s}
+.cal-strip:hover{background:var(--navy-soft)}
+.cal-strip strong{color:var(--cream);font-weight:700}
+.cal-strip em{font-style:normal;font-weight:700;color:var(--cream);border-bottom:1px solid rgba(var(--on-rgb),.4);padding-bottom:1px}
+.cal-strip-dot{width:7px;height:7px;border-radius:50%;background:#7FD6A1;box-shadow:0 0 0 4px rgba(127,214,161,.16);flex:0 0 auto}
+
+/* --- 2027 calendar --- */
+.cal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 40px;flex-wrap:wrap;margin-bottom:34px}
+.cal-head .section-h{margin-bottom:14px}
+.cal-head .section-lede{margin:0;max-width:600px}
+.cal-note{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--ink);
+  padding:10px 16px 10px 12px;border:1px solid var(--rule-dark);border-radius:999px;background:var(--bone);white-space:nowrap}
+.cal-note svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.cal-filters{display:flex;flex-direction:column;gap:10px;padding:18px 0;border-top:1px solid var(--rule-dark);border-bottom:2px solid var(--ink)}
+.cal-frow{display:flex;align-items:center;gap:14px;min-width:0}
+.cal-flabel{flex:0 0 58px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faded)}
+.cal-chips{display:flex;gap:7px;flex-wrap:wrap;min-width:0}
+.cal-chip{font-family:inherit;font-size:13px;font-weight:600;line-height:1;color:var(--ink-soft);background:transparent;
+  border:1px solid var(--rule-dark);border-radius:999px;padding:0 15px;min-height:36px;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s,border-color .15s}
+.cal-chip:hover{border-color:var(--ink);color:var(--ink)}
+.cal-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.cal-chip:focus-visible,.cal-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.cal-count{margin-left:auto;font-size:13px;font-weight:600;color:var(--ink-faded);white-space:nowrap}
+
+.cal-list{list-style:none;margin:0;padding:0}
+.cal-row{display:grid;grid-template-columns:150px minmax(0,1fr) 140px 190px;align-items:center;gap:24px;
+  padding:17px 8px;border-bottom:1px solid var(--rule-dark);transition:background .15s}
+.cal-row[hidden]{display:none}
+.cal-row:hover{background:rgba(var(--navy-rgb),.035)}
+.cal-date b{display:block;font-size:21px;font-weight:700;letter-spacing:-.025em;color:var(--ink);line-height:1.1;white-space:nowrap}
+.cal-date span{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faded);margin-top:5px}
+.cal-course{min-width:0}
+.cal-course a,.cal-plain{font-size:17px;font-weight:700;letter-spacing:-.012em;color:var(--ink);text-decoration:none;line-height:1.25}
+.cal-course a:hover{text-decoration:underline;text-underline-offset:3px}
+.cal-course small{display:block;font-size:13px;font-weight:500;color:var(--ink-soft);margin-top:3px}
+.cal-m{display:none}
+.cal-tag{display:inline-block;vertical-align:2px;margin-left:10px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:rgba(var(--navy-rgb),.07);color:var(--ink-soft);white-space:nowrap}
+.cal-tag-live{background:rgba(31,122,77,.13);color:#1F6B45}
+.cal-city{font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:9px}
+.cal-city::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--navy);opacity:.55;flex:0 0 auto}
+.cal-cta{display:flex;justify-content:flex-end}
+.cal-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 20px;
+  font-size:13.5px;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;
+  text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.cal-btn::after{content:'→';font-size:15px;line-height:1}
+.cal-btn:hover{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.cal-btn-solid{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.cal-btn-solid:hover{background:var(--navy-soft);border-color:var(--navy-soft)}
+.cal-empty{padding:34px 8px;font-size:15px;color:var(--ink-soft);border-bottom:1px solid var(--rule-dark)}
+.cal-more{display:block;width:100%;margin-top:18px;min-height:48px;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);
+  background:transparent;border:1.5px solid var(--ink);border-radius:999px;cursor:pointer}
+.cal-more[hidden]{display:none}
+.cal-empty button{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:0;cursor:pointer;margin-left:6px}
+
+/* --- waitlist strip: one button style across the site, chosen-date chip --- */
+.wlt{border-top-color:rgba(var(--on-rgb),.12);border-bottom-color:rgba(var(--on-rgb),.12);scroll-margin-top:84px}
+.wlt-in{padding:34px 22px}
+.wlt-eyebrow{color:#E3DCC9}
+.wlt-form input:focus{outline-color:#F4ECDC}
+.wlt-form button{background:#F4ECDC;border-radius:999px;font-weight:700;font-size:14px;padding:0 24px;transition:background .15s,transform .15s}
+.wlt-form button:hover{background:#fff;transform:translateY(-1px)}
+.wlt-form input{border-radius:999px;padding:12px 18px}
+.wlt-interest{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:8px 8px 8px 14px;
+  border:1px solid rgba(var(--on-rgb),.28);border-radius:10px;font-size:13px;color:rgba(var(--on-rgb),.75);line-height:1.35}
+.wlt-interest[hidden]{display:none}
+.wlt-interest span{display:inline;margin:0;font-size:13px}
+.wlt-interest b{color:#fff;font-weight:700}
+.wlt-interest button{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:rgba(var(--on-rgb),.14);color:#F4ECDC;
+  font-size:17px;line-height:1;cursor:pointer;padding:0}
+.wlt-interest button:hover{background:rgba(var(--on-rgb),.26)}
+
+/* --- course grid --- */
+.course-card-body h3 em{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:18px;letter-spacing:-.005em;margin-top:2px}
+.course-card-next{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--ink);margin:-4px 0 16px}
+.course-card-next span{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faded)}
+.course-card-next i{font-style:normal;font-weight:500;color:var(--ink-faded)}
+.courses-soon{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--rule-dark);font-size:14.5px;color:var(--ink-soft);line-height:1.55}
+.courses-soon span{display:inline-block;margin-right:10px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+
+/* --- FAQ answers are always open, so the "+" promised an interaction that did not exist --- */
+.faq-q::after{display:none}
+
+/* --- closing block: CTA, newsletter and footer read as one dark piece, not three --- */
+.final-cta{min-height:0;background:radial-gradient(70% 90% at 50% 0%,rgba(227,220,201,.09) 0%,transparent 62%),var(--navy)}
+.final-cta-bg{display:none}
+.final-cta-inner{padding:104px 32px 96px}
+section.eda-subscribe{background:var(--navy-deep);padding:68px 24px 72px}
+footer{border-top-color:rgba(var(--on-rgb),.08)}
+
+/* --- hero: no empty band between the photos and the announcement line --- */
+@media (min-width:861px){ .hero{padding-bottom:30px} }
+
+@media (max-width:980px){
+  .cal-row{grid-template-columns:128px minmax(0,1fr) 112px auto;gap:18px}
+}
+@media (max-width:760px){
+  .cal-strip{font-size:13px;padding:13px 18px;gap:6px 9px}
+  .cal-strip-sub{display:none}
+  .cal-head{margin-bottom:24px}
+  .cal-note{white-space:normal;font-size:13px}
+  .cal-filters{padding:14px 0;gap:8px}
+  .cal-frow{gap:10px}
+  .cal-flabel{flex-basis:48px;font-size:10px}
+  /* chips scroll sideways instead of stacking three rows deep */
+  .cal-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 22px 2px 0;margin-right:-22px}
+  .cal-chips::-webkit-scrollbar{display:none}
+  .cal-chip{min-height:40px;flex:0 0 auto}
+  .cal-count{display:none}
+  .cal-row{grid-template-columns:86px minmax(0,1fr) 44px;gap:12px;padding:15px 0}
+  .cal-date b{font-size:16px}
+  .cal-date span{font-size:9.5px;letter-spacing:.08em;margin-top:4px}
+  .cal-course a,.cal-plain{font-size:15.5px}
+  .cal-course small{font-size:12.5px}
+  .cal-m{display:inline;font-weight:700;color:var(--ink)}
+  .cal-city{display:none}
+  .cal-tag{display:table;margin:5px 0 0}
+  /* one 44px arrow target per row; the label stays for screen readers */
+  .cal-btn{width:44px;height:44px;min-height:44px;padding:0;gap:0}
+  .cal-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cal-btn::after{font-size:17px}
+  .wlt-in{padding:26px 20px}
+  .final-cta-inner{padding:76px 22px 70px}
+  section.eda-subscribe{padding:52px 22px 56px}
+
+  /* trust stats: a tidy two-by-two instead of four stacked rows */
+  .trust-bar-inner{gap:20px}
+  .trust-bar-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;width:100%}
+  .trust-stat{flex-direction:column;align-items:flex-start;gap:2px}
+
+  /* hero: both buttons on one line, and a shorter collage so content starts sooner */
+  .hero-ctas{flex-wrap:nowrap}
+  .hero-ctas a{flex:1 1 0;justify-content:center;padding:14px 12px;white-space:nowrap;font-size:13.5px}
+  .hero-photo-wrap{min-height:340px;padding-bottom:40px}
+}
+</style>
+
+<style>
+/* ======================================================================
+   Editorial skin, December 2026
+   ====================================================================== */
+:root{ --display:'Cormorant Garamond','Times New Roman',serif; --deep:initial; }
+.trust-bar,.wlt,.cal-strip{ --gold:#E3DCC9; --gold-soft:#EFEADB; --btn-fg:var(--navy); --btn-bg:#F4ECDC; }
+
+/* Cormorant defaults to old-style figures, which turn "101" and "2027" into lowercase-looking numerals. */
+body{font-variant-numeric:lining-nums}
+section{padding:112px 40px}
+.container{max-width:1280px}
+
+/* ---------- type ---------- */
+h1.hero-h{font-family:var(--display);font-weight:500;font-size:clamp(3.2rem,5.2vw,4.75rem);line-height:1;letter-spacing:-.024em;margin-bottom:30px}
+h1.hero-h,.section-h,.featured-body h2,.final-cta h2,.eda-sub-h,.wlt-copy strong,.quote-text,.faq-q{text-wrap:balance}
+h1.hero-h em{font-weight:500;letter-spacing:-.02em}
+.section-h,.featured-body h2,.final-cta h2{font-family:var(--display);font-weight:500;font-size:clamp(2.6rem,4.6vw,4.1rem);
+  line-height:1.01;letter-spacing:-.02em;font-variant-numeric:lining-nums;margin-bottom:22px}
+.section-h em,.featured-body h2 em,.final-cta h2 em{font-weight:500;letter-spacing:-.016em}
+.featured-body h2{font-size:clamp(2.3rem,3.6vw,3.2rem);margin:0 0 22px}
+.final-cta h2{font-size:clamp(2.9rem,5.6vw,5rem);margin-bottom:26px}
+.section-lede{font-size:17.5px;line-height:1.66}
+.section-head-row{margin-bottom:64px;align-items:flex-end}
+
+/* numbered section labels */
+body{counter-reset:sec}
+.section-eyebrow,.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:600}
+.section-eyebrow{counter-increment:sec;gap:14px;margin-bottom:24px;align-items:baseline}
+.section-eyebrow::before{content:counter(sec,decimal-leading-zero);width:auto;height:auto;background:none;
+  font-family:var(--display);font-style:italic;font-weight:500;font-size:20px;letter-spacing:0;line-height:1;opacity:.7;
+  font-variant-numeric:lining-nums}
+
+/* ---------- controls: squared, tracked caps ---------- */
+.btn-gold,.btn-ghost,.btn-dark{border-radius:2px;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;font-weight:700;padding:19px 28px;gap:14px}
+.btn-gold:hover,.btn-dark:hover{transform:none}
+.btn-gold span,.btn-dark span{display:inline-block;transition:transform .25s}
+.btn-gold:hover span,.btn-dark:hover span{transform:translateX(5px)}
+.all-link{text-transform:uppercase;letter-spacing:.14em;font-size:11.5px}
+
+/* ---------- announcement bar + nav ---------- */
+.cal-strip{border-top:0;padding:10px 20px;font-size:12.5px;letter-spacing:.02em;background:var(--navy-x)}
+.cal-strip em{border-bottom-color:rgba(var(--on-rgb),.35)}
+nav{background:rgba(var(--deep-rgb),.92)}
+.nav-inner{max-width:1280px;padding:17px 40px}
+.brand{font-family:var(--display);font-weight:500;font-size:21px;letter-spacing:.004em}
+.nav-cta{border-radius:2px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;padding:13px 20px}
+.nav-cta:hover{transform:none}
+@media (min-width:861px){
+  .nav-links{gap:34px}
+  .nav-links > a:not(.nav-cta),.nav-dd-toggle{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+}
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(85% 75% at 88% 0%,var(--glow) 0%,rgba(20,53,106,0) 62%),linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%)}
+.hero::before{display:none}
+.hero-grid{max-width:1280px;gap:64px;grid-template-columns:1.12fr .88fr}
+.hero-sub{font-size:19px;line-height:1.55;max-width:440px;color:rgba(var(--on-rgb),.74);margin-bottom:40px}
+.hero-ctas{margin-bottom:52px}
+.hero-photo-wrap{gap:12px}
+.hero-photo-main,.hero-photo-sm-1,.hero-photo-sm-2{border-radius:2px}
+.hero-photo-tag{left:0;right:0;bottom:0;padding:54px 18px 16px;border-radius:0;background:linear-gradient(rgba(6,16,36,0),rgba(6,16,36,.86));
+  backdrop-filter:none;-webkit-backdrop-filter:none;font-size:10px;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
+@media (min-width:861px){
+  .hero{padding-top:56px;padding-bottom:96px}
+  .hero-photo-wrap{min-height:560px}
+  .hero-photo-sm-1,.hero-photo-sm-2{transform:translateY(44px)}   /* staggered columns */
+}
+
+/* ---------- proof row: part of the hero, not a separate beige band ---------- */
+.trust-bar{background:var(--deep);border-bottom:0;border-top:1px solid rgba(var(--on-rgb),.1);padding:0 40px}
+.trust-bar-inner{max-width:1280px;gap:0;align-items:stretch;flex-wrap:nowrap}
+.trust-bar-label{flex:0 0 24%;display:flex;align-items:center;font-size:10.5px;letter-spacing:.2em;line-height:1.8;color:rgba(var(--on-rgb),.5);padding-right:28px}
+.trust-bar-stats{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust-stat{flex-direction:column;align-items:flex-start;gap:8px;padding:34px 0 34px 30px;border-left:1px solid rgba(var(--on-rgb),.1)}
+.trust-stat-num{font-family:var(--display);font-weight:500;font-size:50px;line-height:.9;letter-spacing:-.015em;color:var(--cream);font-variant-numeric:lining-nums}
+.trust-stat-num em{font-style:normal;font-size:.62em;vertical-align:.32em;margin-left:2px}
+.trust-stat-label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--on-rgb),.56);font-weight:600}
+
+/* ---------- calendar ---------- */
+.cal-head{margin-bottom:44px}
+.cal-note{border:0;background:none;padding:0;border-radius:0;font-size:13px;color:var(--ink-soft)}
+.cal-filters{border-bottom:1px solid var(--ink);padding:20px 0}
+.cal-flabel{letter-spacing:.2em;font-size:10.5px}
+.cal-chip{border-radius:2px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:0 14px}
+.cal-row{grid-template-columns:176px minmax(0,1fr) 150px 190px;padding:22px 8px}
+.cal-date b{font-family:var(--display);font-weight:500;font-size:31px;letter-spacing:-.012em;line-height:1;font-variant-numeric:lining-nums}
+.cal-date span{font-size:10px;letter-spacing:.18em;margin-top:8px}
+.cal-course a,.cal-plain{font-weight:600;font-size:17px}
+.cal-tag{border-radius:2px;letter-spacing:.12em}
+.cal-city{font-size:14.5px;font-weight:500}
+.cal-btn{border:0;border-bottom:1px solid var(--ink);border-radius:0;min-height:0;padding:0 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.cal-btn::after{transition:transform .22s;font-size:14px}
+.cal-btn:hover{background:none;color:var(--navy);border-color:var(--navy)}
+.cal-btn:hover::after{transform:translateX(5px)}
+.cal-btn-solid,.cal-btn-solid:hover{border:0;border-radius:2px;padding:15px 20px;color:var(--cream)}
+.cal-btn-solid{background:var(--navy)}
+.cal-btn-solid:hover{background:var(--navy-soft)}
+.cal-more{border-radius:2px;border-width:1px;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px}
+
+/* ---------- waitlist band ---------- */
+.wlt{background:var(--navy)}
+.wlt-in{max-width:1280px;padding:60px 40px;gap:56px}
+.wlt-eyebrow{letter-spacing:.2em;margin-bottom:12px}
+.wlt-copy strong{font-family:var(--display);font-weight:500;font-size:36px;line-height:1.06;letter-spacing:-.016em;color:var(--cream)}
+.wlt-copy span{font-size:15px;margin-top:12px;line-height:1.55}
+.wlt-form{gap:14px 18px;align-items:flex-end}
+.wlt-form input{background:transparent;border:0;border-bottom:1px solid rgba(var(--on-rgb),.42);border-radius:0;padding:14px 2px}
+.wlt-form input:focus{outline:0;background:transparent;border-bottom:2px solid #fff;padding-bottom:13px}
+.wlt-form button{border-radius:2px;min-height:52px;padding:0 28px;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px}
+.wlt-form button:hover{transform:none}
+.wlt-interest{border-radius:2px}
+
+/* ---------- featured ---------- */
+.featured-grid{gap:96px}
+.featured-img{border-radius:2px;box-shadow:24px 24px 0 var(--bone)}
+.featured-img-cap{border-radius:2px;letter-spacing:.08em}
+.featured-body p{font-size:17.5px;line-height:1.66;margin-bottom:32px}
+.featured-meta{gap:44px;padding:24px 0;margin-bottom:34px}
+.featured-meta-label{font-size:10px;letter-spacing:.18em}
+.featured-meta-val{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.005em;font-variant-numeric:lining-nums}
+
+/* ---------- masterclasses: photographs and type, no boxes ---------- */
+.course-grid{gap:56px 32px}
+.course-card{background:none;border:0;border-radius:0;overflow:visible}
+.course-card:hover{transform:none;box-shadow:none}
+.course-card-img{border-radius:2px;aspect-ratio:5/4}
+.course-card-img img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.course-card:hover .course-card-img img{transform:scale(1.05)}
+.course-card-tag{top:auto;left:0;bottom:0;border-radius:0 2px 0 0;background:var(--paper);color:var(--ink);font-size:10px;letter-spacing:.16em;padding:10px 16px 8px}
+.course-card-body{padding:24px 0 0}
+.course-card-body h3{font-family:var(--display);font-weight:500;font-size:30px;line-height:1.06;letter-spacing:-.014em;margin-bottom:12px}
+.course-card-body h3 em{font-size:23px;margin-top:5px}
+.course-card-body p{font-size:15px;line-height:1.62}
+.course-card-next{font-size:13px;margin:0 0 18px}
+.course-card-next span{letter-spacing:.18em;font-size:10px}
+.course-card-foot{padding-top:16px;align-items:baseline}
+.course-card-foot .meta{font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.course-card-foot .price{font-family:var(--display);font-weight:500;font-size:22px;font-variant-numeric:lining-nums}
+.course-card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.courses-soon{margin-top:64px}
+
+/* ---------- results ---------- */
+.results{background:linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%)}
+.results-grid{gap:32px}
+.case-pair{border-radius:2px;gap:3px;margin-bottom:20px}
+.case-half-label{border-radius:0;letter-spacing:.2em;background:rgba(6,16,36,.6)}
+.case h4{font-family:var(--display);font-weight:500;font-size:25px;letter-spacing:-.008em;line-height:1.1;margin-bottom:6px}
+.case-meta{font-size:12px;letter-spacing:.04em}
+
+/* ---------- inside the room ---------- */
+.moments-collage{gap:10px}
+.moments-collage > *{border-radius:2px}
+.moment-cap{left:0;right:0;bottom:0;padding:40px 14px 12px;border-radius:0;background:linear-gradient(rgba(6,16,36,0),rgba(6,16,36,.74));
+  backdrop-filter:none;-webkit-backdrop-filter:none;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- educators ---------- */
+.founders-grid{gap:72px;margin-top:64px}
+.founder{gap:34px}
+.founder-portrait{border-radius:2px}
+.founder-name{font-family:var(--display);font-weight:500;font-size:36px;line-height:1.02;letter-spacing:-.016em;margin-bottom:10px}
+.founder-cred{font-size:10px;letter-spacing:.2em;margin-bottom:20px}
+.founder-bio{line-height:1.72}
+
+/* ---------- testimonials ---------- */
+.testimonials-row{gap:24px}
+.video-tile{border-radius:2px}
+.video-tile:hover{transform:none;box-shadow:none}
+.video-tile image-slot img,.video-tile > img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.video-tile:hover image-slot img,.video-tile:hover > img{transform:scale(1.04)}
+.play-btn{width:76px;height:76px;background:rgba(var(--on-rgb),.12);border:1px solid rgba(var(--on-rgb),.75);color:var(--cream);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:none}
+.video-tile:hover .play-btn{background:var(--cream);color:var(--navy);transform:translate(-50%,-50%)}
+.video-tile-name{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.005em}
+.video-tile-role{letter-spacing:.1em;text-transform:uppercase;font-size:10px;margin-top:4px}
+.quote-row{gap:52px;margin-top:72px}
+.quote-card{background:none;border:0;border-top:1px solid var(--ink);border-radius:0;padding:30px 0 0}
+.quote-stars{font-size:10px;letter-spacing:5px;margin-bottom:20px}
+.quote-text{font-family:var(--display);font-weight:500;font-size:26px;line-height:1.26;letter-spacing:-.008em;margin-bottom:26px}
+.quote-attr{border-top:0;padding-top:0}
+.quote-attr-role{letter-spacing:.02em}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:96px;align-items:start}
+.faq-head{position:sticky;top:120px}
+.faq-more{font-size:15px;color:var(--ink-soft);margin-top:6px}
+.faq-more a{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+.faq-grid{margin:0;max-width:none;border-top:1px solid var(--ink)}
+.faq-item{padding:30px 0;cursor:default}
+.faq-q{font-family:var(--display);font-weight:500;font-size:27px;line-height:1.14;letter-spacing:-.012em}
+.faq-a{font-size:15.5px;line-height:1.7;max-width:62ch}
+
+/* ---------- closing ---------- */
+.final-cta{background:radial-gradient(70% 90% at 50% 0%,var(--glow) 0%,rgba(20,53,106,0) 64%),var(--navy)}
+.final-cta-inner{max-width:880px;padding:116px 32px 108px}
+.final-cta p{font-size:18px;margin-bottom:42px}
+section.eda-subscribe{background:var(--deep);padding:84px 24px 88px}
+section.eda-subscribe .eda-sub-eyebrow{letter-spacing:.2em;font-size:10.5px}
+section.eda-subscribe .eda-sub-h{font-family:var(--display);font-weight:500;font-size:clamp(2rem,3.3vw,2.9rem);letter-spacing:-.016em;line-height:1.06}
+section.eda-subscribe .eda-sub-input{border-radius:2px}
+section.eda-subscribe .eda-sub-btn{border-radius:2px;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px}
+footer{background:var(--deep)}
+.footer-brand{font-family:var(--display);font-weight:500;font-size:23px;letter-spacing:.004em}
+.footer-col h5{letter-spacing:.2em}
+.mobile-cta-bar{border-top-color:rgba(var(--on-rgb),.22)}
+.mcta-button{border-radius:2px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;padding:14px 16px}
+
+/* ---------- motion ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .cal-row{grid-template-columns:150px minmax(0,1fr) 110px auto}
+  .trust-bar-label{display:none}
+  .trust-stat:first-child{border-left:0;padding-left:0}
+  .faq-wrap{gap:56px}
+}
+@media (max-width:860px){
+  section{padding:70px 22px}
+  .nav-inner{padding:14px 20px}
+  .brand{font-size:19px}
+  h1.hero-h{font-size:clamp(2.05rem,10.6vw,3.6rem);margin-bottom:20px}
+  .section-h,.featured-body h2{font-size:clamp(2.3rem,9.6vw,2.9rem);margin-bottom:18px}
+  .final-cta h2{font-size:clamp(2.6rem,11vw,3.3rem)}
+  .section-head-row{margin-bottom:44px}
+  .hero-sub{font-size:17px;margin-bottom:30px}
+  .hero-ctas{margin-bottom:36px}
+  .trust-bar{padding:0 22px}
+  .trust-bar-stats{grid-template-columns:1fr 1fr;gap:0 20px}
+  .trust-stat,.trust-stat:first-child{padding:24px 0;border-left:0;border-top:1px solid rgba(var(--on-rgb),.1)}
+  .trust-stat:nth-child(-n+2){border-top:0}
+  .trust-stat-num{font-size:42px}
+  .featured-grid{gap:56px}
+  .featured-img{box-shadow:12px 12px 0 var(--bone);margin-right:12px}
+  .featured-meta{gap:26px}
+  .course-grid{gap:52px}
+  .founders-grid{gap:56px}
+  .founder-name{font-size:32px}
+  .quote-row{gap:40px;margin-top:60px}
+  .quote-text{font-size:23px}
+  .faq-wrap{grid-template-columns:1fr;gap:30px}
+  .faq-head{position:static}
+  .faq-q{font-size:24px}
+  .wlt-in{padding:44px 22px;gap:26px}
+  .wlt-copy strong{font-size:30px}
+  .final-cta-inner{padding:92px 22px 86px}
+  section.eda-subscribe{padding:64px 22px 68px}
+}
+@media (max-width:760px){
+  .cal-strip{padding:9px 16px;font-size:12px}
+  .cal-row{grid-template-columns:92px minmax(0,1fr) 44px;padding:18px 0}
+  .cal-date b{font-size:24px}
+  .cal-date span{font-size:9px;letter-spacing:.14em;margin-top:6px}
+  .cal-course a,.cal-plain{font-size:15.5px}
+  /* the arrow keeps its 44px circle on a phone */
+  .cal-btn,.cal-btn-solid,.cal-btn-solid:hover{width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--ink);border-radius:50%}
+  .cal-btn-solid,.cal-btn-solid:hover{border-color:var(--navy)}
+  .cal-chip{min-height:40px}
+  .wlt-form{gap:10px}
+  .wlt-form button{margin-top:10px}
+  .hero-ctas a{padding:17px 10px;font-size:11px;letter-spacing:.12em}
+}
+</style>
+
+<style>
+/* ============ hero D: rotating photograph with a centre card ============ */
+.hero-d{padding:0 0 224px!important;text-align:center;overflow:hidden}
+.hd-copy{max-width:1040px;margin:0 auto;padding:60px 32px 0}
+.hero-d .eyebrow{justify-content:center}
+.hero-d h1.hero-h{font-size:clamp(3.4rem,6.7vw,6.5rem);line-height:.96;margin-bottom:28px}
+.hero-d .hero-sub{margin:0 auto 32px;max-width:640px}
+.hero-d .hero-ctas{justify-content:center;margin-bottom:28px}
+.hero-d .hero-trust{justify-content:center;text-align:left}
+
+.hd-stage{position:relative;max-width:1200px;margin:52px auto 0;padding:0 28px}
+.hd-frame{position:relative;aspect-ratio:16/9;max-height:660px;overflow:hidden;border-radius:2px;
+  background:var(--navy-deep);box-shadow:0 40px 90px rgba(3,10,24,.45)}
+.hd-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.07);
+  transition:opacity 1.3s ease,transform 7s linear}
+.hd-slide.on{opacity:1;transform:scale(1)}
+.hd-frame::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,16,36,0) 55%,rgba(6,16,36,.34) 100%)}
+
+.hd-card{position:absolute;z-index:2;left:50%;bottom:-142px;transform:translateX(-50%);width:316px;height:226px;text-align:left;
+  background:#F4ECDC;color:var(--navy);border-radius:2px;box-shadow:0 34px 80px rgba(3,10,24,.5)}
+.hd-card::before{content:'';position:absolute;z-index:-1;inset:10px -9px -9px 10px;background:rgba(var(--on-rgb),.5);border-radius:2px}
+.hd-item{position:absolute;inset:0;padding:26px 30px 0;display:block;color:inherit;text-decoration:none;
+  opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.hd-item.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.25s}
+.hd-k{display:block;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(var(--navy-rgb),.55);margin-bottom:10px}
+.hd-item b{display:block;font-family:var(--display);font-weight:500;font-size:84px;line-height:.86;letter-spacing:-.025em;font-variant-numeric:lining-nums;white-space:nowrap}
+.hd-item b sup{font-size:.46em;vertical-align:.72em;margin-left:2px}
+.hd-item b small{font-size:.5em;font-style:italic;letter-spacing:-.01em;opacity:.7}
+.hd-item em{display:block;font-style:normal;font-size:14.5px;font-weight:600;margin-top:14px;line-height:1.35}
+.hd-date b{font-size:62px;line-height:.95}
+.hd-date em{margin-top:10px}
+.hd-date i{display:inline-block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-top:10px;
+  border-bottom:1px solid rgba(var(--navy-rgb),.5);padding-bottom:2px}
+.hd-dots{position:absolute;left:30px;bottom:20px;display:flex;gap:6px}
+.hd-dots button{width:18px;height:3px;padding:0;border:0;border-radius:2px;background:rgba(var(--navy-rgb),.2);cursor:pointer;transition:width .3s,background .3s}
+.hd-dots button.on{width:34px;background:var(--navy)}
+.hd-dots button::after{content:'';position:absolute}   /* keeps the hit area honest below */
+.hd-dots button{position:relative}
+.hd-dots button::before{content:'';position:absolute;inset:-12px -3px}
+
+@media (max-width:860px){
+  .hero-d{padding-bottom:52px!important}
+  .hd-copy{padding:40px 22px 0}
+  .hero-d h1.hero-h{font-size:clamp(2.05rem,10.6vw,3.6rem)}
+  .hd-stage{margin:36px 0 0;padding:0 12px}
+  .hd-frame{aspect-ratio:3/2;max-height:none}
+  .hd-card{position:relative;left:auto;bottom:auto;transform:none;width:auto;height:178px;margin:-38px 14px 0}
+  .hd-item{padding:22px 24px 0}
+  .hd-item b{font-size:66px}
+  .hd-date b{font-size:50px}
+  .hd-item em{font-size:13.5px;margin-top:11px}
+  .hd-dots{left:24px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){ .hd-slide{transition:opacity .2s;transform:none} .hd-item{transition:opacity .2s;transform:none} }
+</style>
+<style>
+/* Logo palette (navy #0B2643 on off-white #F3EEE8) and curved corners */
+:root{--on-rgb:244,236,220}
+html[data-pal="logo1"]{--navy:#0B2643;--navy-deep:#081C33;--navy-soft:#1A3A5E;--deep:#081C33;--glow:#0B2643;--navy-x:#06162A;--navy-rgb:11,38,67;--deep-rgb:8,28,51}html[data-pal="logo1"]{--paper:#F3EEE8;--cream:#F1EBE2;--bone:#E9E3DA}html[data-pal="logo1"] nav,html[data-pal="logo1"] .hero,html[data-pal="logo1"] .wlt,html[data-pal="logo1"] .results{--on-rgb:11,38,67;--cream:#0B2643;--gold:var(--navy);--gold-soft:var(--navy-soft);--btn-bg:var(--navy);--btn-fg:#F4ECDC}
+/* Stone: nav, hero, waitlist and results go light; the closing block stays dark */
+html[data-pal="logo1"] nav{background:rgba(243,238,232,.94)!important;border-bottom:1px solid var(--rule-dark)}
+html[data-pal="logo1"] .hero{background:linear-gradient(180deg,#F3EEE8 0%,#E9E3DA 100%)!important}
+html[data-pal="logo1"] .wlt{background:#E6DFCF!important;border-color:var(--rule-dark)}
+html[data-pal="logo1"] .results{background:#EAE4D6!important}
+html[data-pal="logo1"] .hd-stage,html[data-pal="logo1"] .case-pair{--on-rgb:244,236,220;--cream:#F4ECDC;--gold:#E3DCC9}
+html[data-pal="logo1"] .hd-frame{box-shadow:0 30px 70px rgba(11,38,67,.2)}
+html[data-pal="logo1"] .hd-card{box-shadow:0 26px 60px rgba(11,38,67,.22);border:1px solid rgba(11,38,67,.1)}
+html[data-pal="logo1"] .hd-card::before{display:none}
+html[data-pal="logo1"] .hero-trust .avatars image-slot{border-color:#F4F0E6}
+html[data-pal="logo1"] .nav-dd-toggle:hover,html[data-pal="logo1"] .nav-dropdown.open .nav-dd-toggle{color:#0B2643}
+html[data-pal="logo1"] .nav-burger span{background:#0B2643}
+html[data-pal="logo1"] .wlt-eyebrow{color:#0B2643}
+html[data-pal="logo1"] .wlt-form input{color:#0B2643;background:rgba(255,255,255,.55);border-color:rgba(11,38,67,.28)}
+html[data-pal="logo1"] .wlt-form input:focus{border-color:#0B2643;background:#fff}
+html[data-pal="logo1"] .wlt-form button{background:#0B2643;color:#F4ECDC}
+html[data-pal="logo1"] .wlt-form button:hover{background:#1A3A5E}
+html[data-pal="logo1"] .wlt-interest b{color:#0B2643}
+html[data-pal="logo1"] .wlt-msg.ok{color:#1F6B45}
+html[data-pal="logo1"] .wlt-msg.err{color:#A3312F}
+@media (max-width:860px){
+  html[data-pal="logo1"] nav .nav-links{--on-rgb:244,236,220;--cream:#F4ECDC;--gold:#E3DCC9;--btn-bg:#F4ECDC;--btn-fg:#0B2643}
+}
+/* Curved corners */
+html[data-corners="curved"] .btn-gold,html[data-corners="curved"] .btn-ghost,html[data-corners="curved"] .btn-dark,html[data-corners="curved"] .nav-cta,
+html[data-corners="curved"] .cal-chip,html[data-corners="curved"] .cal-btn-solid,html[data-corners="curved"] .cal-more,html[data-corners="curved"] .cal-tag,
+html[data-corners="curved"] .wlt-form button,html[data-corners="curved"] .mcta-button,
+html[data-corners="curved"] section.eda-subscribe .eda-sub-btn,html[data-corners="curved"] section.eda-subscribe .eda-sub-input{border-radius:999px}
+html[data-corners="curved"] .hd-frame{border-radius:26px}
+html[data-corners="curved"] .hd-card,html[data-corners="curved"] .hd-card::before{border-radius:20px}
+html[data-corners="curved"] .course-card-img,html[data-corners="curved"] .case-pair,html[data-corners="curved"] .founder-portrait{border-radius:20px}
+html[data-corners="curved"] .video-tile,html[data-corners="curved"] .featured-img{border-radius:22px}
+html[data-corners="curved"] .moments-collage > *{border-radius:16px}
+html[data-corners="curved"] .featured-img-cap,html[data-corners="curved"] .wlt-interest{border-radius:12px}
+html[data-corners="curved"] .course-card-tag{left:12px;bottom:12px;border-radius:999px;padding:9px 14px 8px}
+html[data-corners="curved"] .quote-card{border:1px solid var(--rule-dark);border-radius:20px;padding:28px 28px 26px;background:var(--bone)}
+html[data-corners="curved"] .cal-list{border:1px solid var(--rule-dark);border-radius:20px;overflow:hidden;margin-top:22px;background:rgba(255,255,255,.35)}
+html[data-corners="curved"] .cal-filters{border-bottom:0}
+html[data-corners="curved"] .cal-row{padding-left:26px;padding-right:26px}
+html[data-corners="curved"] .cal-row:last-child{border-bottom:0}
+html[data-corners="curved"] .faq-grid{border:1px solid var(--rule-dark);border-radius:20px;padding:6px 30px;background:rgba(255,255,255,.35)}
+html[data-corners="curved"] .faq-item:last-child{border-bottom:0}
+html[data-corners="curved"] .wlt-form input{border:1px solid rgba(var(--on-rgb),.3);border-radius:999px;padding:14px 20px}
+html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:14px 20px}
+@media (max-width:760px){
+  html[data-corners="curved"] .cal-row{padding-left:16px;padding-right:14px}
+  html[data-corners="curved"] .hd-frame{border-radius:20px}
+  html[data-corners="curved"] .faq-grid{padding:2px 20px}
+}
+
+</style>
+<style>.course-card .course-card-img{aspect-ratio:4/5}</style>
+<style>
+/* ---- Inside the room: tiles in the shape of the photographs. The large tile is .m8 (a 4K frame). ---- */
+.moments-collage{grid-template-columns:repeat(4,1fr);grid-auto-rows:auto;gap:14px}
+.moments-collage > *{grid-column:auto;grid-row:auto;aspect-ratio:2/3}
+.moments-collage > .m8{grid-column:1/3;grid-row:1/3;aspect-ratio:auto}
+.moments-collage > .m1{grid-column:3;grid-row:1}
+.moments-collage > .m3{grid-column:4;grid-row:1}
+.moments-collage > .m4{grid-column:3/5;grid-row:2;aspect-ratio:4/3}
+.moments-collage > .m2,.moments-collage > .m5,.moments-collage > .m6,.moments-collage > .m7{grid-row:3}
+@media (max-width:860px){
+  .moments-collage{grid-template-columns:repeat(2,1fr);gap:10px;grid-auto-flow:dense}
+  .moments-collage > .m1,.moments-collage > .m2,.moments-collage > .m3,.moments-collage > .m4,.moments-collage > .m5,
+  .moments-collage > .m6,.moments-collage > .m7,.moments-collage > .m8{grid-column:auto;grid-row:auto}
+  .moments-collage > .m4{grid-column:1/3;aspect-ratio:4/3}
+  .moments-collage > .m8{grid-column:1/3;aspect-ratio:4/5}
+}
+</style>
+<style>
+/* ---------- phone pass ---------- */
+.cal-nw{white-space:nowrap}
+@media (max-width:860px){
+  /* hero label wraps to two lines on a phone, so the lead-in rule is dropped and the label centred */
+  .hero-d .eyebrow{display:block;text-align:center}
+  .hero-d .eyebrow::before{display:none}
+  /* smallest labels up to a readable size */
+  .cal-date span{font-size:10px;letter-spacing:.12em}
+  /* testimonial films: one swipeable row (next film peeks in) instead of three tall tiles stacked */
+  .testimonials-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);scroll-padding-inline:calc(50vw - 50%);padding-bottom:4px;scrollbar-width:none}
+  .testimonials-row::-webkit-scrollbar{display:none}
+  .testimonials-row > .video-tile{flex:0 0 74%;scroll-snap-align:start}
+  /* text links: a finger-sized hit area without moving the underline */
+  .all-link{position:relative}
+  .all-link::before{content:'';position:absolute;inset:-12px -8px}
+}
+/* narrowest phones: the bar's line must fit without an ellipsis */
+@media (max-width:380px){ .mobile-cta-bar{padding-left:12px;padding-right:12px;gap:8px} .mcta-text{font-size:12.5px} .mcta-button{padding-left:14px;padding-right:14px} }
+</style>
+<style>
+/* ---------- "for now": one dated cohort, the rest by name ---------- */
+.cal-filters[hidden]{display:none}
+.cal-list{border-top:2px solid var(--ink)}
+.cal-sep{list-style:none;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:34px 8px 12px;border-bottom:1px solid var(--rule-dark)}
+.cal-sep b{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.cal-sep span{font-size:13px;color:var(--ink-soft)}
+.cal-row-open .cal-date b{color:var(--ink-faded)}
+.cal-row-open .cal-city::before{display:none}
+.cal-row-open .cal-btn i{font-style:normal}
+@media (max-width:760px){
+  .cal-sep{padding:26px 0 10px}
+  /* no date column for the undated masterclasses; the button keeps its words */
+  .cal-row-open{grid-template-columns:minmax(0,1fr) auto}
+  .cal-row-open .cal-date{display:none}
+  .cal-row-open .cal-btn{width:auto;height:44px;padding:0 16px;gap:7px;border-radius:999px}
+  .cal-row-open .cal-btn span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .cal-row-open .cal-btn i{display:none}     /* "Register" on a phone, "Register interest" on a desktop */
+}
+</style>
 </head>
 <body>
+
+<!-- 2027 announcement bar -->
+<a class="cal-strip" href="#upcoming">
+  <span class="cal-strip-dot" aria-hidden="true"></span>
+  <strong>2027 booking is open.</strong>
+  <span class="cal-strip-sub">First date live, more released to the waitlist first.</span>
+  <em>See 2027 →</em>
+</a>
 
 <nav>
   <div class="nav-inner">
@@ -1528,29 +2118,28 @@ document.addEventListener('DOMContentLoaded',function(){
           <a href="aesthetic-rehabilitation.html" role="menuitem">Advanced Aesthetic Rehabilitation</a>
           <a href="implants.html" role="menuitem">The Implant Roadmap 101</a>
           <a href="surgical-extractions.html" role="menuitem">Mastering Surgical Extractions</a>
+          <a href="dr-sche.html" role="menuitem">Anterior Composite Intensive, Dr Sche</a>
           <a href="#courses" role="menuitem" class="nav-dd-all">All masterclasses</a>
         </div>
       </div>
-      <a href="#results">Results</a>
       <a href="educators.html">Educators</a>
       <a href="#faq">FAQ</a>
       <a href="webinar.html">Webinars</a>
-      <a href="#upcoming" class="nav-cta">Book a Seat</a>
+      <a href="#upcoming" class="nav-cta">2027 Dates</a>
     </div>
       <button type="button" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-grid">
-    <div class="hero-copy">
+<section class="hero hero-d">
+  <div class="hd-copy">
       <div class="eyebrow">Hands-on clinical masterclasses · Australia-wide</div>
       <h1 class="hero-h">Predictable systems.<br><em>Exceptional dentistry.</em></h1>
       <p class="hero-sub">Small cohorts. Real cases. Clinicians who do this every week.</p>
       <div class="hero-ctas">
-        <a href="#courses" class="btn-gold">Browse Courses <span>→</span></a>
-        <a href="#founders" class="btn-ghost">Meet the Educators</a>
+        <a href="#upcoming" class="btn-gold">See 2027 dates <span>→</span></a>
+        <a href="#courses" class="btn-ghost">Browse courses</a>
       </div>
       <div class="hero-trust">
         <div class="avatars">
@@ -1564,100 +2153,159 @@ document.addEventListener('DOMContentLoaded',function(){
           <span style="color:var(--gold)">★★★★★</span> 5 / 5 average
         </div>
       </div>
+  </div>
+  <div class="hd-stage" id="hdStage">
+    <div class="hd-frame">
+      <img class="hd-slide on" src="assets/home/hero-1-cohort.jpg" srcset="assets/home/hero-1-cohort-1200.jpg 1200w, assets/home/hero-1-cohort.jpg 2400w" sizes="(max-width:860px) 100vw, 1144px" alt="A full cohort at the Composite Veneer Masterclass in Melbourne" decoding="async" fetchpriority="high" style="object-position:50% 100%">
+      <img class="hd-slide" src="assets/home/hero-2-guided.jpg" srcset="assets/home/hero-2-guided-1200.jpg 1200w, assets/home/hero-2-guided.jpg 2160w" sizes="(max-width:860px) 100vw, 1144px" alt="An educator guiding two attendees through a hands-on exercise" decoding="async" loading="lazy" style="object-position:50% 50%">
+      <img class="hd-slide" src="assets/home/hero-3-chairside.jpg" srcset="assets/home/hero-3-chairside-1200.jpg 1200w, assets/home/hero-3-chairside.jpg 2160w" sizes="(max-width:860px) 100vw, 1144px" alt="An educator working one to one with an attendee" decoding="async" loading="lazy" style="object-position:50% 40%">
+      <img class="hd-slide" src="assets/home/hero-4-teaching.jpg" srcset="assets/home/hero-4-teaching-1200.jpg 1200w, assets/home/hero-4-teaching.jpg 2160w" sizes="(max-width:860px) 100vw, 1144px" alt="An educator demonstrating a technique to attendees at the bench" decoding="async" loading="lazy" style="object-position:50% 45%">
     </div>
-
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-main">
-        <image-slot id="hero-main" placeholder="Hero photo, close-up of veneer work, hands-on case or after smile" src="assets/hero-main-cohort-loupes.jpg"><img loading="lazy" decoding="async" src="assets/hero-main-cohort-loupes.jpg" alt="Attendee working hands-on with loupes during the masterclass" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot>
-        <div class="hero-photo-tag"><span>↳ Hands-on cohort</span>Exceptional Porcelain Veneers · Sydney 2026</div>
-      </div>
-      <div class="hero-photo-sm-1">
-        <image-slot id="hero-sm-1" placeholder="Dr. Aodhan or Dr. Kam at chairside" src="assets/hero-sm-1-aodhan-chairside.jpg"><img loading="lazy" decoding="async" src="assets/hero-sm-1-aodhan-chairside.jpg" alt="Dr. Aodhan demonstrating at chairside" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot>
-      </div>
-      <div class="hero-photo-sm-2">
-        <image-slot id="hero-sm-2" placeholder="Dr. Kam demonstration" src="assets/hero-sm-2-kam-demo-v2.jpg"><img loading="lazy" decoding="async" src="assets/hero-sm-2-kam-demo-v2.jpg" alt="Dr. Kam demonstrating during the masterclass" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot>
+    <div class="hd-card">
+      <div class="hd-item on"><span class="hd-k">Sold out</span><b>50<sup>+</sup></b><em>cohorts to date</em></div>
+      <div class="hd-item"><span class="hd-k">Educated</span><b>2,100<sup>+</sup></b><em>dentists, Australia-wide</em></div>
+      <div class="hd-item"><span class="hd-k">Rated</span><b>5<small> / 5</small></b><em>average cohort rating</em></div>
+      <a class="hd-item hd-date" href="#upcoming" id="hdDate"><span class="hd-k">Now booking</span><b>20-21 Nov</b><em>Anterior Composite Intensive, Sydney</em><i>See 2027 masterclasses →</i></a>
+      <div class="hd-dots" role="tablist" aria-label="Hero slides">
+        <button type="button" class="on" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button><button type="button" aria-label="Slide 4"></button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- URGENCY STRIP -->
-<div class="urgency-strip">
-  <div class="urgency-track">
-    <span>Implant Roadmap <strong>&middot; Sydney 27-29 Nov</strong><span class="selling-fast">Selling fast</span></span>
-    <span>Surgical Extractions <strong>&middot; Sydney 4-5 Dec</strong><span class="selling-fast">Sold out</span></span>
-    <span>Implant Roadmap <strong>&middot; Sydney 27-29 Nov</strong><span class="selling-fast">Selling fast</span></span>
-    <span>Surgical Extractions <strong>&middot; Sydney 4-5 Dec</strong><span class="selling-fast">Sold out</span></span>
-  </div>
-</div>
-
-<!-- TRUST BAR -->
-<div class="trust-bar">
-  <div class="trust-bar-inner">
-    <div class="trust-bar-label">Trusted by Australia's working dentists</div>
-    <div class="trust-bar-stats">
-      <div class="trust-stat"><div class="trust-stat-num">2,100<em>+</em></div><div class="trust-stat-label">dentists educated</div></div>
-      <div class="trust-stat"><div class="trust-stat-num">50<em>+</em></div><div class="trust-stat-label">sold-out cohorts</div></div>
-      <div class="trust-stat"><div class="trust-stat-num">5<span style="color:var(--gold);font-weight:500;font-family:var(--serif);font-style:italic"> / 5</span></div><div class="trust-stat-label">avg. cohort rating</div></div>
-      <div class="trust-stat"><div class="trust-stat-num">3</div><div class="trust-stat-label">flagship masterclasses</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- UPCOMING DATES -->
-<section class="upcoming" id="upcoming">
+<!-- 2027 CALENDAR (generated from the course calendar, see cohorts_2027.py) -->
+<section class="upcoming cal" id="upcoming">
   <div class="container">
-    <div class="section-head-row">
+    <div class="cal-head">
       <div>
-        <div class="section-eyebrow">Upcoming cohorts</div>
-        <h2 class="section-h">Pick a date. <em>Lock in your seat.</em></h2>
+        <div class="section-eyebrow">2027 calendar</div>
+        <h2 class="section-h">First 2027 date open. <em>More to come.</em></h2>
+        <p class="section-lede">Booking opens to the waitlist first. Register your interest in a masterclass and we will send you the dates and the booking link before they go public.</p>
       </div>
-      <a href="https://www.eventbrite.com.au/o/exceptional-dental-academy-120703329960" target="_blank" class="all-link">View all on Eventbrite</a>
-    </div>
-    <p class="section-lede" style="margin-top:-32px;margin-bottom:48px">One 2026 cohort left, in Sydney. 2027 dates for the other masterclasses open to the waitlist first.</p>
-      <div style="display:flex;align-items:center;gap:12px;background:#07182F;border:1px solid rgba(212,174,92,.45);border-radius:8px;padding:12px 16px;margin:0 0 22px;max-width:560px;"><span style="flex:0 0 32px;height:32px;border-radius:50%;background:#D4AE5C;color:#07182F;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;">&#10003;</span><div><div style="font-weight:700;font-size:13.5px;color:#F4ECDC;line-height:1.2;">30-day money-back guarantee</div><div style="font-size:11px;color:rgba(244,236,220,.72);margin-top:2px;">Full refund up to 30 days before your course.</div></div></div>
-
-    <!-- NEXT UP -->
-    <div class="cohort-tier-label">Next up</div>
-    <div class="cohort-banners">
-      <div class="cohort-banner">
-        <a href="/implants" class="cohort-banner-link">
-        <div class="cohort-banner-img"><image-slot id="date-img-3" placeholder="The Implant Roadmap 101 hands-on session" src="assets/implant-who-lecture.jpg"><img loading="lazy" decoding="async" src="assets/implant-who-lecture.jpg" alt="The Implant Roadmap 101 masterclass in Sydney" style="width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;"></image-slot></div>
-        <div class="cohort-banner-body">
-          <div class="cohort-banner-name">The Implant Roadmap 101</div>
-          <div class="cohort-banner-meta"><strong>Fri 27 to Sun 29 November 2026</strong> &middot; Chatswood, Sydney &middot; ACDP</div>
-        </div>
-        </a>
-        <div class="cohort-banner-right">
-          <span class="cohort-pill pill-fast">Selling fast</span>
-          <a href="https://www.eventbrite.com.au/e/the-implant-roadmap-101-tickets-1996438110130" target="_blank" rel="noopener" class="cohort-btn">Book seat</a>
-        </div>
-      </div>
+      <div class="cal-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Full refund up to 30 days before any course</div>
     </div>
 
-    <!-- LATER IN 2026 -->
-    <div class="cohort-tier-label">Later in 2026</div>
-    <div class="cohort-list">
-                        <div class="cohort-row">
-        <div class="cohort-row-name"><a href="surgical-extractions.html" class="cohort-name-link">Mastering Surgical Extractions</a></div>
-        <div class="cohort-row-meta"><strong>Fri 4 &amp; Sat 5 December</strong> · Chatswood, Sydney · ACDP</div>
-        <div class="cohort-row-right">
-          <span class="cohort-row-status"><span class="cohort-pill pill-sold">Sold out</span></span>
-          <span class="cohort-btn" style="opacity:.45;cursor:default;pointer-events:none">Sold out</span>
-        </div>
-      </div>
-          </div>
+    <div class="cal-filters" role="group" aria-label="Filter the calendar" hidden>
+      <div class="cal-frow"><span class="cal-flabel">Course</span><div class="cal-chips"><button type="button" class="cal-chip" data-group="course" data-value="all" aria-pressed="true">All courses</button><button type="button" class="cal-chip" data-group="course" data-value="cvm" aria-pressed="false">Composite</button><button type="button" class="cal-chip" data-group="course" data-value="epv" aria-pressed="false">Porcelain</button><button type="button" class="cal-chip" data-group="course" data-value="aar" aria-pressed="false">Rehab</button><button type="button" class="cal-chip" data-group="course" data-value="imp" aria-pressed="false">Implants</button><button type="button" class="cal-chip" data-group="course" data-value="mse" aria-pressed="false">Surgical</button><button type="button" class="cal-chip" data-group="course" data-value="sche" aria-pressed="false">Dr Sche</button></div></div>
+      <div class="cal-frow"><span class="cal-flabel">City</span><div class="cal-chips"><button type="button" class="cal-chip" data-group="city" data-value="all" aria-pressed="true">All cities</button><button type="button" class="cal-chip" data-group="city" data-value="Sydney" aria-pressed="false">Sydney</button><button type="button" class="cal-chip" data-group="city" data-value="Melbourne" aria-pressed="false">Melbourne</button><button type="button" class="cal-chip" data-group="city" data-value="Perth" aria-pressed="false">Perth</button><button type="button" class="cal-chip" data-group="city" data-value="Brisbane" aria-pressed="false">Brisbane</button><button type="button" class="cal-chip" data-group="city" data-value="Adelaide" aria-pressed="false">Adelaide</button></div><span class="cal-count" id="calCount" aria-live="polite">17 dates</span></div>
+    </div>
+
+    <ol class="cal-list" id="calList">
+      <li class="cal-row" data-card="Anterior Composite Intensive, Sydney" data-course="sche" data-city="Sydney" data-end="2027-11-21" data-short="20-21 Nov &middot; Sydney">
+        <div class="cal-date"><b>20-21 Nov</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="dr-sche.html">Anterior Composite Intensive with Dr Viktor Sche</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Sydney &middot; </span>2 days, 26 CPD hours</small></div>
+        <div class="cal-city">Sydney</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="dr-sche.html" aria-label="Book Anterior Composite Intensive with Dr Viktor Sche, Sydney, 20-21 November 2027"><span>Book now</span></a></div>
+      </li>
+      <li class="cal-sep" aria-hidden="true"><b>More 2027 masterclasses</b><span>Dates are released to the waitlist first</span></li>
+      <li class="cal-row cal-row-open" data-course="cvm" data-city="" data-end="2099-12-31" data-short="Dates to be announced">
+        <div class="cal-date"><b>2027</b><span>Dates soon</span></div>
+        <div class="cal-course"><a href="composite-veneers.html">Composite Veneer Masterclass</a><small><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city"></div>
+        <div class="cal-cta"><a class="cal-btn" href="#waitlist" data-interest="Composite Veneer Masterclass" aria-label="Register interest in Composite Veneer Masterclass"><span>Register<i> interest</i></span></a></div>
+      </li>
+      <li class="cal-row cal-row-open" data-course="epv" data-city="" data-end="2099-12-31" data-short="Dates to be announced">
+        <div class="cal-date"><b>2027</b><span>Dates soon</span></div>
+        <div class="cal-course"><a href="porcelain-veneers.html">Exceptional Porcelain Veneers</a><small><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city"></div>
+        <div class="cal-cta"><a class="cal-btn" href="#waitlist" data-interest="Exceptional Porcelain Veneers" aria-label="Register interest in Exceptional Porcelain Veneers"><span>Register<i> interest</i></span></a></div>
+      </li>
+      <li class="cal-row cal-row-open" data-course="aar" data-city="" data-end="2099-12-31" data-short="Dates to be announced">
+        <div class="cal-date"><b>2027</b><span>Dates soon</span></div>
+        <div class="cal-course"><a href="aesthetic-rehabilitation.html">Advanced Aesthetic Rehabilitation</a><small><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city"></div>
+        <div class="cal-cta"><a class="cal-btn" href="#waitlist" data-interest="Advanced Aesthetic Rehabilitation" aria-label="Register interest in Advanced Aesthetic Rehabilitation"><span>Register<i> interest</i></span></a></div>
+      </li>
+      <li class="cal-row cal-row-open" data-course="imp" data-city="" data-end="2099-12-31" data-short="Dates to be announced">
+        <div class="cal-date"><b>2027</b><span>Dates soon</span></div>
+        <div class="cal-course"><a href="implants.html">The Implant Roadmap 101</a><small><span class="cal-nw">3 days, hands-on</span></small></div>
+        <div class="cal-city"></div>
+        <div class="cal-cta"><a class="cal-btn" href="#waitlist" data-interest="The Implant Roadmap 101" aria-label="Register interest in The Implant Roadmap 101"><span>Register<i> interest</i></span></a></div>
+      </li>
+      <li class="cal-row cal-row-open" data-course="mse" data-city="" data-end="2099-12-31" data-short="Dates to be announced">
+        <div class="cal-date"><b>2027</b><span>Dates soon</span></div>
+        <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><small><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city"></div>
+        <div class="cal-cta"><a class="cal-btn" href="#waitlist" data-interest="Mastering Surgical Extractions" aria-label="Register interest in Mastering Surgical Extractions"><span>Register<i> interest</i></span></a></div>
+      </li>
+    </ol>
+    <button type="button" class="cal-more" id="calMore" hidden></button>
+    <p class="cal-empty" id="calEmpty" hidden>No dates match that combination yet. <button type="button" id="calReset">Show all dates</button></p>
   </div>
 </section>
 
+<script>
+(function(){
+  var list=document.getElementById('calList'); if(!list) return;
+  var rows=[].slice.call(list.querySelectorAll('.cal-row'));
+  var chips=[].slice.call(document.querySelectorAll('.cal-chip'));
+  var empty=document.getElementById('calEmpty'), count=document.getElementById('calCount');
+  var state={course:'all',city:'all'};
+  var more=document.getElementById('calMore'), FIRST=8;
+  var collapsed=!!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);
+  more.addEventListener('click',function(){ collapsed=false; apply(); });
+
+  /* Drop cohorts that have already run, so the page never sells a past date. */
+  var now=new Date(), today=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+  rows=rows.filter(function(r){ if(r.getAttribute('data-end')<today){r.parentNode.removeChild(r);return false;} return true; });
+
+  function apply(){
+    var n=0, unfiltered=(state.course==='all'&&state.city==='all'), clip=collapsed&&unfiltered;
+    rows.forEach(function(r){
+      var ok=(state.course==='all'||r.getAttribute('data-course')===state.course)
+           &&(state.city==='all'||r.getAttribute('data-city')===state.city);
+      if(ok) n++;
+      r.hidden=!ok||(clip&&n>FIRST);
+    });
+    more.hidden=!(clip&&n>FIRST);
+    more.textContent='Show all '+n+' dates';
+    empty.hidden=n>0;
+    count.textContent=n+(n===1?' date':' dates');
+  }
+  function set(group,value){
+    state[group]=value;
+    chips.forEach(function(c){ if(c.getAttribute('data-group')===group)
+      c.setAttribute('aria-pressed', c.getAttribute('data-value')===value?'true':'false'); });
+    apply();
+  }
+  chips.forEach(function(c){ c.addEventListener('click',function(){ set(c.getAttribute('data-group'),c.getAttribute('data-value')); }); });
+  document.getElementById('calReset').addEventListener('click',function(){ set('course','all'); set('city','all'); });
+
+  /* The featured block and the course cards sit further down the page than this
+     script, so anything that reaches for them waits until the document is parsed. */
+  function later(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
+
+  /* Links elsewhere on the page can open the calendar pre-filtered. */
+  later(function(){
+    [].slice.call(document.querySelectorAll('[data-cal-filter]')).forEach(function(a){
+      a.addEventListener('click',function(){ set('city','all'); set('course',a.getAttribute('data-cal-filter')); });
+    });
+  });
+  try{ var q=new URLSearchParams(location.search).get('course');
+       if(q && /^[a-z]+$/.test(q) && document.querySelector('.cal-chip[data-value="'+q+'"]')) set('course',q); }catch(e){}
+
+  /* Keep each course card's "Next" line honest as the year goes on. */
+  later(function(){
+    [].slice.call(document.querySelectorAll('[data-next-for]')).forEach(function(el){
+      var k=el.getAttribute('data-next-for');
+      var mine=rows.filter(function(r){return r.getAttribute('data-course')===k;});
+      if(!mine.length){ el.innerHTML='<span>Next</span> Dates to be announced'; return; }
+      el.innerHTML='<span>Next</span> '+mine[0].getAttribute('data-short')
+        +(mine.length>1?' <i>+'+(mine.length-1)+' more</i>':'');
+    });
+  });
+  apply();
+})();
+</script>
 
 <!-- 2027 WAITLIST, COMPACT -->
-<section class="wlt" aria-label="Join the 2027 waitlist">
+<section class="wlt" id="waitlist" aria-label="Join the 2027 waitlist">
   <div class="wlt-in">
     <div class="wlt-copy">
-      <div class="wlt-eyebrow">2027 dates</div>
-      <strong>Most 2026 cohorts have run. New dates go to the waitlist first.</strong>
-      <span>Composite Veneers, Porcelain Veneers and Aesthetic Rehabilitation. No spam, unsubscribe any time.</span>
+      <div class="wlt-eyebrow">First access</div>
+      <strong>2027 booking opens to the waitlist first.</strong>
+      <span id="wltSub">Tell us where to send the booking link. No spam, unsubscribe any time.</span>
+      <div class="wlt-interest" id="wltInterest" hidden><span>Registering interest in</span> <b id="wltInterestText"></b><button type="button" id="wltInterestClear" aria-label="Clear the selected date">&times;</button></div>
     </div>
     <form class="wlt-form" id="wltForm" novalidate>
       <input type="text"  id="wltName"  placeholder="First name" autocomplete="given-name" aria-label="First name">
@@ -1674,20 +2322,28 @@ document.addEventListener('DOMContentLoaded',function(){
       nm=document.getElementById('wltName'), b=document.getElementById('wltBtn'),
       m=document.getElementById('wltMsg');
   if(!f) return;
-  function msg(t,ok){m.textContent=t;m.className='wlt-msg show '+(ok?'ok':'err');}function fail(){var mail='mailto:info@exceptionaldentalacademy.com?subject='+encodeURIComponent('2027 waitlist: All masterclasses')+'&body='+encodeURIComponent('Please add me to the 2027 waitlist.')+'%0D%0A%0D%0A'+encodeURIComponent('Name: '+nm.value.trim())+'%0D%0A'+encodeURIComponent('Email: '+em.value.trim());m.innerHTML='We could not add you automatically. This is usually a browser privacy extension blocking our signup. '+'<a href="'+mail+'" style="color:#f4ecdc;text-decoration:underline">Email us instead</a>'+' and we will add you by hand.';m.className='wlt-msg show err';}
+  function msg(t,ok){m.textContent=t;m.className='wlt-msg show '+(ok?'ok':'err');}function fail(){var mail='mailto:info@exceptionaldentalacademy.com?subject='+encodeURIComponent('2027 waitlist: '+(window.__edaInterest||'All masterclasses'))+'&body='+encodeURIComponent('Please add me to the 2027 waitlist.')+'%0D%0A%0D%0A'+encodeURIComponent('Name: '+nm.value.trim())+'%0D%0A'+encodeURIComponent('Email: '+em.value.trim());m.innerHTML='We could not add you automatically. This is usually a browser privacy extension blocking our signup. '+'<a href="'+mail+'" style="color:#f4ecdc;text-decoration:underline">Email us instead</a>'+' and we will add you by hand.';m.className='wlt-msg show err';}
+  var box=document.getElementById('wltInterest'), boxText=document.getElementById('wltInterestText');
+  function setInterest(v){ window.__edaInterest=v||''; boxText.textContent=v||''; box.hidden=!v; }
+  document.getElementById('wltInterestClear').addEventListener('click',function(){ setInterest(''); });
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('[data-interest]'):null; if(!a) return;
+    setInterest(a.getAttribute('data-interest'));
+      setTimeout(function(){ try{ nm.focus({preventScroll:true}); }catch(_){ } },450);
+  });
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){msg('Please enter a valid email.',false);return;}
     b.disabled=true; var old=b.textContent; b.textContent='Adding you...';
     var payload={data:{type:'subscription',attributes:{profile:{data:{type:'profile',attributes:{
       email:em.value.trim(), first_name:nm.value.trim(),
-      properties:{course:'All masterclasses', waitlist:'New / 2027 dates', lead_source:'Website - homepage waitlist'}
+      properties:{course:(window.__edaInterest||'All masterclasses'), waitlist:'New / 2027 dates', lead_source:'Website - homepage waitlist'}
     }}}},relationships:{list:{data:{type:'list',id:LIST}}}}};
     fetch('https://a.klaviyo.com/client/subscriptions/?company_id='+encodeURIComponent(KID),
       {method:'POST',headers:{'Content-Type':'application/json','revision':'2024-10-15'},body:JSON.stringify(payload)})
     .then(function(r){
       if(r.ok){f.querySelectorAll('input,button').forEach(function(el){el.style.display='none'});
-               msg("You're on the list. We'll be in touch when 2027 dates open.",true);}
+               msg("You're on the list. We'll email you the booking link as soon as it opens.",true);if(window.fbq)fbq('track','Lead');}
       else{b.disabled=false;b.textContent=old;fail();}
     })
     .catch(function(){b.disabled=false;b.textContent=old;fail();});
@@ -1699,26 +2355,26 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="featured">
   <div class="container-narrow">
     <div class="featured-grid">
-      <div class="featured-img">
-        <image-slot id="featured-img" placeholder="Hero shot, finished porcelain veneer case (close-up smile)" src="assets/featured-beforeafter.jpg"><img loading="lazy" decoding="async" src="assets/featured-beforeafter.jpg" alt="Before-and-after porcelain veneer rehabilitation case by Dr. Aodhan Docherty" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot>
-        <div class="featured-img-cap"><span>Before &amp; after</span>Porcelain veneer transformation</div>
-      </div>
-      <div class="featured-body">
-        <div class="section-eyebrow" style="margin-bottom:14px">Flagship Masterclass</div>
-        <h2>The porcelain veneer system <em>your patients pay for.</em></h2>
-        <p>Two days. Diagnosis, preparation, bonding and occlusion. Taught by clinicians who deliver these cases every week. You leave with a complete, repeatable workflow you can run on the cases walking through your door next Monday.</p>
-        <div class="featured-meta">
-          <div class="featured-meta-item"><span class="featured-meta-label">Duration</span><span class="featured-meta-val">2 days</span></div>
-          <div class="featured-meta-item"><span class="featured-meta-label">Format</span><span class="featured-meta-val">Hands-on</span></div>
-          <div class="featured-meta-item"><span class="featured-meta-label">Investment</span><span class="featured-meta-val">From $3,500</span></div>
-          <div class="featured-meta-item"><span class="featured-meta-label">Cohort size</span><span class="featured-meta-val">30 seats</span></div>
+        <div class="featured-img" style="aspect-ratio:4/5">
+          <img loading="lazy" decoding="async" src="assets/sche/ba-central-incisor.jpg" width="1024" height="1280" alt="Before and after, single central incisor, by Dr Viktor Sche" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div class="featured-img-cap"><span>Before &amp; after</span>Central incisor, Dr Viktor Sche</div>
         </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a href="porcelain-veneers.html" class="btn-dark">Explore the syllabus <span>→</span></a>
-          <a href="#upcoming" class="all-link" style="color:var(--ink);border-color:var(--ink)">Book a seat</a>
+        <div class="featured-body">
+          <div class="section-eyebrow" style="margin-bottom:14px">International guest</div>
+          <h2>Anterior Composite Intensive <em>with Dr Viktor Sche.</em></h2>
+          <p>Natural shade and bleach shade resin veneers. Having delivered clinical education in more than 31 countries, internationally recognised educator and creator of DeepFakeOptics, Dr Viktor Sche, joins Exceptional Dental Academy in Sydney for a 26-hour intensive boot camp dedicated to anterior composite restorations.</p>
+          <div class="featured-meta">
+            <div class="featured-meta-item"><span class="featured-meta-label">Dates</span><span class="featured-meta-val">20-21 Nov 2027</span></div>
+            <div class="featured-meta-item"><span class="featured-meta-label">Location</span><span class="featured-meta-val">Sydney</span></div>
+            <div class="featured-meta-item"><span class="featured-meta-label">CPD</span><span class="featured-meta-val">26 hours</span></div>
+            <div class="featured-meta-item"><span class="featured-meta-label">Investment</span><span class="featured-meta-val">$4,800 inc GST</span></div>
+          </div>
+          <div style="display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center">
+            <a href="dr-sche.html" class="btn-dark">Explore the programme <span>→</span></a>
+            <a href="dr-sche.html#payment-plan" class="all-link" style="color:var(--ink);border-color:var(--ink)">Pay monthly</a>
+          </div>
         </div>
       </div>
-    </div>
   </div>
 </section>
 
@@ -1736,12 +2392,13 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="course-grid">
       <a href="composite-veneers.html" class="course-card">
         <div class="course-card-img">
-          <span class="course-card-tag tag-new">2027 waitlist</span>
-          <image-slot id="course-img-1" placeholder="Composite veneer case photo, close-up of layered work" src="assets/course-img-1-incisal-tinting.jpg"><img loading="lazy" decoding="async" src="assets/course-img-1-incisal-tinting.jpg" alt="Incisal tinting step, composite veneer layering" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot>
+          <span class="course-card-tag tag-new">2027 dates soon</span>
+          <img loading="lazy" decoding="async" src="assets/home/card-composite.jpg" alt="An educator guiding an attendee through a composite veneer exercise" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;">
         </div>
         <div class="course-card-body">
           <h3>Composite Veneer Masterclass</h3>
           <p>Direct composite veneers. Monochromatic, cut-back/layered, and full layered techniques. Faculty: Dr. Aodhan, Dr. Kam, Dr. Po Yang.</p>
+          <div class="course-card-next" data-next-for="cvm"><span>Next</span> Dates to be announced</div>
           <div class="course-card-foot">
             <span class="meta">2 days · Hands-on</span>
             <span class="price">From $2,800</span>
@@ -1751,12 +2408,13 @@ document.addEventListener('DOMContentLoaded',function(){
 
       <a href="porcelain-veneers.html" class="course-card">
         <div class="course-card-img">
-          <span class="course-card-tag tag-new">2027 waitlist</span>
-          <image-slot id="course-img-2" placeholder="Porcelain veneer smile after photo" src="assets/course-img-2-porcelain-veneers-before-after.jpg"><img loading="lazy" decoding="async" src="assets/course-img-2-porcelain-veneers-before-after.jpg" alt="Before-and-after retracted view of finished porcelain veneer case" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot>
+          <span class="course-card-tag tag-new">2027 dates soon</span>
+          <img loading="lazy" decoding="async" src="assets/home/card-porcelain.jpg" alt="An educator demonstrating a preparation to an attendee at Exceptional Porcelain Veneers" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;">
         </div>
         <div class="course-card-body">
           <h3>Exceptional Porcelain Veneers</h3>
           <p>Diagnosis, preparation, bonding and occlusion for predictable porcelain veneer outcomes. Type I to IV prep, APT technique.</p>
+          <div class="course-card-next" data-next-for="epv"><span>Next</span> Dates to be announced</div>
           <div class="course-card-foot">
             <span class="meta">2 days · Hands-on</span>
             <span class="price">From $3,500</span>
@@ -1766,12 +2424,13 @@ document.addEventListener('DOMContentLoaded',function(){
 
       <a href="aesthetic-rehabilitation.html" class="course-card">
         <div class="course-card-img">
-          <span class="course-card-tag tag-new">2027 waitlist</span>
-          <image-slot id="course-img-3" placeholder="Full-mouth rehab case photo" src="assets/course-img-3-kam-aodhan-teaching.jpg"><img loading="lazy" decoding="async" src="assets/course-img-3-kam-aodhan-teaching.jpg" alt="Dr. Kam and Dr. Aodhan teaching at the masterclass" style="width:100%;height:100%;object-fit:cover;object-position:center 65%;display:block;"></image-slot>
+          <span class="course-card-tag tag-new">2027 dates soon</span>
+          <img loading="lazy" decoding="async" src="assets/home/card-aar.jpg" alt="An educator presenting to the cohort at Advanced Aesthetic Rehabilitation" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;">
         </div>
         <div class="course-card-body">
           <h3>Advanced Aesthetic Rehabilitation</h3>
           <p>Full-mouth rehabilitation. Occlusion (Kois / Spear / Dawson / LVI / Pankey), VDO management, deprogramming. Diagnosis through to delivery.</p>
+          <div class="course-card-next" data-next-for="aar"><span>Next</span> Dates to be announced</div>
           <div class="course-card-foot">
             <span class="meta">2 days · Hands-on</span>
             <span class="price">From $3,500</span>
@@ -1781,78 +2440,54 @@ document.addEventListener('DOMContentLoaded',function(){
 
       <a href="/implants" class="course-card">
         <div class="course-card-img">
-          <span class="course-card-tag tag-new">Selling fast</span>
-          <image-slot id="course-img-4" placeholder="Single dental implant" src="assets/implant-hero-clinical.jpg"><img loading="lazy" decoding="async" src="assets/implant-hero-clinical.jpg" alt="Single dental implant placed at surgery" style="width:100%;height:100%;object-fit:cover;background:#000;display:block;"></image-slot>
+          <span class="course-card-tag tag-new">2027 dates soon</span>
+          <img loading="lazy" decoding="async" src="assets/home/card-implants.jpg" alt="Dr David Norcross, lead educator of The Implant Roadmap 101" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;">
         </div>
         <div class="course-card-body">
           <h3>The Implant Roadmap 101</h3>
           <p>Foundations of surgical and restorative implant dentistry. Case selection through to predictable placement, restoration and maintenance of single implants. With Dr. David Norcross.</p>
+          <div class="course-card-next" data-next-for="imp"><span>Next</span> Dates to be announced</div>
           <div class="course-card-foot">
             <span class="meta">3 days · Hands-on</span>
-            <span class="price">A$3,800 + GST</span>
+            <span class="price">$3,800 + GST</span>
           </div>
         </div>
       </a>
 
       <a href="surgical-extractions.html" class="course-card">
         <div class="course-card-img">
-          <span class="course-card-tag tag-sold">Sold out</span>
-          <image-slot id="course-img-5" placeholder="Oral surgery in theatre" src="assets/surgical-extractions-card.jpg"><img loading="lazy" decoding="async" src="assets/surgical-extractions-card.jpg" alt="Two clinicians operating in theatre during an oral surgical procedure" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;"></image-slot>
+          <span class="course-card-tag tag-new">2027 dates soon</span>
+          <img loading="lazy" decoding="async" src="assets/surgical-extractions-card.jpg" alt="Two clinicians operating in theatre during an oral surgical procedure" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;">
         </div>
         <div class="course-card-body">
           <h3>Mastering Surgical Extractions</h3>
           <p>The complete surgical extraction workflow. Assessment, flap design, bone removal, sectioning, root retrieval, closure, wisdom teeth and complications. Hands-on with surgical models and sheep heads, led by Specialist Oral Surgeon Dr Thao Truong.</p>
+          <div class="course-card-next" data-next-for="mse"><span>Next</span> Dates to be announced</div>
           <div class="course-card-foot">
             <span class="meta">2 days · Hands-on</span>
-            <span class="price">A$2,200 + GST</span>
+            <span class="price">$2,200 + GST</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="dr-sche.html" class="course-card">
+        <div class="course-card-img">
+          <span class="course-card-tag tag-new">International guest</span>
+          <img loading="lazy" decoding="async" src="assets/sche/viktor-headshot.jpg" alt="Dr Viktor Sche" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;">
+        </div>
+        <div class="course-card-body">
+          <h3>Anterior Composite Intensive <em>with Dr Viktor Sche</em></h3>
+          <p>Natural shade and bleach shade resin veneers. A 26-hour intensive with the creator of DeepFakeOptics: optical layering, live microscope demonstrations and extensive hands-on training.</p>
+          <div class="course-card-next" data-next-for="sche"><span>Next</span> 20-21 Nov &middot; Sydney</div>
+          <div class="course-card-foot">
+            <span class="meta">2 days · 26 CPD hours</span>
+            <span class="price">$4,800 inc GST</span>
           </div>
         </div>
       </a>
 
     </div>
-  </div>
-</section>
-
-<!-- RESULTS / BEFORE-AFTER -->
-<section class="results" id="results">
-  <div class="container">
-    <div class="section-head-row">
-      <div>
-        <div class="section-eyebrow">Real cases from past cohorts</div>
-        <h2 class="section-h">The work that <em>walks out the door.</em></h2>
-      </div>
-      <p class="section-lede">Cases delivered by dentists in their own practices after attending an EDA masterclass. No re-touching. No staging.</p>
-    </div>
-
-    <div class="results-grid">
-      <div class="case">
-        <div class="case-pair">
-          <div class="case-half"><span class="case-half-label">Before</span><image-slot id="case-1-before" placeholder="Before, natural worn teeth" src="assets/case-richie-before-crop.jpg"><img loading="lazy" decoding="async" src="assets/case-richie-before-crop.jpg" alt="Before, natural worn teeth" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot></div>
-          <div class="case-half"><span class="case-half-label after">After</span><image-slot id="case-1-after" placeholder="After, finished porcelain veneers" src="assets/case-richie-after-crop.jpg"><img loading="lazy" decoding="async" src="assets/case-richie-after-crop.jpg" alt="After, finished porcelain veneers" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot></div>
-        </div>
-        <h4>Porcelain veneers · upper anteriors</h4>
-        <div class="case-meta"><strong>Dr. Richie Lee</strong> · Exceptional Porcelain Veneers</div>
-      </div>
-
-      <div class="case">
-        <div class="case-pair">
-          <div class="case-half"><span class="case-half-label">Before</span><image-slot id="case-2-before" placeholder="Before, natural worn teeth" src="assets/case-yemine-before.jpg"><img loading="lazy" decoding="async" src="assets/case-yemine-before.jpg" alt="Before, natural worn teeth" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot></div>
-          <div class="case-half"><span class="case-half-label after">After</span><image-slot id="case-2-after" placeholder="After, finished porcelain veneers" src="assets/case-yemine-after.jpg"><img loading="lazy" decoding="async" src="assets/case-yemine-after.jpg" alt="After, finished porcelain veneers" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot></div>
-        </div>
-        <h4>Porcelain veneer rehabilitation · 10 units</h4>
-        <div class="case-meta"><strong>Dr. Anthony Yemine</strong> · EPV delegate</div>
-      </div>
-
-      <div class="case">
-        <div class="case-pair">
-          <div class="case-half"><span class="case-half-label">Before</span><image-slot id="case-3-before" placeholder="Before, natural smile" src="assets/case-wollstein-before.jpg"><img loading="lazy" decoding="async" src="assets/case-wollstein-before.jpg" alt="Before, natural smile" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot></div>
-          <div class="case-half"><span class="case-half-label after">After</span><image-slot id="case-3-after" placeholder="After, finished porcelain veneers" src="assets/case-wollstein-after.jpg"><img loading="lazy" decoding="async" src="assets/case-wollstein-after.jpg" alt="After, finished porcelain veneers" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot></div>
-        </div>
-        <h4>Porcelain veneers · smile makeover</h4>
-        <div class="case-meta"><strong>Dr. Emanuel Wollstein</strong> · EPV delegate</div>
-      </div>
-
-    </div>
+    <p class="courses-soon"><span>New for 2027</span> Two new masterclasses join the programme. Details coming soon.</p>
   </div>
 </section>
 
@@ -1868,14 +2503,14 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
 
     <div class="moments-collage">
-      <div class="m1"><image-slot id="mom-1" placeholder="Large hero, wide shot of cohort working together" src="assets/mom-1-aodhan-speaking.jpg"><img loading="lazy" decoding="async" src="assets/mom-1-aodhan-speaking.jpg" alt="Dr. Aodhan presenting at the masterclass" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;"></image-slot><div class="moment-cap">Dr. Aodhan · lecture</div></div>
-      <div class="m2"><image-slot id="mom-2" placeholder="Hands-on cohort" src="assets/mom-8-hands-on-cohort-v2.jpg"><img loading="lazy" decoding="async" src="assets/mom-8-hands-on-cohort-v2.jpg" alt="Cohort working hands-on in the masterclass room" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot><div class="moment-cap">Hands-on cohort</div></div>
-      <div class="m3"><image-slot id="mom-3" placeholder="Dr. Kam chairside mentoring" src="assets/mom-3-kam-demo.jpg"><img loading="lazy" decoding="async" src="assets/mom-3-kam-demo.jpg" alt="Dr. Kam demonstrating at the bench" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot><div class="moment-cap">Dr. Kam · demonstration</div></div>
-      <div class="m4"><image-slot id="mom-4" placeholder="Cohort group photo" src="assets/mom-4-phantom-practice-v2.jpg"><img loading="lazy" decoding="async" src="assets/mom-4-phantom-practice-v2.jpg" alt="Masterclass cohort group photo" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot><div class="moment-cap">The cohort</div></div>
-      <div class="m5"><image-slot id="mom-5" placeholder="Smile design planning" src="assets/mom-5-materials-setup.jpg"><img loading="lazy" decoding="async" src="assets/mom-5-materials-setup.jpg" alt="Masterclass materials and models laid out" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot><div class="moment-cap">Materials &amp; setup</div></div>
-      <div class="m6"><image-slot id="mom-6" placeholder="Cohort group photo or dinner" src="assets/mom-6-rehab.jpg"><img loading="lazy" decoding="async" src="assets/mom-6-rehab.jpg" alt="Attendees in discussion during the masterclass" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot><div class="moment-cap">Hands-on, day one</div></div>
-      <div class="m7"><image-slot id="mom-7" position="50% 65%" fit="cover" placeholder="Dr. Aodhan clinical demonstration" src="assets/mom-7-rehab.jpg"><img loading="lazy" decoding="async" src="assets/mom-7-rehab.jpg" alt="Demonstration during the masterclass" style="width:100%;height:100%;object-fit:cover;display:block;object-position:50% 65%;"></image-slot><div class="moment-cap">Aesthetic rehabilitation</div></div>
-      <div class="m8"><image-slot id="mom-8" placeholder="Cohort working hands-on at masterclass" src="assets/hero-sm-2-cohort-handson.jpg"><img loading="lazy" decoding="async" src="assets/hero-sm-2-cohort-handson.jpg" alt="Cohort working hands-on at masterclass" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot><div class="moment-cap">Hands-on session</div></div>
+      <div class="m1"><img loading="lazy" decoding="async" src="assets/home/g-1-lecture.jpg" alt="Dr. Aodhan presenting at the masterclass" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="moment-cap">Dr. Aodhan · lecture</div></div>
+      <div class="m2"><img loading="lazy" decoding="async" src="assets/home/g-2-cohort-working.jpg" alt="Attendees working hands-on with loupes" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="moment-cap">Hands-on cohort</div></div>
+      <div class="m3"><img loading="lazy" decoding="async" src="assets/home/g-3-demonstration.jpg" alt="Dr. Kam demonstrating at the bench" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="moment-cap">Dr. Kam · demonstration</div></div>
+      <div class="m4"><img loading="lazy" decoding="async" src="assets/home/g-4-cohort.jpg" alt="A full masterclass cohort" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="moment-cap">The cohort</div></div>
+      <div class="m5"><img loading="lazy" decoding="async" src="assets/home/g-5-materials.jpg" alt="Masterclass materials and models laid out" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="moment-cap">Materials &amp; setup</div></div>
+      <div class="m6"><img loading="lazy" decoding="async" src="assets/home/g-6-mentoring.jpg" alt="An educator helping an attendee during the hands-on session" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="moment-cap">Hands-on, day one</div></div>
+      <div class="m7"><img loading="lazy" decoding="async" src="assets/home/g-7-rehabilitation.jpg" alt="Close view of light curing at Advanced Aesthetic Rehabilitation" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="moment-cap">Aesthetic rehabilitation</div></div>
+      <div class="m8"><img loading="lazy" decoding="async" src="assets/home/g-8-hands-on.jpg" alt="An educator guiding an attendee during a hands-on session" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="moment-cap">Hands-on session</div></div>
     </div>
   </div>
 </section>
@@ -1942,29 +2577,29 @@ document.addEventListener('DOMContentLoaded',function(){
         </div>
       </div>
 
-      <div class="video-tile" role="button" tabindex="0" data-stream="ab155a8d0f1263cc3ca95ce2d4874b20" data-stream-name="Dr Michael Atta, Exceptional Porcelain Veneers, Newcastle">
-        <image-slot id="video-2" placeholder="Video thumbnail, Michael (Newcastle) testimonial" src="assets/video-2-michael-newcastle-thumb.jpg"><img loading="lazy" decoding="async" src="assets/video-2-michael-newcastle-thumb.jpg" alt="Michael (Newcastle) testimonial video" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot>
+      <div class="video-tile" role="button" tabindex="0" data-stream="c7979ffd68de10d1350eb274b93f491b" data-stream-name="Dr Peter Wu, Advanced Aesthetic Rehabilitation, Sydney">
+        <img loading="lazy" decoding="async" src="https://customer-l4rp2g0v9kp33iv3.cloudflarestream.com/c7979ffd68de10d1350eb274b93f491b/thumbnails/thumbnail.jpg?height=640" alt="Dr Peter Wu testimonial video" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;">
         <div class="video-tile-overlay"></div>
         <span class="video-tile-label">Watch</span>
         <div class="play-btn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         </div>
         <div class="video-tile-info">
-          <div class="video-tile-name">Dr Michael Atta</div>
-          <div class="video-tile-role">Exceptional Porcelain Veneers · Newcastle</div>
+          <div class="video-tile-name">Dr Peter Wu</div>
+          <div class="video-tile-role">Advanced Aesthetic Rehabilitation · Sydney</div>
         </div>
       </div>
 
-      <div class="video-tile" role="button" tabindex="0" data-stream="6bb9b911050f51db50e6e48fcff0cf4b" data-stream-name="Dr Michael Atta, Exceptional Porcelain Veneers, Sydney">
-        <image-slot id="video-3" placeholder="Video thumbnail, Michael (Sydney) testimonial" src="assets/video-3-michael-sydney-thumb.jpg"><img loading="lazy" decoding="async" src="assets/video-3-michael-sydney-thumb.jpg" alt="Michael (Sydney) testimonial video" style="width:100%;height:100%;object-fit:cover;display:block;"></image-slot>
+      <div class="video-tile" role="button" tabindex="0" data-stream="9bbed4c49888a4a3c0ee34c790df041b" data-stream-name="Dr Lewis Daly, Composite Veneer Masterclass, Sunshine Coast">
+        <img loading="lazy" decoding="async" src="https://customer-l4rp2g0v9kp33iv3.cloudflarestream.com/9bbed4c49888a4a3c0ee34c790df041b/thumbnails/thumbnail.jpg?height=640" alt="Dr Lewis Daly testimonial video" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;">
         <div class="video-tile-overlay"></div>
         <span class="video-tile-label">Watch</span>
         <div class="play-btn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         </div>
         <div class="video-tile-info">
-          <div class="video-tile-name">Dr Michael Atta</div>
-          <div class="video-tile-role">Exceptional Porcelain Veneers · Sydney</div>
+          <div class="video-tile-name">Dr Lewis Daly</div>
+          <div class="video-tile-role">Composite Veneer Masterclass · Sunshine Coast</div>
         </div>
       </div>
     </div>
@@ -1981,19 +2616,19 @@ document.addEventListener('DOMContentLoaded',function(){
 
       <div class="quote-card">
         <div class="quote-stars">★★★★★</div>
-        <p class="quote-text">"I have the confidence to talk to a patient and go from A to Z with no hesitation."</p>
+        <p class="quote-text">"They tell you their clinical workflow step by step, so I can literally translate it from this weekend to Monday."</p>
         <div class="quote-attr">
-          <div class="quote-avatar"><image-slot id="quote-av-2" placeholder="Michael headshot" shape="circle" src="assets/video-3-michael-sydney-thumb.jpg"><img loading="lazy" decoding="async" src="assets/video-3-michael-sydney-thumb.jpg" alt="Michael" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;"></image-slot></div>
-          <div><div class="quote-attr-name">Dr Michael Atta</div><div class="quote-attr-role">Exceptional Porcelain Veneers · Sydney</div></div>
+          <div class="quote-avatar"><img loading="lazy" decoding="async" src="https://customer-l4rp2g0v9kp33iv3.cloudflarestream.com/c7979ffd68de10d1350eb274b93f491b/thumbnails/thumbnail.jpg?height=640" alt="Dr Peter Wu" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;"></div>
+          <div><div class="quote-attr-name">Dr Peter Wu</div><div class="quote-attr-role">Advanced Aesthetic Rehabilitation · Sydney</div></div>
         </div>
       </div>
 
       <div class="quote-card">
         <div class="quote-stars">★★★★★</div>
-        <p class="quote-text">"The mentors have already thought through everything that will go wrong or right, that thought process made a lot of sense and I want to bring it back home."</p>
+        <p class="quote-text">"When a patient comes in asking for veneers, I'm not out of my depth anymore. I'm confident in what I can offer and giving them the best result possible."</p>
         <div class="quote-attr">
-          <div class="quote-avatar"><image-slot id="quote-av-3" placeholder="Wan Ting headshot" shape="circle" src="assets/quote-av-3-wan-ting.jpg"><img loading="lazy" decoding="async" src="assets/quote-av-3-wan-ting.jpg" alt="Wan Ting" style="width:100%;height:100%;object-fit:cover;object-position:28% 38%;display:block;"></image-slot></div>
-          <div><div class="quote-attr-name">Wan Ting</div><div class="quote-attr-role">Exceptional Porcelain Veneers · Singapore</div></div>
+          <div class="quote-avatar"><img loading="lazy" decoding="async" src="assets/home/quote-lewis.jpg" alt="Dr Lewis Daly" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;"></div>
+          <div><div class="quote-attr-name">Dr Lewis Daly</div><div class="quote-attr-role">Composite Veneer Masterclass · Sunshine Coast</div></div>
         </div>
       </div>
     </div>
@@ -2002,9 +2637,12 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <!-- FAQ -->
 <section class="faq" id="faq">
-  <div class="container-narrow">
-    <div class="section-eyebrow" style="text-align:center;display:block">Frequently asked</div>
-    <h2 class="section-h" style="text-align:center;margin:0 auto 18px">Everything you might be <em>wondering.</em></h2>
+  <div class="container faq-wrap">
+    <div class="faq-head">
+      <div class="section-eyebrow">Frequently asked</div>
+      <h2 class="section-h">Everything you might be <em>wondering.</em></h2>
+      <p class="faq-more">Something we have not covered? <a href="mailto:info@exceptionaldentalacademy.com">Email the team</a>.</p>
+    </div>
 
     <div class="faq-grid">
       <div class="faq-item">
@@ -2034,10 +2672,10 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
   <div class="final-cta-inner">
     <div class="section-eyebrow" style="justify-content:center;color:var(--gold)">Your next cohort</div>
-    <h2>Stop watching from the sidelines. <em>Book a seat.</em></h2>
-    <p>Cohorts sell out. The next dates are open. They won't be for long.</p>
+    <h2>Stop watching from the sidelines. <em>Register for 2027.</em></h2>
+    <p>Cohorts sell out. 2027 dates are released to the waitlist first.</p>
     <div class="final-cta-ctas">
-      <a href="#upcoming" class="btn-gold">Browse upcoming dates <span>→</span></a>
+      <a href="#upcoming" class="btn-gold">Register interest <span>→</span></a>
       <a href="#courses" class="btn-ghost">Compare masterclasses</a>
     </div>
   </div>
@@ -2048,8 +2686,8 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="eda-subscribe">
   <div class="eda-sub-inner">
     <div class="eda-sub-eyebrow">Stay in the loop</div>
-    <h2 class="eda-sub-h">Be first to hear when new course dates open.</h2>
-    <p class="eda-sub-p">Join our list for new cohort dates, early-bird seats and clinical insights. No spam, unsubscribe anytime.</p>
+    <h2 class="eda-sub-h">Not ready to pick a date? Stay in the loop.</h2>
+    <p class="eda-sub-p">New cohort dates, early bird seats and clinical insights. No spam, unsubscribe any time.</p>
     <form class="eda-sub-form" id="edaSubForm" novalidate>
       <input type="email" id="edaSubEmail" class="eda-sub-input" placeholder="you@yourpractice.com" aria-label="Email address" required>
       <button type="submit" class="eda-sub-btn">Subscribe</button>
@@ -2058,17 +2696,17 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </section>
 <style>
-.eda-subscribe{background:#0B2345;color:#F4ECDC;padding:84px 24px;}
+.eda-subscribe{background:var(--navy);color:#F4ECDC;padding:84px 24px;}
 .eda-sub-inner{max-width:680px;margin:0 auto;text-align:center;}
 .eda-sub-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#E3DCC9;font-weight:600;margin-bottom:14px;}
 .eda-sub-h{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1;letter-spacing:-0.02em;margin:0 0 14px;color:#F4ECDC;}
-.eda-sub-p{font-size:16px;line-height:1.55;color:rgba(244,236,220,.8);margin:0 auto 28px;max-width:520px;}
+.eda-sub-p{font-size:16px;line-height:1.55;color:rgba(var(--on-rgb),.8);margin:0 auto 28px;max-width:520px;}
 .eda-sub-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
-.eda-sub-input{flex:1;min-width:240px;max-width:340px;padding:14px 18px;border:1px solid rgba(244,236,220,.25);border-radius:999px;background:#fff;color:#0B2345;font-size:15px;outline:none;}
+.eda-sub-input{flex:1;min-width:240px;max-width:340px;padding:14px 18px;border:1px solid rgba(var(--on-rgb),.25);border-radius:999px;background:#fff;color:var(--navy);font-size:15px;outline:none;}
 .eda-sub-input::placeholder{color:#8a93a6;}
-.eda-sub-btn{padding:14px 28px;border:none;border-radius:999px;background:#F4ECDC;color:#0B2345;font-weight:700;font-size:14px;letter-spacing:.01em;cursor:pointer;transition:transform .2s,background .2s;}
+.eda-sub-btn{padding:14px 28px;border:none;border-radius:999px;background:#F4ECDC;color:var(--navy);font-weight:700;font-size:14px;letter-spacing:.01em;cursor:pointer;transition:transform .2s,background .2s;}
 .eda-sub-btn:hover{background:#fff;transform:translateY(-1px);}
-.eda-sub-msg{min-height:20px;margin-top:16px;font-size:14px;color:rgba(244,236,220,.85);}
+.eda-sub-msg{min-height:20px;margin-top:16px;font-size:14px;color:rgba(var(--on-rgb),.85);}
 .eda-sub-msg.ok{color:#bfe3c0;}
 .eda-sub-msg.err{color:#ffb3b6;}
 </style>
@@ -2089,8 +2727,8 @@ document.addEventListener('DOMContentLoaded',function(){
       body:JSON.stringify({data:{type:"subscription",attributes:{profile:{data:{type:"profile",attributes:{email:v}}}},relationships:{list:{data:{type:"list",id:LIST}}}}})
     }).then(function(r){
       if(r.status===202||r.ok){ msg.textContent="Thanks! Please check your inbox to confirm your subscription."; msg.className="eda-sub-msg ok"; if(window.fbq)fbq("track","Lead"); form.reset(); }
-      else { msg.textContent="Sorry, something went wrong. Please try again."; msg.className="eda-sub-msg err"; }
-    }).catch(function(){ msg.textContent="Sorry, something went wrong. Please try again."; msg.className="eda-sub-msg err"; });
+      else { var mail="mailto:info@exceptionaldentalacademy.com?subject="+encodeURIComponent("Newsletter signup")+"&body="+encodeURIComponent("Please add me to the EDA list: "+v);msg.innerHTML='We could not add you automatically, usually because a browser privacy extension blocked the signup. <a href="'+mail+'" style="color:#F4ECDC;text-decoration:underline">Email us instead</a> and we will add you by hand.';msg.className="eda-sub-msg err"; }
+    }).catch(function(){ var mail="mailto:info@exceptionaldentalacademy.com?subject="+encodeURIComponent("Newsletter signup")+"&body="+encodeURIComponent("Please add me to the EDA list: "+v);msg.innerHTML='We could not add you automatically, usually because a browser privacy extension blocked the signup. <a href="'+mail+'" style="color:#F4ECDC;text-decoration:underline">Email us instead</a> and we will add you by hand.';msg.className="eda-sub-msg err"; });
   });
 })();
 </script>
@@ -2112,13 +2750,13 @@ document.addEventListener('DOMContentLoaded',function(){
       <a href="aesthetic-rehabilitation.html">Aesthetic Rehab</a>
       <a href="/implants">Implant Roadmap</a>
       <a href="/surgical-extractions">Surgical Extractions</a>
+      <a href="dr-sche.html">Dr Viktor Sche</a>
     </div>
     <div class="footer-col">
       <h5>Academy</h5>
       <a href="#founders">Educators</a>
-      <a href="#results">Results</a>
       <a href="#faq">FAQ</a>
-      <a href="#upcoming">Book a seat</a>
+      <a href="#upcoming">2027 dates</a>
     </div>
     <div class="footer-col">
       <h5>Connect</h5>
@@ -2136,10 +2774,10 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- Mobile sticky bar -->
 <div class="mobile-cta-bar">
   <div class="mcta-info">
-    <span class="mcta-label">Next cohort</span>
-    <span class="mcta-text">Implant Roadmap · <em>Sydney 27 to 29 Nov</em></span>
+    <span class="mcta-label">2027</span>
+    <span class="mcta-text">First date open · <em>more to come</em></span>
   </div>
-  <a href="#upcoming" class="mcta-button">Book</a>
+  <a href="#upcoming" class="mcta-button">See dates</a>
 </div>
 
 <!-- Video lightbox -->
@@ -2184,7 +2822,7 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 .video-lightbox-cap {
   margin-top: 14px; text-align: center;
-  color: rgba(244, 236, 220, 0.8);
+  color: rgba(var(--on-rgb), 0.8);
   font-size: 13px; letter-spacing: 0.02em;
 }
 </style>
@@ -2233,10 +2871,6 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-<!-- Eventbrite Embedded Checkout -->
-<script src="https://www.eventbrite.com/static/widgets/eb_widgets.js"></script>
-<script>(function(){var ev=[];var __inApp=/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent||"");if(__inApp){ev.forEach(function(e){var el=document.getElementById(e.id);if(el){el.setAttribute("target","_self");try{var u=new URL(el.href);u.searchParams.set("utm_source","meta");u.searchParams.set("utm_medium","paid_social");u.searchParams.set("utm_campaign","inapp_booking");el.href=u.toString();}catch(_){}}});return;}function go(){if(!window.EBWidgets){return setTimeout(go,200);}ev.forEach(function(e){var el=document.getElementById(e.id);if(el){el.addEventListener("click",function(c){c.preventDefault();});window.EBWidgets.createWidget({widgetType:"checkout",eventId:e.eid,modal:true,modalTriggerElementId:e.id,onOrderComplete:function(){if(window.fbq)fbq("track","Purchase",{content_name:e.name,content_ids:[e.eid],content_type:"product"});}});}});}go();})();</script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="eventbrite.com.au/e/"]');if(a&&window.fbq){fbq('track','InitiateCheckout');}},true);</script>
 <!-- EDA evergreen webinar pop-up (updated 2026-07-09) -->
 <script>
 (function(){
@@ -2364,6 +2998,53 @@ document.addEventListener('DOMContentLoaded',function(){
   window.addEventListener('resize', function(){
     if(window.innerWidth > 860 && nav.classList.contains('nav-open')) setOpen(false);
   });
+})();
+</script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel='.section-eyebrow,.section-h,.section-lede,.cal-filters,.cal-list,.featured-img,.featured-body,'
+    +'.course-card,.courses-soon,.case,.moments-collage > *,.founder,.video-tile,.quote-card,.faq-item,.final-cta-inner > *';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  var vh=window.innerHeight||800;
+  els.forEach(function(el){
+    if(el.getBoundingClientRect().top < vh*0.92) return;      /* already on screen: leave it alone */
+    var sib=el.parentNode?[].slice.call(el.parentNode.children).filter(function(c){return c.matches&&c.matches(sel);}):[];
+    el.style.transitionDelay=(Math.min(Math.max(sib.indexOf(el),0),5)*70)+'ms';
+    el.classList.add('rv');
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -6% 0px',threshold:0.05});
+  els.forEach(function(el){ if(el.classList.contains('rv')) io.observe(el); });
+})();
+</script>
+<script>
+(function(){
+  var stage=document.getElementById('hdStage'); if(!stage) return;
+  var slides=[].slice.call(stage.querySelectorAll('.hd-slide')), items=[].slice.call(stage.querySelectorAll('.hd-item')),
+      dots=[].slice.call(stage.querySelectorAll('.hd-dots button')), i=0, timer=null, DWELL=4200;
+
+  /* the last card follows the calendar: next cohort that is open, not "coming soon" */
+  var row=[].slice.call(document.querySelectorAll('#calList .cal-row')).filter(function(r){return !r.querySelector('.cal-tag:not(.cal-tag-live)');})[0];
+  var d=document.getElementById('hdDate');
+  if(row&&d){ var n=row.querySelector('.cal-course a,.cal-plain');
+    d.querySelector('b').textContent=row.querySelector('.cal-date b').textContent;
+    d.querySelector('em').textContent=row.getAttribute('data-card')||((n?n.textContent:'')+', '+row.getAttribute('data-city')); }
+
+  function show(n){ i=(n+slides.length)%slides.length;
+    slides.forEach(function(el,k){el.classList.toggle('on',k===i);});
+    items.forEach(function(el,k){el.classList.toggle('on',k===i);});
+    dots.forEach(function(el,k){el.classList.toggle('on',k===i);}); }
+  function play(){ stop(); timer=setInterval(function(){show(i+1);},DWELL); }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} }
+  dots.forEach(function(b,k){ b.addEventListener('click',function(){ show(k); play(); }); });
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   /* no auto-advance */
+  stage.addEventListener('mouseenter',stop); stage.addEventListener('mouseleave',play);
+  stage.addEventListener('focusin',stop); stage.addEventListener('focusout',play);
+  document.addEventListener('visibilitychange',function(){ document.hidden?stop():play(); });
+  play();
 })();
 </script>
 </body>
