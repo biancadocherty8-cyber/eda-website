@@ -2092,6 +2092,7 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
   .cal-row-open .cal-btn i{display:none}     /* "Register" on a phone, "Register interest" on a desktop */
 }
 </style>
+<style>@media (min-width:1180px){.course-grid{grid-template-columns:repeat(4,1fr);gap:52px 26px}}</style>
 </head>
 <body>
 
@@ -2119,6 +2120,8 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
           <a href="implants.html" role="menuitem">The Implant Roadmap 101</a>
           <a href="surgical-extractions.html" role="menuitem">Mastering Surgical Extractions</a>
           <a href="dr-sche.html" role="menuitem">Anterior Composite Intensive, Dr Sche</a>
+          <a href="the-endo-update.html" role="menuitem">The Endo Update, Dr Ikram</a>
+          <a href="dr-hulac.html" role="menuitem">The Rehabilitation Residency, Dr Hulac</a>
           <a href="#courses" role="menuitem" class="nav-dd-all">All masterclasses</a>
         </div>
       </div>
@@ -2165,7 +2168,7 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
       <div class="hd-item on"><span class="hd-k">Sold out</span><b>65<sup>+</sup></b><em>cohorts to date</em></div>
       <div class="hd-item"><span class="hd-k">Educated</span><b>1,600<sup>+</sup></b><em>dentists, Australia-wide</em></div>
       <div class="hd-item"><span class="hd-k">Rated</span><b>5<small> / 5</small></b><em>average cohort rating</em></div>
-      <a class="hd-item hd-date" href="#upcoming" id="hdDate"><span class="hd-k">Now booking</span><b>10-11 Apr</b><em>Mastering Surgical Extractions, Perth</em><i>See 2027 masterclasses →</i></a>
+      <a class="hd-item hd-date" href="#upcoming" id="hdDate"><span class="hd-k">Now booking</span><b>27-28 Feb</b><em>The Endo Update, Sydney</em><i>See 2027 masterclasses →</i></a>
       <div class="hd-dots" role="tablist" aria-label="Hero slides">
         <button type="button" class="on" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button><button type="button" aria-label="Slide 4"></button>
       </div>
@@ -2191,6 +2194,18 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
     </div>
 
     <ol class="cal-list" id="calList">
+      <li class="cal-row" data-card="The Endo Update, Sydney" data-course="endo" data-city="Sydney" data-end="2027-02-28" data-short="27-28 Feb &middot; Sydney">
+        <div class="cal-date"><b>27-28 Feb</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="the-endo-update.html">The Endo Update with Dr Omar Ikram</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Sydney &middot; </span>2 days, 16 CPD hours</small></div>
+        <div class="cal-city">Sydney</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="the-endo-update.html" aria-label="Book The Endo Update with Dr Omar Ikram, Sydney, 27-28 February 2027"><span>Book now</span></a></div>
+      </li>
+      <li class="cal-row" data-card="The Rehabilitation Residency, Melbourne" data-course="hulac" data-city="Melbourne" data-end="2027-03-14" data-short="13-14 Mar &middot; Melbourne">
+        <div class="cal-date"><b>13-14 Mar</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="dr-hulac.html">The Rehabilitation Residency with Dr Sandra Hulac</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Melbourne &middot; </span>2 days, 16 CPD hours</small></div>
+        <div class="cal-city">Melbourne</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="dr-hulac.html" aria-label="Book The Rehabilitation Residency with Dr Sandra Hulac, Melbourne, 13-14 March 2027"><span>Book now</span></a></div>
+      </li>
       <li class="cal-row" data-course="mse" data-city="Perth" data-end="2027-04-11" data-short="10-11 Apr &middot; Perth">
         <div class="cal-date"><b>10-11 Apr</b><span>Sat to Sun</span></div>
         <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Perth &middot; </span>2 days, hands-on</small></div>
@@ -2253,7 +2268,7 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
   var chips=[].slice.call(document.querySelectorAll('.cal-chip'));
   var empty=document.getElementById('calEmpty'), count=document.getElementById('calCount');
   var state={course:'all',city:'all'};
-  var more=document.getElementById('calMore'), FIRST=8;
+  var more=document.getElementById('calMore'), FIRST=10;
   var collapsed=!!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);
   more.addEventListener('click',function(){ collapsed=false; apply(); });
 
@@ -2498,8 +2513,39 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
         </div>
       </a>
 
+      <a href="the-endo-update.html" class="course-card">
+        <div class="course-card-img">
+          <span class="course-card-tag tag-new">New for 2027</span>
+          <img loading="lazy" decoding="async" src="assets/ikram/omar-headshot.jpg" alt="Dr Omar Ikram" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;">
+        </div>
+        <div class="course-card-body">
+          <h3>The Endo Update <em>with Dr Omar Ikram</em></h3>
+          <p>Modern endodontics for general practice. A two-day hands-on masterclass with Specialist Endodontist Dr Omar Ikram.</p>
+          <div class="course-card-next" data-next-for="endo"><span>Next</span> 27-28 Feb &middot; Sydney</div>
+          <div class="course-card-foot">
+            <span class="meta">2 days · 16 CPD hours</span>
+            <span class="price">$2,200 inc GST</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="dr-hulac.html" class="course-card">
+        <div class="course-card-img">
+          <span class="course-card-tag tag-new">New for 2027</span>
+          <img loading="lazy" decoding="async" src="assets/hulac/hero.jpg" alt="Dr Sandra Hulac" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;">
+        </div>
+        <div class="course-card-body">
+          <h3>The Rehabilitation Residency <em>with Dr Sandra Hulac</em></h3>
+          <p>Led by Dr Sandra Hulac, Clinical Instructor at the Kois Center in Seattle. Diagnosis, occlusion and perio-restorative treatment planning. A two-day intensive.</p>
+          <div class="course-card-next" data-next-for="hulac"><span>Next</span> 13-14 Mar &middot; Melbourne</div>
+          <div class="course-card-foot">
+            <span class="meta">2 days · 16 CPD hours</span>
+            <span class="price">$2,800 inc GST</span>
+          </div>
+        </div>
+      </a>
+
     </div>
-    <p class="courses-soon"><span>New for 2027</span> Two new masterclasses join the programme. Details coming soon.</p>
   </div>
 </section>
 
@@ -2763,6 +2809,8 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
       <a href="/implants">Implant Roadmap</a>
       <a href="/surgical-extractions">Surgical Extractions</a>
       <a href="dr-sche.html">Dr Viktor Sche</a>
+      <a href="the-endo-update.html">The Endo Update</a>
+      <a href="dr-hulac.html">Rehabilitation Residency</a>
     </div>
     <div class="footer-col">
       <h5>Academy</h5>
