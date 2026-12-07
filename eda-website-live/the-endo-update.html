@@ -333,6 +333,12 @@ footer .foot-col a:hover{color:var(--ink)}
 .reg-offer{display:inline-block;margin:0 0 16px;padding:9px 16px;border-radius:999px;background:rgba(244,236,220,.12);border:1px solid rgba(244,236,220,.3);color:rgba(244,236,220,.88);font-size:13.5px;line-height:1.35}
 .reg-offer b{color:#F4ECDC;font-weight:700}
 </style>
+<style>/* launch prices: the usual price struck through beside the 15% off price */
+.was{text-decoration:line-through;font-weight:400;opacity:.62;margin-right:.4em;white-space:nowrap}
+.course-card-foot .price .was{display:block;margin:0 0 3px;font-size:.76em;text-align:right}
+.course-card-foot .price{text-align:right}
+.reg-price .was{font-size:.5em;vertical-align:middle}
+</style>
 </head>
 <body class="t-ikram">
 
@@ -373,7 +379,7 @@ footer .foot-col a:hover{color:var(--ink)}
         <a class="btn btn-primary" href="https://events.humanitix.com/the-endo-update-omar-ikram-sydney-2027/tickets?widget=popup">Secure your place</a>
         <a class="btn btn-ghost" href="#programme">View the programme</a>
       </div>
-      <p class="hero-note"><strong>$2,000 + GST</strong> | 16 CPD hours | Hosted by Exceptional Dental Academy</p>
+      <p class="hero-note"><strong><span data-offer><s class="was">$2,200</s>$1,870 + GST</span><span data-after-offer>$2,200 + GST</span></strong> | 16 CPD hours | Hosted by Exceptional Dental Academy</p>
     </div>
     <div class="hero-photo">
       <picture>
@@ -390,7 +396,7 @@ footer .foot-col a:hover{color:var(--ink)}
     <div><div class="fact-n">2 <em>days</em></div><div class="fact-l">9 am to 5 pm daily</div></div>
     <div><div class="fact-n">16 <em>CPD</em></div><div class="fact-l">Hours</div></div>
     <div><div class="fact-n">27-28 <em>February</em></div><div class="fact-l">Sydney, 2027</div></div>
-    <div><div class="fact-n">$2,000</div><div class="fact-l">Plus GST</div></div>
+    <div><div class="fact-n"><span data-offer>$1,870</span><span data-after-offer>$2,200</span></div><div class="fact-l">Plus GST</div></div>
   </div>
 </div>
 
@@ -615,13 +621,13 @@ footer .foot-col a:hover{color:var(--ink)}
         <div><dt>Location</dt><dd>Sydney, Australia</dd></div>
         <div><dt>Venue</dt><dd>To be confirmed</dd></div>
         <div><dt>Format</dt><dd>Lectures, clinical demonstrations and hands-on training</dd></div>
-        <div><dt>Investment</dt><dd>$2,000 + GST (AUD), $2,200 in total. Monthly payment plan available</dd></div>
+        <div><dt>Investment</dt><dd><span data-offer>$1,870 + GST (AUD), $2,057 in total, until 31 December 2026. Then $2,200 + GST, $2,420 in total. Monthly payment plan available</span><span data-after-offer>$2,200 + GST (AUD), $2,420 in total. Monthly payment plan available</span></dd></div>
         <div><dt>Hosted by</dt><dd>Exceptional Dental Academy</dd></div>
       </dl>
     </div>
 
     <div class="reg-box">
-      <div class="reg-price">$2,000 <em>AUD, plus GST</em></div>
+      <div class="reg-price"><span data-offer><s class="was">$2,200</s>$1,870</span><span data-after-offer>$2,200</span> <em>AUD, plus GST</em></div>
       <p class="reg-offer" data-offer><b>15% off</b> until 31 December 2026</p>
       <p class="reg-copy">Registration includes participation in the complete two-day Endo Update with Dr Omar Ikram, including all hands-on sessions.</p>
       <p class="reg-plan">Monthly payment plan available</p>
@@ -669,7 +675,7 @@ footer .foot-col a:hover{color:var(--ink)}
 
     <details>
       <summary>Does the registration price include GST?</summary>
-      <div class="ans"><p>No. The registration fee is $2,000 AUD plus GST, $2,200 in total.</p></div>
+      <div class="ans"><p>No. <span data-offer>Until 31 December 2026 the registration fee is $1,870 AUD plus GST, $2,057 in total. From 1 January 2027 it is $2,200 AUD plus GST, $2,420 in total.</span><span data-after-offer>The registration fee is $2,200 AUD plus GST, $2,420 in total.</span></p></div>
     </details>
 
     <details>
@@ -731,7 +737,7 @@ footer .foot-col a:hover{color:var(--ink)}
 </footer>
 
 <div class="sticky">
-  <a class="btn btn-primary" href="https://events.humanitix.com/the-endo-update-omar-ikram-sydney-2027/tickets?widget=popup">Secure your place &middot; $2,000 + GST</a>
+  <a class="btn btn-primary" href="https://events.humanitix.com/the-endo-update-omar-ikram-sydney-2027/tickets?widget=popup">Secure your place &middot; <span data-offer>$1,870 + GST</span><span data-after-offer>$2,200 + GST</span></a>
 </div>
 
 <script>

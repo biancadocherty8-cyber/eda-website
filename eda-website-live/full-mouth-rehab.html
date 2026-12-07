@@ -190,6 +190,15 @@ h2{font-weight:800;font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-0.02em;l
 footer{background:#06101f;color:rgba(244,236,220,.55);font-size:12.5px;text-align:center;padding:26px 22px}
 footer a{color:rgba(244,236,220,.75)}
 </style>
+<!-- 2027 launch offer: wording marked data-offer takes itself down when the offer ends -->
+<script>try{if(Date.now()>=Date.parse('2027-01-01T00:00:00+11:00'))document.documentElement.className+=' offer-over';}catch(e){}</script>
+<style>[data-after-offer]{display:none!important}.offer-over [data-offer]{display:none!important}.offer-over span[data-after-offer],.offer-over em[data-after-offer]{display:inline!important}.offer-over p[data-after-offer],.offer-over div[data-after-offer]{display:block!important}</style>
+<style>/* launch prices: the usual price struck through beside the 15% off price */
+.was{text-decoration:line-through;font-weight:400;opacity:.62;margin-right:.4em;white-space:nowrap}
+.course-card-foot .price .was{display:block;margin:0 0 3px;font-size:.76em;text-align:right}
+.course-card-foot .price{text-align:right}
+.reg-price .was{font-size:.5em;vertical-align:middle}
+</style>
 </head>
 <body>
 
@@ -205,7 +214,7 @@ footer a{color:rgba(244,236,220,.75)}
     </div>
     <div class="hero-cta">
       <a href="#dates" class="btn gold">Book your seat <span>→</span></a>
-      <span class="hero-note"><strong>$3,454.55 + GST</strong> incl. materials · Limited seats · 16 hours CPD</span>
+      <span class="hero-note"><strong><span data-offer><s class="was">$3,454.55</s>$2,936.36 + GST</span><span data-after-offer>$3,454.55 + GST</span></strong> incl. materials · Limited seats · 16 hours CPD</span>
       <div class="avatars">
         <div class="stack"><i>A</i><i>K</i><i>S</i><i>+</i></div>
         <div class="meta"><b>★★★★★ 5/5</b><br>1,500+ dentists trained</div>

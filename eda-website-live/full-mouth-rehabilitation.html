@@ -1647,6 +1647,12 @@ html[data-pal="logo1"] .dates .container{display:block}
 html[data-pal="logo1"] .dates .container > .wl-band{margin:38px 0 0;max-width:1080px}
 html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
 </style>
+<style>/* launch prices: the usual price struck through beside the 15% off price */
+.was{text-decoration:line-through;font-weight:400;opacity:.62;margin-right:.4em;white-space:nowrap}
+.course-card-foot .price .was{display:block;margin:0 0 3px;font-size:.76em;text-align:right}
+.course-card-foot .price{text-align:right}
+.reg-price .was{font-size:.5em;vertical-align:middle}
+</style>
 </head>
 <body>
 
@@ -1700,7 +1706,7 @@ html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
           <a href="#dates" class="btn-gold">See dates &amp; book <span>→</span></a>
           <a href="#syllabus" class="btn-ghost">View the syllabus</a>
         </div>
-        <div class="hero-price-note"><strong>$3,454.55 + GST</strong> · 2 days · small cohort · 16 hours CPD</div>
+        <div class="hero-price-note"><strong><span data-offer><s class="was">$3,454.55</s>$2,936.36 + GST</span><span data-after-offer>$3,454.55 + GST</span></strong> · 2 days · small cohort · 16 hours CPD</div>
       </div>
 
       <!-- MOF: returning / aware traffic, assume they know EDA, push to commit -->
@@ -2071,10 +2077,10 @@ html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
         <div class="logi-row"><span class="logi-label">Scope</span><span class="logi-val">Diagnosis → delivery</span></div>
         <div class="logi-row"><span class="logi-label">CPD</span><span class="logi-val">16 hours · certificate</span></div>
         <div class="logi-price">
-          <div><div class="logi-price"><span class="amt">$3,454.55</span></div></div>
+          <div><div class="logi-price"><span class="amt"><span data-offer>$2,936.36</span><span data-after-offer>$3,454.55</span></span></div></div>
           <span class="per">+ GST · per attendee · incl. materials</span>
         </div>
-        <div class="logi-offer" data-offer><b>15% off</b> until 31 December 2026</div>
+        <div class="logi-offer" data-offer><b>15% off</b> until 31 December 2026 · usually $3,454.55 + GST</div>
         <a href="#dates" class="btn-gold">Choose your city <span>→</span></a>
       </div>
     </div>
