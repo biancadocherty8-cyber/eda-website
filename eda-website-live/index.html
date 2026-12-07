@@ -2093,15 +2093,34 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
 }
 </style>
 <style>@media (min-width:1180px){.course-grid{grid-template-columns:repeat(4,1fr);gap:52px 26px}}</style>
+<!-- 2027 launch offer: wording marked data-offer takes itself down when the offer ends -->
+<script>try{if(Date.now()>=Date.parse('2027-01-01T00:00:00+11:00'))document.documentElement.className+=' offer-over';}catch(e){}</script>
+<style>[data-after-offer]{display:none!important}.offer-over [data-offer]{display:none!important}.offer-over span[data-after-offer],.offer-over em[data-after-offer]{display:inline!important}.offer-over p[data-after-offer],.offer-over div[data-after-offer]{display:block!important}</style>
+<style>/* 2027 calendar launch */
+.cal-off{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 9px;border-radius:2px;background:var(--navy);color:#F4ECDC;white-space:nowrap}
+html[data-corners="curved"] .cal-off{border-radius:999px}
+.cal-sep[hidden]{display:none}
+.cal-terms{margin:18px 4px 0;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+.cal-strip-offer{color:rgba(var(--on-rgb),.82)}
+@media (max-width:760px){
+  .cal-course>a{display:block}
+  .cal-row .cal-tag{display:inline-block;margin:6px 0 0}
+  .cal-off{margin:6px 0 0;vertical-align:baseline}
+  /* one label per row on a phone: while the offer runs it is the 15% */
+  html:not(.offer-over) .cal-row .cal-tag-live:has(+ .cal-off){display:none}
+  .cal-terms{margin:14px 2px 0;font-size:12.5px}
+}
+</style>
 </head>
 <body>
 
 <!-- 2027 announcement bar -->
 <a class="cal-strip" href="#upcoming">
   <span class="cal-strip-dot" aria-hidden="true"></span>
-  <strong>2027 booking is open.</strong>
-  <span class="cal-strip-sub">First dates live, more released to the waitlist first.</span>
-  <em>See 2027 →</em>
+  <strong>The 2027 calendar is live.</strong>
+  <span class="cal-strip-offer" data-offer>15% off eligible masterclasses until 31 December.</span>
+  <em>See the dates →</em>
 </a>
 
 <nav>
@@ -2182,73 +2201,116 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
     <div class="cal-head">
       <div>
         <div class="section-eyebrow">2027 calendar</div>
-        <h2 class="section-h">First 2027 dates open. <em>More to come.</em></h2>
-        <p class="section-lede">Booking opens to the waitlist first. Register your interest in a masterclass and we will send you the dates and the booking link before they go public.</p>
+        <h2 class="section-h">The 2027 calendar is live. <em data-offer>15% off until 31 December.</em><em data-after-offer>Choose your date.</em></h2>
+        <p class="section-lede" data-offer>To celebrate, enjoy 15% off eligible 2027 masterclasses until 31 December.</p>
+        <p class="section-lede" data-after-offer>Booking is open for every date below. Choose your masterclass and your city.</p>
       </div>
       <div class="cal-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Full refund up to 30 days before any course</div>
     </div>
 
-    <div class="cal-filters" role="group" aria-label="Filter the calendar" hidden>
-      <div class="cal-frow"><span class="cal-flabel">Course</span><div class="cal-chips"><button type="button" class="cal-chip" data-group="course" data-value="all" aria-pressed="true">All courses</button><button type="button" class="cal-chip" data-group="course" data-value="cvm" aria-pressed="false">Composite</button><button type="button" class="cal-chip" data-group="course" data-value="epv" aria-pressed="false">Porcelain</button><button type="button" class="cal-chip" data-group="course" data-value="aar" aria-pressed="false">Rehab</button><button type="button" class="cal-chip" data-group="course" data-value="imp" aria-pressed="false">Implants</button><button type="button" class="cal-chip" data-group="course" data-value="mse" aria-pressed="false">Surgical</button><button type="button" class="cal-chip" data-group="course" data-value="sche" aria-pressed="false">Dr Sche</button></div></div>
-      <div class="cal-frow"><span class="cal-flabel">City</span><div class="cal-chips"><button type="button" class="cal-chip" data-group="city" data-value="all" aria-pressed="true">All cities</button><button type="button" class="cal-chip" data-group="city" data-value="Sydney" aria-pressed="false">Sydney</button><button type="button" class="cal-chip" data-group="city" data-value="Melbourne" aria-pressed="false">Melbourne</button><button type="button" class="cal-chip" data-group="city" data-value="Perth" aria-pressed="false">Perth</button><button type="button" class="cal-chip" data-group="city" data-value="Brisbane" aria-pressed="false">Brisbane</button><button type="button" class="cal-chip" data-group="city" data-value="Adelaide" aria-pressed="false">Adelaide</button></div><span class="cal-count" id="calCount" aria-live="polite">17 dates</span></div>
+    <div class="cal-filters" role="group" aria-label="Filter the calendar">
+      <div class="cal-frow"><span class="cal-flabel">Course</span><div class="cal-chips"><button type="button" class="cal-chip" data-group="course" data-value="all" aria-pressed="true">All courses</button><button type="button" class="cal-chip" data-group="course" data-value="cvm" aria-pressed="false">Composite</button><button type="button" class="cal-chip" data-group="course" data-value="epv" aria-pressed="false">Porcelain</button><button type="button" class="cal-chip" data-group="course" data-value="aar" aria-pressed="false">Full Mouth Rehab</button><button type="button" class="cal-chip" data-group="course" data-value="mse" aria-pressed="false">Surgical</button><button type="button" class="cal-chip" data-group="course" data-value="endo" aria-pressed="false">Endo Update</button><button type="button" class="cal-chip" data-group="course" data-value="hulac" aria-pressed="false">Rehab Residency</button><button type="button" class="cal-chip" data-group="course" data-value="sche" aria-pressed="false">Dr Sche</button><button type="button" class="cal-chip" data-group="course" data-value="imp" aria-pressed="false">Implants</button></div></div>
+      <div class="cal-frow"><span class="cal-flabel">City</span><div class="cal-chips"><button type="button" class="cal-chip" data-group="city" data-value="all" aria-pressed="true">All cities</button><button type="button" class="cal-chip" data-group="city" data-value="Sydney" aria-pressed="false">Sydney</button><button type="button" class="cal-chip" data-group="city" data-value="Melbourne" aria-pressed="false">Melbourne</button><button type="button" class="cal-chip" data-group="city" data-value="Perth" aria-pressed="false">Perth</button><button type="button" class="cal-chip" data-group="city" data-value="Brisbane" aria-pressed="false">Brisbane</button><button type="button" class="cal-chip" data-group="city" data-value="Adelaide" aria-pressed="false">Adelaide</button></div><span class="cal-count" id="calCount" aria-live="polite">16 dates</span></div>
     </div>
 
     <ol class="cal-list" id="calList">
       <li class="cal-row" data-card="The Endo Update, Sydney" data-course="endo" data-city="Sydney" data-end="2027-02-28" data-short="27-28 Feb &middot; Sydney">
         <div class="cal-date"><b>27-28 Feb</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="the-endo-update.html">The Endo Update with Dr Omar Ikram</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Sydney &middot; </span>2 days, 16 CPD hours</small></div>
+        <div class="cal-course"><a href="the-endo-update.html">The Endo Update with Dr Omar Ikram</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, 16 CPD hours</span></small></div>
         <div class="cal-city">Sydney</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="the-endo-update.html" aria-label="Book The Endo Update with Dr Omar Ikram, Sydney, 27-28 February 2027"><span>Book now</span></a></div>
       </li>
+      <li class="cal-row" data-course="epv" data-city="Sydney" data-end="2027-03-07" data-short="6-7 Mar &middot; Sydney">
+        <div class="cal-date"><b>6-7 Mar</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="porcelain-veneers.html">Exceptional Porcelain Veneers</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Sydney</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="porcelain-veneers.html#dates" aria-label="Book Exceptional Porcelain Veneers, Sydney, 6-7 March 2027"><span>Book now</span></a></div>
+      </li>
       <li class="cal-row" data-card="The Rehabilitation Residency, Melbourne" data-course="hulac" data-city="Melbourne" data-end="2027-03-14" data-short="13-14 Mar &middot; Melbourne">
         <div class="cal-date"><b>13-14 Mar</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="dr-hulac.html">The Rehabilitation Residency with Dr Sandra Hulac</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Melbourne &middot; </span>2 days, 16 CPD hours</small></div>
+        <div class="cal-course"><a href="dr-hulac.html">The Rehabilitation Residency with Dr Sandra Hulac</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, 16 CPD hours</span></small></div>
         <div class="cal-city">Melbourne</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="dr-hulac.html" aria-label="Book The Rehabilitation Residency with Dr Sandra Hulac, Melbourne, 13-14 March 2027"><span>Book now</span></a></div>
       </li>
       <li class="cal-row" data-course="mse" data-city="Perth" data-end="2027-04-11" data-short="10-11 Apr &middot; Perth">
         <div class="cal-date"><b>10-11 Apr</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Perth &middot; </span>2 days, hands-on</small></div>
+        <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Perth &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
         <div class="cal-city">Perth</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="surgical-extractions.html#dates" aria-label="Book Mastering Surgical Extractions, Perth, 10-11 April 2027"><span>Book now</span></a></div>
       </li>
+      <li class="cal-row" data-course="aar" data-city="Sydney" data-end="2027-04-18" data-short="17-18 Apr &middot; Sydney">
+        <div class="cal-date"><b>17-18 Apr</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="full-mouth-rehabilitation.html">Full Mouth Rehabilitation</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Sydney</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="full-mouth-rehabilitation.html#dates" aria-label="Book Full Mouth Rehabilitation, Sydney, 17-18 April 2027"><span>Book now</span></a></div>
+      </li>
       <li class="cal-row" data-course="mse" data-city="Melbourne" data-end="2027-05-02" data-short="1-2 May &middot; Melbourne">
         <div class="cal-date"><b>1-2 May</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Melbourne &middot; </span>2 days, hands-on</small></div>
+        <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
         <div class="cal-city">Melbourne</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="surgical-extractions.html#dates" aria-label="Book Mastering Surgical Extractions, Melbourne, 1-2 May 2027"><span>Book now</span></a></div>
       </li>
+      <li class="cal-row" data-course="cvm" data-city="Melbourne" data-end="2027-05-16" data-short="15-16 May &middot; Melbourne">
+        <div class="cal-date"><b>15-16 May</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="composite-veneers.html">Composite Veneer Masterclass</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Melbourne</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="composite-veneers.html#dates" aria-label="Book Composite Veneer Masterclass, Melbourne, 15-16 May 2027"><span>Book now</span></a></div>
+      </li>
+      <li class="cal-row" data-course="cvm" data-city="Perth" data-end="2027-06-20" data-short="19-20 Jun &middot; Perth">
+        <div class="cal-date"><b>19-20 Jun</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="composite-veneers.html">Composite Veneer Masterclass</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Perth &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Perth</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="composite-veneers.html#dates" aria-label="Book Composite Veneer Masterclass, Perth, 19-20 June 2027"><span>Book now</span></a></div>
+      </li>
+      <li class="cal-row" data-course="aar" data-city="Melbourne" data-end="2027-07-04" data-short="3-4 Jul &middot; Melbourne">
+        <div class="cal-date"><b>3-4 Jul</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="full-mouth-rehabilitation.html">Full Mouth Rehabilitation</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Melbourne</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="full-mouth-rehabilitation.html#dates" aria-label="Book Full Mouth Rehabilitation, Melbourne, 3-4 July 2027"><span>Book now</span></a></div>
+      </li>
+      <li class="cal-row" data-course="epv" data-city="Melbourne" data-end="2027-07-18" data-short="17-18 Jul &middot; Melbourne">
+        <div class="cal-date"><b>17-18 Jul</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="porcelain-veneers.html">Exceptional Porcelain Veneers</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Melbourne</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="porcelain-veneers.html#dates" aria-label="Book Exceptional Porcelain Veneers, Melbourne, 17-18 July 2027"><span>Book now</span></a></div>
+      </li>
+      <li class="cal-row" data-course="cvm" data-city="Brisbane" data-end="2027-07-25" data-short="24-25 Jul &middot; Brisbane">
+        <div class="cal-date"><b>24-25 Jul</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="composite-veneers.html">Composite Veneer Masterclass</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Brisbane &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Brisbane</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="composite-veneers.html#dates" aria-label="Book Composite Veneer Masterclass, Brisbane, 24-25 July 2027"><span>Book now</span></a></div>
+      </li>
+      <li class="cal-row" data-course="cvm" data-city="Sydney" data-end="2027-08-29" data-short="28-29 Aug &middot; Sydney">
+        <div class="cal-date"><b>28-29 Aug</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="composite-veneers.html">Composite Veneer Masterclass</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Sydney</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="composite-veneers.html#dates" aria-label="Book Composite Veneer Masterclass, Sydney, 28-29 August 2027"><span>Book now</span></a></div>
+      </li>
+      <li class="cal-row" data-course="aar" data-city="Perth" data-end="2027-09-05" data-short="4-5 Sep &middot; Perth">
+        <div class="cal-date"><b>4-5 Sep</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="full-mouth-rehabilitation.html">Full Mouth Rehabilitation</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Perth &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Perth</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="full-mouth-rehabilitation.html#dates" aria-label="Book Full Mouth Rehabilitation, Perth, 4-5 September 2027"><span>Book now</span></a></div>
+      </li>
       <li class="cal-row" data-course="mse" data-city="Sydney" data-end="2027-09-26" data-short="25-26 Sep &middot; Sydney">
         <div class="cal-date"><b>25-26 Sep</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Sydney &middot; </span>2 days, hands-on</small></div>
+        <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
         <div class="cal-city">Sydney</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="surgical-extractions.html#dates" aria-label="Book Mastering Surgical Extractions, Sydney, 25-26 September 2027"><span>Book now</span></a></div>
       </li>
       <li class="cal-row" data-card="Anterior Composite Intensive, Sydney" data-course="sche" data-city="Sydney" data-end="2027-11-21" data-short="20-21 Nov &middot; Sydney">
         <div class="cal-date"><b>20-21 Nov</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="dr-sche.html">Anterior Composite Intensive with Dr Viktor Sche</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Sydney &middot; </span>2 days, 26 CPD hours</small></div>
+        <div class="cal-course"><a href="dr-sche.html">Anterior Composite Intensive with Dr Viktor Sche</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, 26 CPD hours</span></small></div>
         <div class="cal-city">Sydney</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="dr-sche.html" aria-label="Book Anterior Composite Intensive with Dr Viktor Sche, Sydney, 20-21 November 2027"><span>Book now</span></a></div>
       </li>
-      <li class="cal-sep" aria-hidden="true"><b>More 2027 masterclasses</b><span>Dates are released to the waitlist first</span></li>
-      <li class="cal-row cal-row-open" data-course="cvm" data-city="" data-end="2099-12-31" data-short="Dates to be announced">
-        <div class="cal-date"><b>2027</b><span>Dates soon</span></div>
-        <div class="cal-course"><a href="composite-veneers.html">Composite Veneer Masterclass</a><small><span class="cal-nw">2 days, hands-on</span></small></div>
-        <div class="cal-city"></div>
-        <div class="cal-cta"><a class="cal-btn" href="#waitlist" data-interest="Composite Veneer Masterclass" aria-label="Register interest in Composite Veneer Masterclass"><span>Register<i> interest</i></span></a></div>
+      <li class="cal-row" data-course="cvm" data-city="Adelaide" data-end="2027-11-28" data-short="27-28 Nov &middot; Adelaide">
+        <div class="cal-date"><b>27-28 Nov</b><span>Sat to Sun</span></div>
+        <div class="cal-course"><a href="composite-veneers.html">Composite Veneer Masterclass</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Adelaide &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-city">Adelaide</div>
+        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="composite-veneers.html#dates" aria-label="Book Composite Veneer Masterclass, Adelaide, 27-28 November 2027"><span>Book now</span></a></div>
       </li>
-      <li class="cal-row cal-row-open" data-course="epv" data-city="" data-end="2099-12-31" data-short="Dates to be announced">
-        <div class="cal-date"><b>2027</b><span>Dates soon</span></div>
-        <div class="cal-course"><a href="porcelain-veneers.html">Exceptional Porcelain Veneers</a><small><span class="cal-nw">2 days, hands-on</span></small></div>
-        <div class="cal-city"></div>
-        <div class="cal-cta"><a class="cal-btn" href="#waitlist" data-interest="Exceptional Porcelain Veneers" aria-label="Register interest in Exceptional Porcelain Veneers"><span>Register<i> interest</i></span></a></div>
-      </li>
-      <li class="cal-row cal-row-open" data-course="aar" data-city="" data-end="2099-12-31" data-short="Dates to be announced">
-        <div class="cal-date"><b>2027</b><span>Dates soon</span></div>
-        <div class="cal-course"><a href="full-mouth-rehabilitation.html">Full Mouth Rehabilitation</a><small><span class="cal-nw">2 days, hands-on</span></small></div>
-        <div class="cal-city"></div>
-        <div class="cal-cta"><a class="cal-btn" href="#waitlist" data-interest="Full Mouth Rehabilitation" aria-label="Register interest in Full Mouth Rehabilitation"><span>Register<i> interest</i></span></a></div>
-      </li>
+      <li class="cal-sep" aria-hidden="true"><b>Still to come</b><span>Dates are released to the waitlist first</span></li>
       <li class="cal-row cal-row-open" data-course="imp" data-city="" data-end="2099-12-31" data-short="Dates to be announced">
         <div class="cal-date"><b>2027</b><span>Dates soon</span></div>
         <div class="cal-course"><a href="implants.html">The Implant Roadmap 101</a><small><span class="cal-nw">3 days, hands-on</span></small></div>
@@ -2258,6 +2320,7 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
     </ol>
     <button type="button" class="cal-more" id="calMore" hidden></button>
     <p class="cal-empty" id="calEmpty" hidden>No dates match that combination yet. <button type="button" id="calReset">Show all dates</button></p>
+    <p class="cal-terms" data-offer>Offer ends 31 December 2026. Excludes Dr Viktor Sche's Anterior Composite Intensive.</p>
   </div>
 </section>
 
@@ -2268,7 +2331,7 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
   var chips=[].slice.call(document.querySelectorAll('.cal-chip'));
   var empty=document.getElementById('calEmpty'), count=document.getElementById('calCount');
   var state={course:'all',city:'all'};
-  var more=document.getElementById('calMore'), FIRST=10;
+  var more=document.getElementById('calMore'), FIRST=8, sep=list.querySelector('.cal-sep');
   var collapsed=!!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);
   more.addEventListener('click',function(){ collapsed=false; apply(); });
 
@@ -2277,17 +2340,19 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
   rows=rows.filter(function(r){ if(r.getAttribute('data-end')<today){r.parentNode.removeChild(r);return false;} return true; });
 
   function apply(){
-    var n=0, unfiltered=(state.course==='all'&&state.city==='all'), clip=collapsed&&unfiltered;
+    var n=0, nd=0, tail=0, unfiltered=(state.course==='all'&&state.city==='all'), clip=collapsed&&unfiltered;
     rows.forEach(function(r){
       var ok=(state.course==='all'||r.getAttribute('data-course')===state.course)
            &&(state.city==='all'||r.getAttribute('data-city')===state.city);
-      if(ok) n++;
+      if(ok){ n++; if(r.className.indexOf('cal-row-open')<0) nd++; }
       r.hidden=!ok||(clip&&n>FIRST);
+      if(!r.hidden&&r.className.indexOf('cal-row-open')>=0) tail++;
     });
     more.hidden=!(clip&&n>FIRST);
-    more.textContent='Show all '+n+' dates';
+    more.textContent='Show all '+nd+' dates';
+    if(sep) sep.hidden=!tail;
     empty.hidden=n>0;
-    count.textContent=n+(n===1?' date':' dates');
+    count.textContent=nd?nd+(nd===1?' date':' dates'):(n?'Dates to be announced':'');
   }
   function set(group,value){
     state[group]=value;
@@ -2330,7 +2395,7 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
   <div class="wlt-in">
     <div class="wlt-copy">
       <div class="wlt-eyebrow">First access</div>
-      <strong>2027 booking opens to the waitlist first.</strong>
+      <strong>More 2027 dates are released to the waitlist first.</strong>
       <span id="wltSub">Tell us where to send the booking link. No spam, unsubscribe any time.</span>
       <div class="wlt-interest" id="wltInterest" hidden><span>Registering interest in</span> <b id="wltInterestText"></b><button type="button" id="wltInterestClear" aria-label="Clear the selected date">&times;</button></div>
     </div>
@@ -2419,48 +2484,48 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
     <div class="course-grid">
       <a href="composite-veneers.html" class="course-card">
         <div class="course-card-img">
-          <span class="course-card-tag tag-new">2027 dates soon</span>
+          <span class="course-card-tag tag-new">2027 dates open</span>
           <img loading="lazy" decoding="async" src="assets/home/card-composite.jpg" alt="An educator guiding an attendee through a composite veneer exercise" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;">
         </div>
         <div class="course-card-body">
           <h3>Composite Veneer Masterclass</h3>
           <p>Direct composite veneers. Monochromatic, cut-back/layered, and full layered techniques. Faculty: Dr. Aodhan, Dr. Kam, Dr. Po Yang.</p>
-          <div class="course-card-next" data-next-for="cvm"><span>Next</span> Dates to be announced</div>
+          <div class="course-card-next" data-next-for="cvm"><span>Next</span> 15-16 May &middot; Melbourne <i>+4 more</i></div>
           <div class="course-card-foot">
             <span class="meta">2 days · Hands-on</span>
-            <span class="price">From $2,800</span>
+            <span class="price">$2,727.27 + GST</span>
           </div>
         </div>
       </a>
 
       <a href="porcelain-veneers.html" class="course-card">
         <div class="course-card-img">
-          <span class="course-card-tag tag-new">2027 dates soon</span>
+          <span class="course-card-tag tag-new">2027 dates open</span>
           <img loading="lazy" decoding="async" src="assets/home/card-porcelain.jpg" alt="An educator demonstrating a preparation to an attendee at Exceptional Porcelain Veneers" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;">
         </div>
         <div class="course-card-body">
           <h3>Exceptional Porcelain Veneers</h3>
           <p>Diagnosis, preparation, bonding and occlusion for predictable porcelain veneer outcomes. Type I to IV prep, APT technique.</p>
-          <div class="course-card-next" data-next-for="epv"><span>Next</span> Dates to be announced</div>
+          <div class="course-card-next" data-next-for="epv"><span>Next</span> 6-7 Mar &middot; Sydney <i>+1 more</i></div>
           <div class="course-card-foot">
             <span class="meta">2 days · Hands-on</span>
-            <span class="price">From $3,500</span>
+            <span class="price">$3,454.55 + GST</span>
           </div>
         </div>
       </a>
 
       <a href="full-mouth-rehabilitation.html" class="course-card">
         <div class="course-card-img">
-          <span class="course-card-tag tag-new">2027 dates soon</span>
+          <span class="course-card-tag tag-new">2027 dates open</span>
           <img loading="lazy" decoding="async" src="assets/home/card-aar.jpg" alt="An educator presenting to the cohort at Full Mouth Rehabilitation" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;">
         </div>
         <div class="course-card-body">
           <h3>Full Mouth Rehabilitation</h3>
           <p>Full-mouth rehabilitation. Occlusion (Kois / Spear / Dawson / LVI / Pankey), VDO management, deprogramming. Diagnosis through to delivery.</p>
-          <div class="course-card-next" data-next-for="aar"><span>Next</span> Dates to be announced</div>
+          <div class="course-card-next" data-next-for="aar"><span>Next</span> 17-18 Apr &middot; Sydney <i>+2 more</i></div>
           <div class="course-card-foot">
             <span class="meta">2 days · Hands-on</span>
-            <span class="price">From $3,500</span>
+            <span class="price">$3,454.55 + GST</span>
           </div>
         </div>
       </a>
@@ -2524,7 +2589,7 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
           <div class="course-card-next" data-next-for="endo"><span>Next</span> 27-28 Feb &middot; Sydney</div>
           <div class="course-card-foot">
             <span class="meta">2 days · 16 CPD hours</span>
-            <span class="price">$2,200 + GST</span>
+            <span class="price">$2,000 + GST</span>
           </div>
         </div>
       </a>
@@ -2730,10 +2795,10 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
   </div>
   <div class="final-cta-inner">
     <div class="section-eyebrow" style="justify-content:center;color:var(--gold)">Your next cohort</div>
-    <h2>Stop watching from the sidelines. <em>Register for 2027.</em></h2>
-    <p>Cohorts sell out. 2027 dates are released to the waitlist first.</p>
+    <h2>Stop watching from the sidelines. <em>Book your 2027 date.</em></h2>
+    <p>Cohorts sell out. The 2027 calendar is open for booking.</p>
     <div class="final-cta-ctas">
-      <a href="#upcoming" class="btn-gold">Register interest <span>→</span></a>
+      <a href="#upcoming" class="btn-gold">See 2027 dates <span>→</span></a>
       <a href="#courses" class="btn-ghost">Compare masterclasses</a>
     </div>
   </div>
@@ -2816,7 +2881,7 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
       <h5>Academy</h5>
       <a href="#founders">Educators</a>
       <a href="#faq">FAQ</a>
-      <a href="#upcoming">2027 dates</a>
+      <a href="2027.html">2027 calendar</a>
     </div>
     <div class="footer-col">
       <h5>Connect</h5>
@@ -2835,7 +2900,7 @@ html[data-corners="curved"] .wlt-form input:focus{border:1px solid #fff;padding:
 <div class="mobile-cta-bar">
   <div class="mcta-info">
     <span class="mcta-label">2027</span>
-    <span class="mcta-text">First dates open · <em>more to come</em></span>
+    <span class="mcta-text"><span data-offer>15% off · <em>ends 31 Dec</em></span><span data-after-offer>Calendar live · <em>booking open</em></span></span>
   </div>
   <a href="#upcoming" class="mcta-button">See dates</a>
 </div>

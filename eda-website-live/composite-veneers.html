@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-pal="logo1" data-corners="curved">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,18 +8,18 @@
 <link rel="canonical" href="https://www.exceptionaldentalacademy.com/composite-veneers">
 
 <title>Composite Veneer Masterclass, Two-Day Hands-On Masterclass | EDA</title>
-<meta name="description" content="A two-day hands-on composite veneer masterclass for Australian dentists. Freehand layering, morphology, finishing and polishing turned into a predictable system. Sydney and Melbourne, 2026.">
+<meta name="description" content="A two-day hands-on composite veneer masterclass for Australian dentists. Freehand layering, morphology, finishing and polishing turned into a predictable system. Melbourne, Perth, Brisbane, Sydney and Adelaide, 2027.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Exceptional Dental Academy">
 <meta property="og:title" content="Composite Veneer Masterclass, Two-Day Hands-On Masterclass | EDA">
-<meta property="og:description" content="A two-day hands-on composite veneer masterclass for Australian dentists. Freehand layering, morphology, finishing and polishing turned into a predictable system. Sydney and Melbourne, 2026.">
+<meta property="og:description" content="A two-day hands-on composite veneer masterclass for Australian dentists. Freehand layering, morphology, finishing and polishing turned into a predictable system. Melbourne, Perth, Brisbane, Sydney and Adelaide, 2027.">
 <meta property="og:url" content="https://www.exceptionaldentalacademy.com/composite-veneers">
 <meta property="og:image" content="https://www.exceptionaldentalacademy.com/assets/composite-veneers-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Composite Veneer Masterclass, Two-Day Hands-On Masterclass | EDA">
-<meta name="twitter:description" content="A two-day hands-on composite veneer masterclass for Australian dentists. Freehand layering, morphology, finishing and polishing turned into a predictable system. Sydney and Melbourne, 2026.">
+<meta name="twitter:description" content="A two-day hands-on composite veneer masterclass for Australian dentists. Freehand layering, morphology, finishing and polishing turned into a predictable system. Melbourne, Perth, Brisbane, Sydney and Adelaide, 2027.">
 <meta name="twitter:image" content="https://www.exceptionaldentalacademy.com/assets/composite-veneers-share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,13 +27,13 @@
 
 <style>
 :root {
-  --navy: #0B2345;
-  --navy-deep: #07182F;
-  --navy-soft: #16335C;
-  --gold: #0B2345;
-  --gold-soft: #16335C;
+  --navy: initial;
+  --navy-deep: initial;
+  --navy-soft: initial;
+  --gold: var(--navy);
+  --gold-soft: var(--navy-soft);
   --btn-fg: #F4ECDC;
-  --btn-bg: #0B2345;
+  --btn-bg: var(--navy);
   --cream: #F4ECDC;
   --paper: #F4F0E6;
   --bone: #ECE6D7;
@@ -53,7 +53,7 @@ nav, .hero, .system, .results, .final-cta, footer, .day-head,
 .logistics-card, .who-check, .aud-toggle, .mobile-cta-bar, .video-tile {
   --gold: #E3DCC9;
   --gold-soft: #EFEADB;
-  --btn-fg: #0B2345;
+  --btn-fg: var(--navy);
   --btn-bg: #F4ECDC;
 }
 .date-book:hover { color: var(--cream); }
@@ -77,13 +77,13 @@ image-slot {
   width: 100%;
   height: 100%;
   background: linear-gradient(135deg, #1a2d52, #0a1932);
-  color: rgba(244, 236, 220, 0.92);
+  color: rgba(var(--on-rgb), 0.92);
 }
 
 /* ============ NAV ============ */
 nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(10, 25, 50, 0.94);
+  background: rgba(var(--navy-rgb), 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--rule);
@@ -115,7 +115,7 @@ nav {
 .nav-links { display: flex; gap: 30px; align-items: center; }
 .nav-links a {
   font-size: 14px;
-  color: rgba(244,236,220,0.78);
+  color: rgba(var(--on-rgb),0.78);
   font-weight: 500;
   transition: color 0.2s;
 }
@@ -189,7 +189,7 @@ h1.hero-h em {
 .hero-sub {
   font-size: 18px;
   line-height: 1.6;
-  color: rgba(244, 236, 220, 0.78);
+  color: rgba(var(--on-rgb), 0.78);
   max-width: 530px;
   margin-bottom: 28px;
 }
@@ -209,14 +209,14 @@ h1.hero-h em {
 .btn-ghost {
   background: transparent;
   color: var(--cream);
-  border-color: rgba(244,236,220,0.28);
+  border-color: rgba(var(--on-rgb),0.28);
 }
 .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 .btn-dark { background: var(--navy); color: var(--cream); }
 .btn-dark:hover { background: var(--navy-soft); transform: translateY(-2px); }
 .hero-price-note {
   font-size: 13.5px;
-  color: rgba(244,236,220,0.6);
+  color: rgba(var(--on-rgb),0.6);
   font-weight: 500;
 }
 .hero-price-note strong { color: var(--cream); font-weight: 700; }
@@ -255,19 +255,19 @@ body.aud-mof .aud.aud-mof { display: block; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(6,16,36,0.92);
+  background: rgba(var(--deep-rgb),0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--rule);
   border-radius: 999px;
   padding: 5px 5px 5px 14px;
-  box-shadow: 0 10px 30px rgba(6,16,36,0.35);
+  box-shadow: 0 10px 30px rgba(var(--deep-rgb),0.35);
 }
 .aud-toggle-label {
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(244,236,220,0.55);
+  color: rgba(var(--on-rgb),0.55);
   font-weight: 700;
   margin-right: 6px;
 }
@@ -282,7 +282,7 @@ body.aud-mof .aud.aud-mof { display: block; }
   padding: 7px 13px;
   border-radius: 999px;
   background: transparent;
-  color: rgba(244,236,220,0.7);
+  color: rgba(var(--on-rgb),0.7);
   transition: background 0.2s, color 0.2s;
 }
 .aud-toggle button:hover { color: var(--cream); }
@@ -300,8 +300,8 @@ body.aud-mof .aud.aud-mof { display: block; }
   margin-top: 28px;
   padding: 22px;
   border-radius: 12px;
-  background: rgba(244,236,220,0.05);
-  border: 1px solid rgba(244,236,220,0.14);
+  background: rgba(var(--on-rgb),0.05);
+  border: 1px solid rgba(var(--on-rgb),0.14);
 }
 .hero-cities-label {
   width: 100%;
@@ -340,12 +340,12 @@ body.aud-mof .aud.aud-mof { display: block; }
   align-items: center;
   gap: 8px;
   letter-spacing: -0.01em;
-  box-shadow: 0 6px 18px rgba(6,16,36,0.28);
+  box-shadow: 0 6px 18px rgba(var(--deep-rgb),0.28);
   transition: transform 0.18s, box-shadow 0.18s;
 }
 .city-pill:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(6,16,36,0.4);
+  box-shadow: 0 12px 26px rgba(var(--deep-rgb),0.4);
 }
 .city-pill span { color: #C2393F; font-weight: 700; font-size: 9px; }
 .city-pill em {
@@ -375,7 +375,7 @@ body.aud-mof .aud.aud-mof { display: block; }
 .hero-photo-tag {
   position: absolute;
   bottom: 14px; left: 14px;
-  background: rgba(6,16,36,0.78);
+  background: rgba(var(--deep-rgb),0.78);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   color: var(--cream);
@@ -562,7 +562,7 @@ section { padding: 100px 32px; position: relative; }
 .system { background: var(--navy); color: var(--cream); }
 .system .section-eyebrow { color: var(--gold); }
 .system .section-h { color: var(--cream); }
-.system .section-lede { color: rgba(244,236,220,0.7); }
+.system .section-lede { color: rgba(var(--on-rgb),0.7); }
 .timeline {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -613,7 +613,7 @@ section { padding: 100px 32px; position: relative; }
 .tl-note {
   display: block;
   font-size: 11px;
-  color: rgba(244,236,220,0.5);
+  color: rgba(var(--on-rgb),0.5);
   font-weight: 500;
   margin-top: 2px;
 }
@@ -753,7 +753,7 @@ section { padding: 100px 32px; position: relative; }
 .results { background: var(--navy); color: var(--cream); }
 .results .section-h { color: var(--cream); }
 .results .section-eyebrow { color: var(--gold); }
-.results .section-lede { color: rgba(244,236,220,0.7); }
+.results .section-lede { color: rgba(var(--on-rgb),0.7); }
 .results-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -788,7 +788,7 @@ section { padding: 100px 32px; position: relative; }
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cream);
-  background: rgba(6,16,36,0.7);
+  background: rgba(var(--deep-rgb),0.7);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   padding: 4px 8px;
@@ -803,7 +803,7 @@ section { padding: 100px 32px; position: relative; }
   color: var(--cream);
   margin-bottom: 4px;
 }
-.case-meta { font-size: 12.5px; color: rgba(244,236,220,0.55); font-weight: 500; }
+.case-meta { font-size: 12.5px; color: rgba(var(--on-rgb),0.55); font-weight: 500; }
 .case-meta strong { color: var(--gold); font-weight: 600; }
 
 /* ============ FACULTY ============ */
@@ -855,10 +855,10 @@ section { padding: 100px 32px; position: relative; }
   cursor: pointer;
   transition: transform 0.3s, box-shadow 0.3s;
 }
-.video-tile:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgba(10, 25, 50, 0.18); }
+.video-tile:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgba(var(--navy-rgb), 0.18); }
 .video-tile-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(6,16,36,0.95) 0%, transparent 35%, transparent 55%, rgba(6,16,36,0.4) 100%);
+  background: linear-gradient(to top, rgba(var(--deep-rgb),0.95) 0%, transparent 35%, transparent 55%, rgba(var(--deep-rgb),0.4) 100%);
   z-index: 2;
 }
 .video-tile-label {
@@ -956,7 +956,7 @@ section { padding: 100px 32px; position: relative; }
   gap: 16px;
 }
 .logi-row:last-of-type { border-bottom: none; }
-.logi-label { font-size: 13px; color: rgba(244,236,220,0.6); font-weight: 500; }
+.logi-label { font-size: 13px; color: rgba(var(--on-rgb),0.6); font-weight: 500; }
 .logi-val { font-size: 14.5px; color: var(--cream); font-weight: 700; text-align: right; }
 .logi-val em { font-family: var(--serif); font-style: italic; color: var(--gold); font-weight: 500; }
 .logi-price {
@@ -974,7 +974,7 @@ section { padding: 100px 32px; position: relative; }
   letter-spacing: -0.03em;
   color: var(--cream);
 }
-.logi-price .per { font-size: 12.5px; color: rgba(244,236,220,0.6); font-weight: 500; }
+.logi-price .per { font-size: 12.5px; color: rgba(var(--on-rgb),0.6); font-weight: 500; }
 .logistics-card .btn-gold { width: 100%; justify-content: center; }
 
 /* ============ DATES / BOOK ============ */
@@ -1016,9 +1016,9 @@ section { padding: 100px 32px; position: relative; }
   white-space: nowrap;
 }
 .status-fast { background: rgba(194,57,63,0.1); color: var(--red); }
-.status-sold { background: rgba(10,25,50,0.06); color: var(--ink-soft); }
+.status-sold { background: rgba(var(--navy-rgb),0.06); color: var(--ink-soft); }
 .date-book-disabled { opacity: 0.4; pointer-events: none; cursor: default; }
-.status-open { background: rgba(10,25,50,0.06); color: var(--ink-soft); }
+.status-open { background: rgba(var(--navy-rgb),0.06); color: var(--ink-soft); }
 .date-book {
   font-size: 13px;
   font-weight: 700;
@@ -1067,7 +1067,7 @@ section { padding: 100px 32px; position: relative; }
 .final-cta-bg::after {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(rgba(6,16,36,0.68), rgba(6,16,36,0.86));
+  background: linear-gradient(rgba(var(--deep-rgb),0.68), rgba(var(--deep-rgb),0.86));
 }
 .final-cta-inner {
   position: relative;
@@ -1086,13 +1086,13 @@ section { padding: 100px 32px; position: relative; }
   margin-bottom: 20px;
 }
 .final-cta h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--gold); }
-.final-cta p { color: rgba(244,236,220,0.78); font-size: 17px; margin-bottom: 32px; }
+.final-cta p { color: rgba(var(--on-rgb),0.78); font-size: 17px; margin-bottom: 32px; }
 .final-cta-ctas { display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 
 /* ============ FOOTER ============ */
 footer {
   background: var(--navy-deep);
-  color: rgba(244,236,220,0.6);
+  color: rgba(var(--on-rgb),0.6);
   padding: 72px 32px 36px;
   border-top: 1px solid var(--rule);
 }
@@ -1126,7 +1126,7 @@ footer {
   display: block;
   font-size: 14px;
   padding: 5px 0;
-  color: rgba(244,236,220,0.62);
+  color: rgba(var(--on-rgb),0.62);
   transition: color 0.2s;
 }
 .footer-col a:hover { color: var(--gold); }
@@ -1136,7 +1136,7 @@ footer {
   border-top: 1px solid var(--rule);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
   font-size: 12.5px;
-  color: rgba(244,236,220,0.4);
+  color: rgba(var(--on-rgb),0.4);
 }
 
 /* ============ MOBILE STICKY BAR ============ */
@@ -1151,7 +1151,7 @@ footer {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 -8px 32px rgba(6, 16, 36, 0.45);
+  box-shadow: 0 -8px 32px rgba(var(--deep-rgb), 0.45);
 }
 .mcta-info { flex: 1; min-width: 0; }
 .mcta-label {
@@ -1203,20 +1203,20 @@ footer {
 .nav-dropdown{position:relative;display:inline-block}
 .nav-dd-toggle{display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;margin:0;cursor:pointer;
   font-family:inherit;font-size:14px;font-weight:500;line-height:inherit;
-  color:rgba(244,236,220,0.78);transition:color .2s}
+  color:rgba(var(--on-rgb),0.78);transition:color .2s}
 .nav-dd-toggle:hover,.nav-dropdown.open .nav-dd-toggle,.nav-dd-toggle:focus-visible{color:#F4ECDC}
 .nav-dd-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
 .nav-dropdown.open .nav-dd-toggle svg{transform:rotate(180deg)}
 .nav-dd-menu{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);
-  min-width:266px;background:#fff;border:1px solid rgba(11,35,69,.12);border-radius:10px;
-  box-shadow:0 24px 60px rgba(7,24,47,.22);padding:8px;display:flex;flex-direction:column;
+  min-width:266px;background:#fff;border:1px solid rgba(var(--navy-rgb),.12);border-radius:10px;
+  box-shadow:0 24px 60px rgba(var(--deep-rgb),.22);padding:8px;display:flex;flex-direction:column;
   opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;z-index:200}
 .nav-dropdown.open .nav-dd-menu,.nav-dropdown:hover .nav-dd-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
 .nav-dd-menu a{display:block;padding:10px 14px;border-radius:7px;font-size:14.5px;font-weight:600;
-  color:#0B2345;text-decoration:none;white-space:nowrap;line-height:1.3}
-.nav-dd-menu a:hover,.nav-dd-menu a:focus-visible{background:#F4ECDC;color:#0B2345}
-.nav-dd-menu .nav-dd-all{margin-top:6px;padding-top:12px;border-top:1px solid rgba(11,35,69,.1);
-  font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#96742c;border-radius:0}
+  color:var(--navy);text-decoration:none;white-space:nowrap;line-height:1.3}
+.nav-dd-menu a:hover,.nav-dd-menu a:focus-visible{background:#F4ECDC;color:var(--navy)}
+.nav-dd-menu .nav-dd-all{margin-top:6px;padding-top:12px;border-top:1px solid rgba(var(--navy-rgb),.1);
+  font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);border-radius:0}
 .nav-dd-menu .nav-dd-all:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){ .nav-dropdown{display:none} }
 </style>
@@ -1238,7 +1238,7 @@ document.addEventListener('DOMContentLoaded',function(){
 .nav-burger span{display:block;height:2px;width:100%;background:#F4ECDC;border-radius:2px;
   transition:transform .25s ease,opacity .2s ease}
 .nav-burger span + span{margin-top:5px}
-.nav-burger:focus-visible{outline:2px solid #D4AE5C;outline-offset:2px}
+.nav-burger:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 @media (max-width:860px){
   .nav-burger{display:block}
@@ -1247,7 +1247,7 @@ document.addEventListener('DOMContentLoaded',function(){
   /* the links become a drop-down panel under the bar */
   nav .nav-links{position:absolute;top:100%;left:0;right:0;
     flex-direction:column;align-items:stretch;gap:0;
-    background:#0B2345;border-top:1px solid rgba(244,236,220,.14);
+    background:var(--navy);border-top:1px solid rgba(var(--on-rgb),.14);
     box-shadow:0 24px 50px rgba(5,14,30,.45);
     padding:6px 0 14px;margin:0;
     max-height:calc(100vh - 100%);overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -1256,24 +1256,24 @@ document.addEventListener('DOMContentLoaded',function(){
 
   nav.nav-open .nav-links a:not(.nav-cta){display:flex;align-items:center;
     min-height:48px;padding:0 22px;font-size:16px;color:#F4ECDC;
-    border-bottom:1px solid rgba(244,236,220,.08)}
-  nav.nav-open .nav-links a:not(.nav-cta):active{background:rgba(244,236,220,.08)}
+    border-bottom:1px solid rgba(var(--on-rgb),.08)}
+  nav.nav-open .nav-links a:not(.nav-cta):active{background:rgba(var(--on-rgb),.08)}
 
   /* courses list sits open inside the panel, no hover needed */
   nav.nav-open .nav-dropdown{display:block;position:static}
   nav.nav-open .nav-dd-toggle{display:flex;width:100%;min-height:48px;padding:0 22px;
     font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-    color:#D4AE5C;border-bottom:1px solid rgba(244,236,220,.08)}
+    color:var(--gold);border-bottom:1px solid rgba(var(--on-rgb),.08)}
   nav.nav-open .nav-dd-toggle svg{display:none}
   nav.nav-open .nav-dd-menu{position:static;transform:none;opacity:1;visibility:visible;
     min-width:0;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0}
   nav.nav-open .nav-links .nav-dd-menu a:not(.nav-cta){min-height:46px;padding:0 22px 0 34px;
     font-size:15px;font-weight:500;text-transform:none;letter-spacing:normal;
-    color:rgba(244,236,220,.82);background:transparent;border-bottom:1px solid rgba(244,236,220,.06)}
-  nav.nav-open .nav-links .nav-dd-menu a:not(.nav-cta):active{background:rgba(244,236,220,.08)}
+    color:rgba(var(--on-rgb),.82);background:transparent;border-bottom:1px solid rgba(var(--on-rgb),.06)}
+  nav.nav-open .nav-links .nav-dd-menu a:not(.nav-cta):active{background:rgba(var(--on-rgb),.08)}
   nav.nav-open .nav-links .nav-dd-menu a.nav-dd-all{font-size:13.5px;font-weight:600;
-    text-transform:none;letter-spacing:normal;color:rgba(244,236,220,.6);
-    border-bottom:1px solid rgba(244,236,220,.08)}
+    text-transform:none;letter-spacing:normal;color:rgba(var(--on-rgb),.6);
+    border-bottom:1px solid rgba(var(--on-rgb),.08)}
 
   /* Book a Seat stays in the bar, and repeats at the foot of the panel */
   nav.nav-open .nav-links .nav-cta{margin:14px 22px 0;justify-content:center;
@@ -1290,20 +1290,20 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <style>
 /* ===== compact 2027 waitlist strip ===== */
-.wlt{background:#0B2345;border-top:1px solid rgba(212,174,92,.3);border-bottom:1px solid rgba(212,174,92,.3);padding:0;margin:0}
+.wlt{background:var(--navy);border-top:1px solid rgba(212,174,92,.3);border-bottom:1px solid rgba(212,174,92,.3);padding:0;margin:0}
 .wlt-in{max-width:1100px;margin:0 auto;padding:26px 22px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .wlt-copy{flex:1 1 300px;min-width:0}
-.wlt-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D4AE5C;margin-bottom:5px}
+.wlt-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
 .wlt-copy strong{display:block;font-size:17px;font-weight:700;color:#fff;line-height:1.25;letter-spacing:-.01em}
-.wlt-copy span{display:block;font-size:13.5px;color:rgba(244,236,220,.72);margin-top:4px}
+.wlt-copy span{display:block;font-size:13.5px;color:rgba(var(--on-rgb),.72);margin-top:4px}
 .wlt-form{flex:1 1 420px;display:flex;gap:9px;flex-wrap:wrap;min-width:0}
 .wlt-form input{flex:1 1 150px;min-width:0;padding:12px 13px;border:1px solid rgba(255,255,255,.2);border-radius:6px;
   font-family:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.07)}
-.wlt-form input::placeholder{color:rgba(244,236,220,.55)}
-.wlt-form input:focus{outline:2px solid #D4AE5C;outline-offset:-1px;background:rgba(255,255,255,.11)}
-.wlt-form button{flex:0 0 auto;min-height:46px;background:#D4AE5C;color:#0B2345;font-family:inherit;font-weight:800;
+.wlt-form input::placeholder{color:rgba(var(--on-rgb),.55)}
+.wlt-form input:focus{outline:2px solid var(--gold);outline-offset:-1px;background:rgba(255,255,255,.11)}
+.wlt-form button{flex:0 0 auto;min-height:46px;background:var(--gold);color:var(--navy);font-family:inherit;font-weight:800;
   font-size:15px;padding:0 22px;border:0;border-radius:6px;cursor:pointer;transition:background .15s}
-.wlt-form button:hover{background:#c39a44}
+.wlt-form button:hover{background:var(--gold)}
 .wlt-form button:disabled{opacity:.6;cursor:default}
 .wlt-msg{flex:1 1 100%;font-size:13.5px;font-weight:600;margin-top:2px;display:none}
 .wlt-msg.show{display:block}
@@ -1315,13 +1315,117 @@ document.addEventListener('DOMContentLoaded',function(){
   .wlt-form button{flex:1 1 100%;min-height:48px}
 }
 </style>
+<style id="eda-skin">
+/* ===== Homepage design on every page: logo navy (#0B2643) on off-white (#F3EEE8), Cormorant display type, curved corners ===== */
+:root{--on-rgb:244,236,220;--display:'Cormorant Garamond','Times New Roman',serif}
+html[data-pal="logo1"]{--navy:#0B2643;--navy-deep:#081C33;--navy-soft:#1A3A5E;--navy-x:#06162A;--navy-rgb:11,38,67;--deep-rgb:8,28,51;--paper:#F3EEE8;--cream:#F1EBE2;--bone:#E9E3DA}
+html[data-pal="logo1"] body{background:var(--paper);font-variant-numeric:lining-nums}
+
+/* light bands: navigation, hero, page heads, waitlist, results. The closing block and footer stay navy. */
+html[data-pal="logo1"] nav,html[data-pal="logo1"] .hero,html[data-pal="logo1"] .page-head,html[data-pal="logo1"] .wlt,html[data-pal="logo1"] .results{--on-rgb:11,38,67;--cream:#0B2643;--gold:var(--navy);--gold-soft:var(--navy-soft);--btn-bg:var(--navy);--btn-fg:#F4ECDC;--rule:rgba(11,38,67,.14)}
+html[data-pal="logo1"] nav{background:rgba(243,238,232,.94)!important;border-bottom:1px solid var(--rule-dark)}
+html[data-pal="logo1"] .hero,html[data-pal="logo1"] .page-head{background:linear-gradient(180deg,#F3EEE8 0%,#E9E3DA 100%)!important}
+html[data-pal="logo1"] .hero::before,html[data-pal="logo1"] .page-head::before,html[data-pal="logo1"] .hero::after,html[data-pal="logo1"] .page-head::after{display:none}
+html[data-pal="logo1"] .wlt{background:#E6DFCF!important;border-color:var(--rule-dark)}
+html[data-pal="logo1"] .results{background:#EAE4D6!important}
+/* things that sit on photographs or stay dark inside a light band keep light text */
+html[data-pal="logo1"] .case-pair,html[data-pal="logo1"] .case-single,html[data-pal="logo1"] .hero-photo-wrap,html[data-pal="logo1"] .head-photo-stack,html[data-pal="logo1"] .video-tile,html[data-pal="logo1"] .video-wrap,html[data-pal="logo1"] .wl-card,html[data-pal="logo1"] .aud-toggle,html[data-pal="logo1"] .city-pill em{--on-rgb:244,236,220;--cream:#F4ECDC;--gold:#E3DCC9;--gold-soft:#EFEADB}
+html[data-pal="logo1"] .nav-burger span{background:#0B2643}
+html[data-pal="logo1"] .wlt-eyebrow,html[data-pal="logo1"] .wlt-interest b{color:#0B2643}
+html[data-pal="logo1"] .wlt-form input{color:#0B2643;background:rgba(255,255,255,.55);border:1px solid rgba(11,38,67,.28)}
+html[data-pal="logo1"] .wlt-form input:focus{border-color:#0B2643;background:#fff}
+html[data-pal="logo1"] .wlt-form button{background:#0B2643;color:#F4ECDC}
+html[data-pal="logo1"] .wlt-msg.ok{color:#1F6B45}
+html[data-pal="logo1"] .wlt-msg.err{color:#A3312F}
+html[data-pal="logo1"] nav .nav-cta,html[data-pal="logo1"] nav .nav-links a.nav-cta{background:#0B2643;color:#F4ECDC!important}
+@media (max-width:860px){ html[data-pal="logo1"] nav .nav-links a.nav-cta{background:#F4ECDC;color:#0B2643!important} html[data-pal="logo1"] nav .nav-links{--on-rgb:244,236,220;--cream:#F4ECDC;--gold:#E3DCC9;--btn-bg:#F4ECDC;--btn-fg:#0B2643} }
+
+/* ---------- type ---------- */
+h1.hero-h,.page-head h1,.section-h,.final-cta h2,.eda-sub-h{font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:1.02;text-wrap:balance;font-variant-numeric:lining-nums}
+h1.hero-h{font-size:clamp(2.7rem,4.6vw,4.2rem);margin-bottom:26px}
+.page-head h1{font-size:clamp(2.7rem,5vw,4.4rem)}
+.section-h{font-size:clamp(2.3rem,4.2vw,3.7rem);margin-bottom:22px}
+.final-cta h2{font-size:clamp(2.6rem,5.2vw,4.6rem);margin-bottom:26px}
+h1.hero-h em,.page-head h1 em,.section-h em,.final-cta h2 em{font-weight:500;letter-spacing:-.016em}
+.section-lede{font-size:17.5px;line-height:1.66}
+body{counter-reset:sec}
+.section-eyebrow,.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:600}
+.section-eyebrow{counter-increment:sec;gap:14px;margin-bottom:22px;align-items:baseline}
+.section-eyebrow::before{content:counter(sec,decimal-leading-zero);width:auto;height:auto;background:none;font-family:var(--display);font-style:italic;font-weight:500;
+  font-size:20px;letter-spacing:0;line-height:1;opacity:.7}
+
+section h2,.modal h2,.stage h1,.stage h2{font-family:var(--display);font-weight:500;letter-spacing:-.018em;line-height:1.05}
+section h2 em,.stage h2 em{font-weight:500}
+
+/* ---------- controls ---------- */
+.btn-gold,.btn-ghost,.btn-dark{border-radius:999px;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;font-weight:700;padding:19px 28px;gap:14px}
+.btn-gold:hover,.btn-dark:hover,.nav-cta:hover{transform:none}
+.all-link{text-transform:uppercase;letter-spacing:.14em;font-size:11.5px}
+.brand{font-family:var(--display);font-weight:500;font-size:21px;letter-spacing:.004em}
+.nav-cta{border-radius:999px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;padding:13px 20px}
+@media (max-width:860px){ .brand{font-size:18.5px;min-width:0} .nav-inner{flex-wrap:nowrap;padding:14px 18px} }
+@media (min-width:861px){ .nav-links{gap:34px} .nav-links > a:not(.nav-cta),.nav-dd-toggle{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500} }
+
+.founder-name,.fac-name,.faculty-card h3,.faculty-card h4{font-family:var(--display);font-weight:500;letter-spacing:-.014em;line-height:1.05}
+.founder-name{font-size:34px}
+/* the real logo mark, as on the homepage */
+img.brand-mark{width:26px;height:26px;border-radius:50%;object-fit:cover;background:none;display:block;flex:0 0 auto}
+
+/* ---------- curved corners ---------- */
+.hero-photo-main,.hero-photo-sm-1,.hero-photo-sm-2,.who-img,.handson-single,.handson-img-stack > *,.fac-portrait,.founder-portrait,.head-photo-stack > *,
+.case-pair,.case-single,.video-tile,.video-wrap,.card-thumb{border-radius:20px;overflow:hidden}
+.outcome,.day,.logistics-card,.faculty-card,.card,.course-card,.wl-card,.founder-creds,.hero-cities,.modal{border-radius:18px}
+.day,.card,.course-card,.faculty-card{overflow:hidden}
+.hero-photo-tag,.founder-portrait-tag,.case-half-label{border-radius:10px}
+.wlt-form input,.wlt-form button,.wl-form input,.wl-form button,.gate-form input,.gate-form select{border-radius:999px}
+.wlt-form input,.wl-form input{padding-left:20px;padding-right:20px}
+</style>
+<!-- 2027 launch offer: wording marked data-offer takes itself down when the offer ends -->
+<script>try{if(Date.now()>=Date.parse('2027-01-01T00:00:00+11:00'))document.documentElement.className+=' offer-over';}catch(e){}</script>
+<style>[data-after-offer]{display:none!important}.offer-over [data-offer]{display:none!important}.offer-over span[data-after-offer],.offer-over em[data-after-offer]{display:inline!important}.offer-over p[data-after-offer],.offer-over div[data-after-offer]{display:block!important}</style>
+<style>/* 2027 launch bar */
+.launch-bar{display:flex;align-items:center;justify-content:center;gap:6px 10px;flex-wrap:wrap;background:#06172B;color:rgba(244,236,220,.78);text-decoration:none;padding:10px 20px;font:500 12.5px/1.35 Inter,system-ui,sans-serif;letter-spacing:.02em;text-align:center;transition:background .2s}
+.launch-bar:hover{background:#0B2643}
+.launch-bar strong{color:#F4ECDC;font-weight:700}
+.launch-bar em{font-style:normal;font-weight:700;color:#F4ECDC;border-bottom:1px solid rgba(244,236,220,.35);padding-bottom:1px;white-space:nowrap}
+.launch-bar i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#7FD6A1;box-shadow:0 0 0 4px rgba(127,214,161,.16)}
+@media (max-width:640px){.launch-bar{padding:9px 14px;font-size:12px}}
+</style>
+<style>/* 2027 calendar launch */
+.dates-offer{display:inline-block;margin:0 0 26px;padding:11px 18px;border-radius:999px;background:#0B2643;color:rgba(244,236,220,.82);font-size:13.5px;line-height:1.35}
+.dates-offer b{color:#F4ECDC;font-weight:700}
+.logi-offer{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:rgba(244,236,220,.1);border:1px solid rgba(244,236,220,.28);color:rgba(244,236,220,.85);font-size:13px;line-height:1.35}
+.logi-offer b{color:#F4ECDC;font-weight:700}
+.hero-offer{display:inline-block;margin:0 0 14px;padding:8px 14px;border-radius:999px;background:#0B2643;color:rgba(244,236,220,.85);font-size:12.5px;line-height:1.3;letter-spacing:.01em}
+.hero-offer b{color:#F4ECDC;font-weight:700}
+/* city pills: one look on all three pages, with the city name readable */
+html[data-pal="logo1"] .hero-cities .city-pill{background:#0B2643!important;border:1px solid #0B2643!important;color:#F4ECDC!important;font-size:14px;font-weight:700;padding:10px 12px 10px 18px;gap:8px}
+html[data-pal="logo1"] .hero-cities .city-pill span{color:#7FD6A1!important;font-size:9px}
+html[data-pal="logo1"] .hero-cities .city-pill em{background:rgba(244,236,220,.16)!important;color:#F4ECDC!important;font-family:inherit;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.01em;margin-left:4px;padding:4px 10px;border-radius:999px}
+@media (max-width:640px){html[data-pal="logo1"] .hero-cities .city-pill{flex:1 1 100%}html[data-pal="logo1"] .hero-cities .city-pill em{margin-left:auto}}
+/* price block: the same stacked layout on Composite Veneers as on the other two */
+html[data-pal="logo1"] .logi-price{flex-wrap:wrap;gap:4px 16px;border-top:0;padding-top:6px;margin-top:10px}
+html[data-pal="logo1"] .logi-price .logi-price{margin:0;padding:0;border:0}
+/* dates: the list takes the full width again, the waitlist card sits under it (it sat beside the heading while there were no dates) */
+html[data-pal="logo1"] .dates .container{display:block}
+html[data-pal="logo1"] .dates .container > .wl-band{margin:38px 0 0;max-width:1080px}
+html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
+</style>
 </head>
 <body>
+
+<!-- 2027 launch bar -->
+<a class="launch-bar" href="2027.html">
+  <i aria-hidden="true"></i>
+  <strong>The 2027 calendar is live.</strong>
+  <span data-offer>15% off eligible masterclasses until 31 December.</span>
+  <em>Explore the 2027 calendar →</em>
+</a>
 
 <nav>
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <span class="brand-mark">E</span>
+      <img decoding="async" class="brand-mark" src="assets/eda-logo-mark-square.jpg" alt="EDA">
       Exceptional Dental Academy
     </a>
     <div class="nav-links">
@@ -1357,30 +1461,35 @@ document.addEventListener('DOMContentLoaded',function(){
         <h1 class="hero-h">Composite veneers, <em>made predictable.</em></h1>
         <p class="hero-sub">Freehand layering, morphology, finishing and polishing, distilled into a repeatable system you can run on the cases walking through your door on Monday. Two days, fully hands-on, taught by clinicians who place these every week.</p>
         <div class="hero-ctas">
-          <a href="#dates" class="btn-gold">Join the 2027 waitlist <span>→</span></a>
+          <a href="#dates" class="btn-gold">See dates &amp; book <span>→</span></a>
           <a href="#syllabus" class="btn-ghost">View the syllabus</a>
         </div>
-        <div class="hero-price-note"><strong>From $2,800</strong> · 2 days · small cohort · 16 hours CPD</div>
+        <div class="hero-price-note"><strong>$2,727.27 + GST</strong> · 2 days · small cohort · 16 hours CPD</div>
       </div>
 
       <!-- MOF: returning / aware traffic, assume they know EDA, push to commit -->
       <div class="aud aud-mof">
         <div class="eyebrow">You know EDA · here's your next cohort</div>
         <h1 class="hero-h">Small cohorts. <em>The early dates fill first.</em></h1>
-        <p class="hero-sub">You've seen the work. CVM is the full freehand composite system, monoshade to layered, taught by clinicians who place these every week. Sydney and Melbourne in 2026, capped tight, and <strong style="color:var(--cream);font-weight:700">full refund up to 30 days out</strong>, so you can book now and decide later.</p>
+        <p class="hero-sub">You've seen the work. CVM is the full freehand composite system, monoshade to layered, taught by clinicians who place these every week. Five cities in 2027, capped tight, and <strong style="color:var(--cream);font-weight:700">full refund up to 30 days out</strong>, so you can book now and decide later.</p>
         <div class="hero-ctas">
           <a href="#dates" class="btn-gold">Secure your seat <span>→</span></a>
           <a href="#results" class="btn-ghost">See graduate results</a>
         </div>
         <div class="hero-urgency">
           <span class="hero-urgency-dot"></span>
-          Both 2026 cohorts have run. 2027 dates open to the waitlist first.
+          2027 booking is open. The earlier dates fill first.
         </div>
       </div>
 
       <div class="hero-cities">
-        <div class="hero-cities-label">2027 cohorts &middot; join the waitlist for first access</div>
-        <a href="#dates" class="city-pill"><span>●</span> 2027 dates <em>Waitlist open</em></a>
+        <div class="hero-offer" data-offer><b>15% off</b> until 31 December 2026</div>
+        <div class="hero-cities-label">2027 cohorts &middot; tap a city to book</div>
+        <a href="#dates" class="city-pill"><span>●</span> Melbourne <em>15 May</em></a>
+        <a href="#dates" class="city-pill"><span>●</span> Perth <em>19 Jun</em></a>
+        <a href="#dates" class="city-pill"><span>●</span> Brisbane <em>24 Jul</em></a>
+        <a href="#dates" class="city-pill"><span>●</span> Sydney <em>28 Aug</em></a>
+        <a href="#dates" class="city-pill"><span>●</span> Adelaide <em>27 Nov</em></a>
       </div>
     </div>
 
@@ -1407,22 +1516,6 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 
 
-<!-- 2027 WAITLIST, COMPACT -->
-<section class="wlt" aria-label="Join the 2027 waitlist">
-  <div class="wlt-in">
-    <div class="wlt-copy">
-      <div class="wlt-eyebrow">2027 dates</div>
-      <strong>New dates go to the waitlist first.</strong>
-      <span>No spam, unsubscribe any time.</span>
-    </div>
-    <form class="wlt-form" id="wltForm" novalidate>
-      <input type="text"  id="wltName"  placeholder="First name" autocomplete="given-name" aria-label="First name">
-      <input type="email" id="wltEmail" placeholder="Email address" autocomplete="email" aria-label="Email address" required>
-      <button type="submit" id="wltBtn">Join the waitlist</button>
-      <div class="wlt-msg" id="wltMsg" role="status"></div>
-    </form>
-  </div>
-</section>
 <script>
 (function(){
   var KID='RqySRe', LIST='XgEAAe';
@@ -1563,13 +1656,33 @@ document.addEventListener('DOMContentLoaded',function(){
         <h2 class="section-h">You'll layer veneers <em>by hand.</em> Not watch someone else do it.</h2>
       </div>
     </div>
-    <div class="handson-grid handson-grid-noimg">
+    <style>
+.handson-grid-tech{grid-template-columns:1.05fr 1fr;align-items:start}
+.tech-fig{margin:0}
+.tech-fig img{width:100%;height:auto;border-radius:20px;display:block;background:#0B0B0B}
+.tech-fig figcaption{font-size:12.5px;color:var(--ink-soft);font-weight:600;letter-spacing:.01em;margin-top:10px;line-height:1.45}
+.tech-feature{position:sticky;top:96px}
+.tech-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;padding-top:44px;border-top:1px solid var(--rule-dark)}
+.tech-strip-head{grid-column:1/-1;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--navy);margin-bottom:4px}
+@media (max-width:980px){.tech-strip{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.handson-grid-tech{grid-template-columns:1fr}.tech-feature{position:static}}
+@media (max-width:480px){.tech-strip{gap:12px}.tech-fig figcaption{font-size:11.5px}}
+</style>
+<div class="handson-grid handson-grid-tech">
       <ul class="handson-steps">
         <li class="handson-step"><div class="handson-step-num">1</div><div><h4>Monochromatic veneers on typodont</h4><p>Build a palatal-incisal framework from a stent, then layer predictable single-shade maxillary veneers.</p></div></li>
         <li class="handson-step"><div class="handson-step-num">2</div><div><h4>Cut-back &amp; tinting</h4><p>Create the incisal halo, mamelons and translucency with white, violet and pink-opaque tints.</p></div></li>
         <li class="handson-step"><div class="handson-step-num">3</div><div><h4>Full polychromatic layering</h4><p>Bilaminar dentine-and-enamel layering for depth, value and natural optical integration.</p></div></li>
         <li class="handson-step"><div class="handson-step-num">4</div><div><h4>Morphology &amp; the EDA polish</h4><p>Define line angles and secondary anatomy, then finish to a durable high-gloss with the EDA polishing protocol.</p></div></li>
       </ul>
+      <figure class="tech-fig tech-feature"><img loading="lazy" decoding="async" src="assets/cvm/tech-typodont.jpg" alt="On typodont: depth cuts, matrix, palatal frame, cutback, mamelons and characterisation to the final build"><figcaption>On typodont: depth cuts, matrix, palatal frame, cutback, mamelons and characterisation to the final build</figcaption></figure>
+    </div>
+    <div class="tech-strip">
+      <div class="tech-strip-head">The technique, step by step</div>
+      <figure class="tech-fig"><img loading="lazy" decoding="async" src="assets/cvm/tech-layering.jpg" alt="Layering sequence on a single central, from full-contour mock-up to final enamel layer"><figcaption>Layering sequence on a single central, from full-contour mock-up to final enamel layer</figcaption></figure>
+      <figure class="tech-fig"><img loading="lazy" decoding="async" src="assets/cvm/tech-monoshade.jpg" alt="Monoshade veneers: initial presentation, mapping line angles, final result"><figcaption>Monoshade veneers: initial presentation, mapping line angles, final result</figcaption></figure>
+      <figure class="tech-fig"><img loading="lazy" decoding="async" src="assets/cvm/tech-case-1.jpg" alt="Clinical case: monoshade build-up, incisal cutback and tinting, enamel build, final polish"><figcaption>Clinical case: monoshade build-up, incisal cutback and tinting, enamel build, final polish</figcaption></figure>
+      <figure class="tech-fig"><img loading="lazy" decoding="async" src="assets/cvm/tech-case-2.jpg" alt="Clinical case: monoshade build-up, incisal cutback and tinting, final enamel layer and polish"><figcaption>Clinical case: monoshade build-up, incisal cutback and tinting, final enamel layer and polish</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1637,6 +1750,74 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- TESTIMONIALS -->
 
 
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <style>
+.cvm-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.cvm-review{background:var(--bone);border:1px solid var(--rule-dark);border-radius:20px;padding:28px 28px 26px;display:flex;flex-direction:column}
+.cvm-review .stars{font-size:11px;letter-spacing:5px;color:var(--navy);margin-bottom:16px}
+.cvm-review h4{font-family:var(--display);font-weight:500;font-size:25px;line-height:1.12;letter-spacing:-.012em;color:var(--ink);margin-bottom:12px}
+.cvm-review p{font-size:15.5px;line-height:1.62;color:var(--ink-soft);margin-bottom:22px}
+.testimonials .video-tile{background:#0B2643}
+.testimonials .video-tile img{color:transparent}
+.cvm-review-by{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.45}
+@media (max-width:980px){
+  .cvm-reviews{grid-template-columns:1fr;gap:14px;margin-top:28px}
+  .cvm-review{padding:24px 22px 22px}
+  /* the three videos sit in one swipe row instead of three tall tiles down the page */
+  .testimonials .testimonials-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+  .testimonials .testimonials-row::-webkit-scrollbar{display:none}
+  .testimonials .video-tile{flex:0 0 min(66%,300px);scroll-snap-align:start}
+}
+</style>
+    <div class="section-head-row">
+      <div>
+        <div class="section-eyebrow">In their own words</div>
+        <h2 class="section-h">Feedback you <em>can't manufacture.</em></h2>
+      </div>
+      <p class="section-lede">Hear directly from past attendees, what changed in their practice after the course.</p>
+    </div>
+    <div class="testimonials-row">
+      <div class="video-tile" role="button" tabindex="0" data-stream="215e2d2e6b90c53df49b306925745c97" data-stream-name="Dr Molly Robinson, Composite Veneer Masterclass">
+        <img loading="lazy" decoding="async" src="https://customer-l4rp2g0v9kp33iv3.cloudflarestream.com/215e2d2e6b90c53df49b306925745c97/thumbnails/thumbnail.jpg?height=640" alt="Dr Molly Robinson testimonial video" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;">
+        <div class="video-tile-overlay"></div>
+        <span class="video-tile-label">Watch</span>
+        <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="video-tile-info">
+          <div class="video-tile-name">Dr Molly Robinson</div>
+          <div class="video-tile-role">Composite Veneer Masterclass</div>
+        </div>
+      </div>
+      <div class="video-tile" role="button" tabindex="0" data-stream="9bbed4c49888a4a3c0ee34c790df041b" data-stream-name="Dr Lewis Daly, Composite Veneer Masterclass">
+        <img loading="lazy" decoding="async" src="https://customer-l4rp2g0v9kp33iv3.cloudflarestream.com/9bbed4c49888a4a3c0ee34c790df041b/thumbnails/thumbnail.jpg?height=640" alt="Dr Lewis Daly testimonial video" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;">
+        <div class="video-tile-overlay"></div>
+        <span class="video-tile-label">Watch</span>
+        <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="video-tile-info">
+          <div class="video-tile-name">Dr Lewis Daly</div>
+          <div class="video-tile-role">Composite Veneer Masterclass · Sunshine Coast</div>
+        </div>
+      </div>
+      <div class="video-tile" role="button" tabindex="0" data-stream="10584c54836052be3bb2cd0edea8630d" data-stream-name="Dr Ram Nathwani, Composite Veneer Masterclass">
+        <img loading="lazy" decoding="async" src="https://customer-l4rp2g0v9kp33iv3.cloudflarestream.com/10584c54836052be3bb2cd0edea8630d/thumbnails/thumbnail.jpg?height=640" alt="Dr Ram Nathwani testimonial video" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;">
+        <div class="video-tile-overlay"></div>
+        <span class="video-tile-label">Watch</span>
+        <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="video-tile-info">
+          <div class="video-tile-name">Dr Ram Nathwani</div>
+          <div class="video-tile-role">Composite Veneer Masterclass</div>
+        </div>
+      </div>
+    </div>
+    <div class="cvm-reviews">
+      <div class="cvm-review"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><h4>The confidence to start</h4><p>"It was the confidence thing for me. Having someone check your work and show you refinements you wouldn't spot yourself was really good."</p><div class="cvm-review-by">Dr Molly Robinson &middot; CVM graduate, 1 year in private practice</div></div>
+      <div class="cvm-review"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><h4>Not out of my depth anymore</h4><p>"When a patient comes in asking for veneers, I'm not out of my depth anymore. I'm confident in what I can offer and giving them the best result possible."</p><div class="cvm-review-by">Dr Lewis Daly &middot; CVM graduate, Sunshine Coast</div></div>
+      <div class="cvm-review"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><h4>Straight into cases the next week</h4><p>"I wanted to refine my finishing and line angles, and they spent a lot of time on exactly that. I've got two composite veneer cases lined up this week already."</p><div class="cvm-review-by">Dr Ram Nathwani &middot; CVM graduate, 15 years in practice</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- INCLUDED / LOGISTICS -->
 <section class="included">
   <div class="container">
@@ -1659,13 +1840,15 @@ document.addEventListener('DOMContentLoaded',function(){
         <h3>Course details</h3>
         <div class="logi-row"><span class="logi-label">Format</span><span class="logi-val">2 days · <em>fully hands-on</em></span></div>
         <div class="logi-row"><span class="logi-label">Schedule</span><span class="logi-val">Sat to Sun · 9:00am to 5:00pm</span></div>
+        <div class="logi-row"><span class="logi-label">2027 dates</span><span class="logi-val">15-16 May &middot; Melbourne<br>19-20 Jun &middot; Perth<br>24-25 Jul &middot; Brisbane<br>28-29 Aug &middot; Sydney<br>27-28 Nov &middot; Adelaide</span></div>
         <div class="logi-row"><span class="logi-label">Cohort size</span><span class="logi-val">Small group</span></div>
         <div class="logi-row"><span class="logi-label">Technique span</span><span class="logi-val">Monoshade → layered</span></div>
         <div class="logi-row"><span class="logi-label">CPD</span><span class="logi-val">16 hours · certificate</span></div>
         <div class="logi-price">
-          <div><div class="logi-price"><span class="amt">From $2,800</span></div></div>
-          <span class="per">per attendee · incl. materials</span>
+          <div><div class="logi-price"><span class="amt">$2,727.27</span></div></div>
+          <span class="per">+ GST · per attendee · incl. materials</span>
         </div>
+        <div class="logi-offer" data-offer><b>15% off</b> until 31 December 2026</div>
         <a href="#dates" class="btn-gold">Choose your city <span>→</span></a>
       </div>
     </div>
@@ -1675,35 +1858,67 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- DATES / BOOK -->
 <section class="dates" id="dates">
   <div class="container">
-    <div class="section-eyebrow">Next cohort &middot; 2027</div>
-    <h2 class="section-h">2027 dates are being set. <em>Get first access.</em></h2>
-    <p class="section-lede">Both 2026 Composite Veneer Masterclass cohorts have now run. Cohorts are kept small and the earlier dates fill first, so the waitlist is where new dates are released before anywhere else.</p>
-
+    <div class="section-eyebrow">Upcoming cohorts &middot; 2027</div>
+    <h2 class="section-h">Pick your city. <em>Lock in your seat.</em></h2>
+    <p class="section-lede">CVM runs in Melbourne, Perth, Brisbane, Sydney and Adelaide across 2027. Cohorts are kept small and the earlier dates fill first, booking goes through Humanitix.</p>
+    <p class="dates-offer" data-offer><b>15% off until 31 December.</b> Offer ends 31 December 2026.</p>
+    <div class="dates-list">
+      <div class="date-row">
+        <div class="date-city">Melbourne</div>
+        <div class="date-when"><strong>Sat 15 &amp; Sun 16 May 2027</strong> &middot; 9:00am to 5:00pm &middot; 2 days</div>
+        <span class="date-status status-open">Booking open</span>
+        <a href="https://events.humanitix.com/composite-veneer-melbourne-may-2027/tickets?widget=popup" class="date-book">Book now</a>
+      </div>
+      <div class="date-row">
+        <div class="date-city">Perth</div>
+        <div class="date-when"><strong>Sat 19 &amp; Sun 20 June 2027</strong> &middot; 9:00am to 5:00pm &middot; 2 days</div>
+        <span class="date-status status-open">Booking open</span>
+        <a href="https://events.humanitix.com/composite-veneer-perth-june-2027/tickets?widget=popup" class="date-book">Book now</a>
+      </div>
+      <div class="date-row">
+        <div class="date-city">Brisbane</div>
+        <div class="date-when"><strong>Sat 24 &amp; Sun 25 July 2027</strong> &middot; 9:00am to 5:00pm &middot; 2 days</div>
+        <span class="date-status status-open">Booking open</span>
+        <a href="https://events.humanitix.com/composite-veneer-brisbane-july-2027/tickets?widget=popup" class="date-book">Book now</a>
+      </div>
+      <div class="date-row">
+        <div class="date-city">Sydney</div>
+        <div class="date-when"><strong>Sat 28 &amp; Sun 29 August 2027</strong> &middot; 9:00am to 5:00pm &middot; 2 days</div>
+        <span class="date-status status-open">Booking open</span>
+        <a href="https://events.humanitix.com/composite-veneer-sydney-august-2027/tickets?widget=popup" class="date-book">Book now</a>
+      </div>
+      <div class="date-row">
+        <div class="date-city">Adelaide</div>
+        <div class="date-when"><strong>Sat 27 &amp; Sun 28 November 2027</strong> &middot; 9:00am to 5:00pm &middot; 2 days</div>
+        <span class="date-status status-open">Booking open</span>
+        <a href="https://events.humanitix.com/composite-veneer-adelaide-november-2027/tickets?widget=popup" class="date-book">Book now</a>
+      </div>
+    </div>
     <div class="wl-band">
       <style>
         .wl-band{margin:34px auto 0;max-width:680px}
-        .wl-card{background:#0B2345;border:1px solid rgba(212,174,92,.35);border-radius:14px;padding:30px 28px;text-align:center;color:#f4ecdc;box-shadow:0 20px 50px rgba(11,35,69,.18)}
-        .wl-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d4ae5c;margin-bottom:10px}
+        .wl-card{background:var(--navy);border:1px solid rgba(212,174,92,.35);border-radius:14px;padding:30px 28px;text-align:center;color:#f4ecdc;box-shadow:0 20px 50px rgba(var(--navy-rgb),.18)}
+        .wl-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
         .wl-card h3{font-weight:800;font-size:clamp(1.3rem,3.2vw,1.7rem);letter-spacing:-0.01em;line-height:1.15;color:#fff;margin:0}
-        .wl-card p{font-size:14.5px;color:rgba(244,236,220,.75);margin:10px auto 20px;max-width:460px}
+        .wl-card p{font-size:14.5px;color:rgba(var(--on-rgb),.75);margin:10px auto 20px;max-width:460px}
         .wl-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:520px;margin:0 auto}
         .wl-form input{flex:1 1 180px;min-width:0;padding:13px 14px;border:1px solid rgba(255,255,255,.18);border-radius:6px;font-family:inherit;font-size:15.5px;color:#fff;background:rgba(255,255,255,.06)}
-        .wl-form input::placeholder{color:rgba(244,236,220,.55)}
-        .wl-form input:focus{outline:2px solid #d4ae5c;background:rgba(255,255,255,.1)}
-        .wl-form button{flex:0 0 auto;background:#d4ae5c;color:#0B2345;font-family:inherit;font-weight:800;font-size:15.5px;padding:13px 24px;border:none;border-radius:6px;cursor:pointer;transition:background .15s,transform .15s}
-        .wl-form button:hover{background:#c39a44;transform:translateY(-1px)}
+        .wl-form input::placeholder{color:rgba(var(--on-rgb),.55)}
+        .wl-form input:focus{outline:2px solid var(--gold);background:rgba(255,255,255,.1)}
+        .wl-form button{flex:0 0 auto;background:var(--gold);color:var(--navy);font-family:inherit;font-weight:800;font-size:15.5px;padding:13px 24px;border:none;border-radius:6px;cursor:pointer;transition:background .15s,transform .15s}
+        .wl-form button:hover{background:var(--gold);transform:translateY(-1px)}
         .wl-form button:disabled{opacity:.6;cursor:default;transform:none}
         .wl-msg{font-size:14px;margin-top:16px;font-weight:600;display:none}
         .wl-msg.show{display:block}
         .wl-msg.ok{color:#9be15d}
         .wl-msg.err{color:#f3b0b0}
-        .wl-note{font-size:11.5px;color:rgba(244,236,220,.5);margin-top:12px;letter-spacing:.02em}
+        .wl-note{font-size:11.5px;color:rgba(var(--on-rgb),.5);margin-top:12px;letter-spacing:.02em}
         @media(max-width:480px){.wl-form button{flex:1 1 100%}}
       </style>
       <div class="wl-card">
         <div class="wl-eyebrow">2027 dates</div>
-        <h3>Be first in line for the next cohort.</h3>
-        <p>We will email you as soon as 2027 Composite Veneer Masterclass dates open. No spam, unsubscribe any time.</p>
+        <h3>More dates are coming. Join the waitlist.</h3>
+        <p>Be first to hear when new Composite Veneer Masterclass cohorts open. No spam, unsubscribe any time.</p>
         <form class="wl-form" id="wlForm" novalidate>
           <input type="text" id="wlName" placeholder="First name" autocomplete="given-name" aria-label="First name">
           <input type="email" id="wlEmail" placeholder="Email address" autocomplete="email" aria-label="Email address" required>
@@ -1748,7 +1963,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="faq-item"><div class="faq-q">How hands-on is it, really?</div><div class="faq-a">Genuinely hands-on. You'll layer monochromatic veneers, practise cut-back and tinting, build full polychromatic layers, and finish with the EDA polishing protocol, all on typodonts with individual faculty feedback. You leave with skills your hands already know.</div></div>
       <div class="faq-item"><div class="faq-q">What's the cohort size?</div><div class="faq-a">Kept small, with multiple educators on the floor. That ratio is the point, you get direct feedback from clinicians who place these cases every week.</div></div>
       <div class="faq-item"><div class="faq-q">Is there CPD credit?</div><div class="faq-a">Yes. The course provides 16 hours of CPD. You'll receive a certificate of attendance detailing the CPD hours and learning outcomes.</div></div>
-      <div class="faq-item"><div class="faq-q">How do I pay, and what's the refund policy?</div><div class="faq-a">Booking and payment go through Eventbrite. Cancellation policy: more than 30 days before the course date, a full refund, or transfer your place to a future cohort or another dentist. Within 30 days of the course, no refund or transfer is available. This reflects the limited number of places and the resources required to deliver a high quality hands on experience.</div></div>
+      <div class="faq-item"><div class="faq-q">How do I pay, and what's the refund policy?</div><div class="faq-a">Booking and payment go through Humanitix. Cancellation policy: more than 30 days before the course date, a full refund, or transfer your place to a future cohort or another dentist. Within 30 days of the course, no refund or transfer is available. This reflects the limited number of places and the resources required to deliver a high quality hands on experience.</div></div>
       <div class="faq-item"><div class="faq-q">Is there support after the course?</div><div class="faq-a">Yes. Every graduate gets ongoing faculty support for cases you're planning. The course is the start, not the end.</div></div>
     </div>
   </div>
@@ -1761,10 +1976,10 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
   <div class="final-cta-inner">
     <div class="section-eyebrow" style="justify-content:center;color:var(--gold)">Your next cohort</div>
-    <h2>Stop guessing on composite. <em>Get the 2027 dates first.</em></h2>
-    <p>Small cohorts, and the earlier dates fill first. The waitlist hears about 2027 before anyone else.</p>
+    <h2>Stop guessing on composite. <em>Book a seat.</em></h2>
+    <p>Five cities, small cohorts, and the earlier dates fill first. Pick your city and lock it in.</p>
     <div class="final-cta-ctas">
-      <a href="#dates" class="btn-gold">Join the 2027 waitlist <span>→</span></a>
+      <a href="#dates" class="btn-gold">See dates &amp; book <span>→</span></a>
       <a href="index.html#courses" class="btn-ghost">Compare masterclasses</a>
     </div>
   </div>
@@ -1774,7 +1989,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <footer>
   <div class="footer-inner">
     <div>
-      <div class="footer-brand"><span class="brand-mark">E</span>Exceptional Dental Academy</div>
+      <div class="footer-brand"><img decoding="async" class="brand-mark" src="assets/eda-logo-mark-square.jpg" alt="EDA">Exceptional Dental Academy</div>
       <p class="footer-tagline">Hands-on clinical masterclasses for Australian dentists. Composite veneers, porcelain veneers, full-mouth aesthetic rehabilitation, and more coming.</p>
     </div>
     <div class="footer-col">
@@ -1808,7 +2023,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="mobile-cta-bar">
   <div class="mcta-info">
     <span class="mcta-label">Next cohort</span>
-    <span class="mcta-text">CVM · <em>2027 waitlist</em></span>
+    <span class="mcta-text">CVM · <em>2027 dates</em></span>
   </div>
   <a href="#dates" class="mcta-button">Book</a>
 </div>
@@ -1837,9 +2052,14 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<script src="https://www.eventbrite.com/static/widgets/eb_widgets.js"></script>
-<script>(function(){var ev=[];var __inApp=/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent||"");if(__inApp){ev.forEach(function(e){var el=document.getElementById(e.id);if(el){el.setAttribute("target","_self");try{var u=new URL(el.href);u.searchParams.set("utm_source","meta");u.searchParams.set("utm_medium","paid_social");u.searchParams.set("utm_campaign","inapp_booking");el.href=u.toString();}catch(_){}}});return;}function go(){if(!window.EBWidgets){return setTimeout(go,200);}ev.forEach(function(e){var el=document.getElementById(e.id);if(el){el.addEventListener("click",function(c){c.preventDefault();});window.EBWidgets.createWidget({widgetType:"checkout",eventId:e.eid,modal:true,modalTriggerElementId:e.id});}});}go();})();</script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="eventbrite.com.au/e/"]');if(a&&window.fbq){fbq('track','InitiateCheckout');}},true);</script>
+<!-- Humanitix pop-up checkout. Each Book now button opens that city's event as an overlay.
+     The overlay will not load until the event is published on Humanitix. -->
+<script src="https://events.humanitix.com/scripts/widgets/popup.js" type="module"></script>
+<!-- Humanitix Echo, for purchase attribution on this page.
+     BEFORE LAUNCH: switch ON "Disable analytics integrations" on the Humanitix
+     widget, or purchases are counted twice. -->
+<script src="https://static.humanitix.com/ticketing/echo.js" async></script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="events.humanitix.com/"]');if(a&&window.fbq){fbq('track','InitiateCheckout');}},true);</script>
 
 <script>
 (function(){
@@ -1879,6 +2099,31 @@ document.addEventListener('DOMContentLoaded',function(){
     if(window.innerWidth > 860 && nav.classList.contains('nav-open')) setOpen(false);
   });
 })();
+</script>
+<!-- Video lightbox -->
+<div id="video-lightbox" class="video-lightbox" aria-hidden="true">
+  <div class="video-lightbox-inner">
+    <button class="video-lightbox-close" aria-label="Close video">&times;</button>
+    <div class="video-lightbox-frame"></div>
+    <div class="video-lightbox-cap"></div>
+  </div>
+</div>
+<style>
+.video-tile{cursor:pointer;}
+.video-lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(var(--deep-rgb),0.92);padding:24px;}
+.video-lightbox.open{display:flex;}
+.video-lightbox-inner{position:relative;width:100%;max-width:900px;}
+.video-lightbox-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.5);}
+.video-lightbox-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.video-lightbox-close{position:absolute;top:-44px;right:0;background:none;border:none;color:#f4ecdc;font-size:34px;line-height:1;cursor:pointer;padding:4px 10px;}
+.video-lightbox-cap{margin-top:14px;text-align:center;color:rgba(var(--on-rgb),0.8);font-size:13px;letter-spacing:0.02em;}
+</style>
+<script>
+(function(){var S="customer-l4rp2g0v9kp33iv3.cloudflarestream.com";var box=document.getElementById("video-lightbox");var frame=box.querySelector(".video-lightbox-frame");var cap=box.querySelector(".video-lightbox-cap");var c=box.querySelector(".video-lightbox-close");
+function open(id,n){frame.innerHTML='<iframe src="https://'+S+'/'+id+'/iframe?autoplay=true" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen="true"></iframe>';cap.textContent=n||"";box.classList.add("open");box.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+function close(){frame.innerHTML="";box.classList.remove("open");box.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.querySelectorAll(".video-tile[data-stream]").forEach(function(t){function go(){open(t.getAttribute("data-stream"),t.getAttribute("data-stream-name"));}t.addEventListener("click",go);t.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
+c.addEventListener("click",close);box.addEventListener("click",function(e){if(e.target===box)close();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open"))close();});})();
 </script>
 </body>
 </html>

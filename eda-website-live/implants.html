@@ -1272,8 +1272,27 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 @media (min-width:861px){ .nav-burger{display:none} }
 </style>
+<!-- 2027 launch offer: wording marked data-offer takes itself down when the offer ends -->
+<script>try{if(Date.now()>=Date.parse('2027-01-01T00:00:00+11:00'))document.documentElement.className+=' offer-over';}catch(e){}</script>
+<style>[data-after-offer]{display:none!important}.offer-over [data-offer]{display:none!important}.offer-over span[data-after-offer],.offer-over em[data-after-offer]{display:inline!important}.offer-over p[data-after-offer],.offer-over div[data-after-offer]{display:block!important}</style>
+<style>/* 2027 launch bar */
+.launch-bar{display:flex;align-items:center;justify-content:center;gap:6px 10px;flex-wrap:wrap;background:#06172B;color:rgba(244,236,220,.78);text-decoration:none;padding:10px 20px;font:500 12.5px/1.35 Inter,system-ui,sans-serif;letter-spacing:.02em;text-align:center;transition:background .2s}
+.launch-bar:hover{background:#0B2643}
+.launch-bar strong{color:#F4ECDC;font-weight:700}
+.launch-bar em{font-style:normal;font-weight:700;color:#F4ECDC;border-bottom:1px solid rgba(244,236,220,.35);padding-bottom:1px;white-space:nowrap}
+.launch-bar i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#7FD6A1;box-shadow:0 0 0 4px rgba(127,214,161,.16)}
+@media (max-width:640px){.launch-bar{padding:9px 14px;font-size:12px}}
+</style>
 </head>
 <body>
+
+<!-- 2027 launch bar -->
+<a class="launch-bar" href="2027.html">
+  <i aria-hidden="true"></i>
+  <strong>The 2027 calendar is live.</strong>
+  <span data-offer>15% off eligible masterclasses until 31 December.</span>
+  <em>Explore the 2027 calendar →</em>
+</a>
 
 <nav>
   <div class="nav-inner">

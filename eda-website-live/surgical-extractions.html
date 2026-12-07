@@ -1606,8 +1606,47 @@ html[data-pal="logo1"] .handson .included-grid > div:last-child > div{border-rad
 /* sponsor logo is a white-backed file: let the page colour show through it */
 html[data-pal="logo1"] .included + section img, html[data-pal="logo1"] .pv-work + .included + section img{mix-blend-mode:multiply;max-width:190px !important}
 </style>
+<!-- 2027 launch offer: wording marked data-offer takes itself down when the offer ends -->
+<script>try{if(Date.now()>=Date.parse('2027-01-01T00:00:00+11:00'))document.documentElement.className+=' offer-over';}catch(e){}</script>
+<style>[data-after-offer]{display:none!important}.offer-over [data-offer]{display:none!important}.offer-over span[data-after-offer],.offer-over em[data-after-offer]{display:inline!important}.offer-over p[data-after-offer],.offer-over div[data-after-offer]{display:block!important}</style>
+<style>/* 2027 launch bar */
+.launch-bar{display:flex;align-items:center;justify-content:center;gap:6px 10px;flex-wrap:wrap;background:#06172B;color:rgba(244,236,220,.78);text-decoration:none;padding:10px 20px;font:500 12.5px/1.35 Inter,system-ui,sans-serif;letter-spacing:.02em;text-align:center;transition:background .2s}
+.launch-bar:hover{background:#0B2643}
+.launch-bar strong{color:#F4ECDC;font-weight:700}
+.launch-bar em{font-style:normal;font-weight:700;color:#F4ECDC;border-bottom:1px solid rgba(244,236,220,.35);padding-bottom:1px;white-space:nowrap}
+.launch-bar i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#7FD6A1;box-shadow:0 0 0 4px rgba(127,214,161,.16)}
+@media (max-width:640px){.launch-bar{padding:9px 14px;font-size:12px}}
+</style>
+<style>/* 2027 calendar launch */
+.dates-offer{display:inline-block;margin:0 0 26px;padding:11px 18px;border-radius:999px;background:#0B2643;color:rgba(244,236,220,.82);font-size:13.5px;line-height:1.35}
+.dates-offer b{color:#F4ECDC;font-weight:700}
+.logi-offer{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:rgba(244,236,220,.1);border:1px solid rgba(244,236,220,.28);color:rgba(244,236,220,.85);font-size:13px;line-height:1.35}
+.logi-offer b{color:#F4ECDC;font-weight:700}
+.hero-offer{display:inline-block;margin:0 0 14px;padding:8px 14px;border-radius:999px;background:#0B2643;color:rgba(244,236,220,.85);font-size:12.5px;line-height:1.3;letter-spacing:.01em}
+.hero-offer b{color:#F4ECDC;font-weight:700}
+/* city pills: one look on all three pages, with the city name readable */
+html[data-pal="logo1"] .hero-cities .city-pill{background:#0B2643!important;border:1px solid #0B2643!important;color:#F4ECDC!important;font-size:14px;font-weight:700;padding:10px 12px 10px 18px;gap:8px}
+html[data-pal="logo1"] .hero-cities .city-pill span{color:#7FD6A1!important;font-size:9px}
+html[data-pal="logo1"] .hero-cities .city-pill em{background:rgba(244,236,220,.16)!important;color:#F4ECDC!important;font-family:inherit;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.01em;margin-left:4px;padding:4px 10px;border-radius:999px}
+@media (max-width:640px){html[data-pal="logo1"] .hero-cities .city-pill{flex:1 1 100%}html[data-pal="logo1"] .hero-cities .city-pill em{margin-left:auto}}
+/* price block: the same stacked layout on Composite Veneers as on the other two */
+html[data-pal="logo1"] .logi-price{flex-wrap:wrap;gap:4px 16px;border-top:0;padding-top:6px;margin-top:10px}
+html[data-pal="logo1"] .logi-price .logi-price{margin:0;padding:0;border:0}
+/* dates: the list takes the full width again, the waitlist card sits under it (it sat beside the heading while there were no dates) */
+html[data-pal="logo1"] .dates .container{display:block}
+html[data-pal="logo1"] .dates .container > .wl-band{margin:38px 0 0;max-width:1080px}
+html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
+</style>
 </head>
 <body>
+
+<!-- 2027 launch bar -->
+<a class="launch-bar" href="2027.html">
+  <i aria-hidden="true"></i>
+  <strong>The 2027 calendar is live.</strong>
+  <span data-offer>15% off eligible masterclasses until 31 December.</span>
+  <em>Explore the 2027 calendar →</em>
+</a>
 
 <nav>
   <div class="nav-inner">
@@ -1871,6 +1910,7 @@ html[data-pal="logo1"] .included + section img, html[data-pal="logo1"] .pv-work 
     <div class="section-eyebrow">2027 cohorts</div>
     <h2 class="section-h">Three cohorts in 2027. <em>Choose yours.</em></h2>
     <p class="section-lede">Booking is open for Perth, Melbourne and Sydney. Choose your date to book.</p>
+    <p class="dates-offer" data-offer><b>15% off until 31 December.</b> Offer ends 31 December 2026.</p>
     <div class="dates-list">
       <div class="date-row">
         <div class="date-city">Perth</div>
