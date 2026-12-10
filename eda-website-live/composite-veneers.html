@@ -1417,16 +1417,54 @@ html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
 .course-card-foot .price{text-align:right}
 .reg-price .was{font-size:.5em;vertical-align:middle}
 </style>
+<style>
+html[data-pal="logo1"] .hero{padding:52px 0 76px}
+html[data-pal="logo1"] .hero-grid{padding-top:0}
+html[data-pal="logo1"] .hero-photo-wrap{padding:0}
+@media (max-width:860px){
+  html[data-pal="logo1"] .hero{padding:22px 0 46px}
+  html[data-pal="logo1"] .hero-sub{font-size:16px;line-height:1.58}
+  html[data-pal="logo1"] .hero-photo-wrap{min-height:0;padding:30px 0 0}
+}
+</style>
+<style>
+/* ad landing changes, Dec 2026: book from the first screen */
+div.launch-bar:hover{background:#06172B}
+.hero-proof{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:0 0 14px;font-size:13px;font-weight:600;color:#0B2643;line-height:1.35}
+.hero-proof .hp-stars{letter-spacing:2px;font-size:13px}
+.hero-proof .hp-sep{opacity:.35}
+.hero-book{margin:0 0 16px;max-width:540px}
+.hero-book-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0B2643;opacity:.72;margin-bottom:9px}
+.hb-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(11,38,67,.2);border-radius:14px;padding:9px 9px 9px 16px;margin-bottom:8px;text-decoration:none;color:#0B2643;transition:border-color .15s,transform .15s}
+.hb-row:hover{border-color:#0B2643;transform:translateY(-1px)}
+.hb-row[hidden]{display:none}
+.hb-city{flex:0 0 auto;min-width:88px;font-weight:700;font-size:15px;letter-spacing:-.005em}
+.hb-when{flex:1 1 auto;min-width:0;font-size:13.5px;color:#4A4640;line-height:1.3}
+.hb-go{flex:0 0 auto;background:#0B2643;color:#F4ECDC;font-size:12.5px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:10px 15px;white-space:nowrap}
+.hero-quote{margin:18px 0 0;max-width:540px;font-size:13.5px;line-height:1.5;color:#4A4640;font-style:italic}
+.hero-quote b{display:block;margin-top:4px;font-style:normal;font-weight:600;font-size:12px;letter-spacing:.02em;color:#0B2643}
+.mcta-set{display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:12px}
+.mcta-set[hidden]{display:none}
+@media (max-width:640px){
+  .hero-book{max-width:none}.hb-city{min-width:82px}.hero-proof .hp-sep{display:none}
+  /* on a phone the dates come straight after the headline, the description follows */
+  .hero-copy .aud.aud-tof,.hero-copy.hc-flat{display:flex;flex-direction:column;align-items:flex-start}
+  body.aud-mof .hero-copy .aud.aud-tof{display:none}
+  body.aud-mof .hero-copy .aud.aud-mof{display:flex;flex-direction:column;align-items:flex-start}
+  .hero-copy .hero-book{order:1;width:100%}
+  .hero-copy .hero-sub{order:2}
+  .hero-copy .hero-ctas{order:3}
+  .hero-copy .hero-price-note,.hero-copy .hero-urgency{order:4}
+}
+</style>
 </head>
 <body>
 
 <!-- 2027 launch bar -->
-<a class="launch-bar" href="2027.html">
+<div class="launch-bar" data-offer>
   <i aria-hidden="true"></i>
-  <strong>The 2027 calendar is live.</strong>
-  <span data-offer>15% off eligible masterclasses until 31 December.</span>
-  <em>Explore the 2027 calendar →</em>
-</a>
+  <strong>15% off this masterclass until 31 December 2026.</strong>
+</div>
 
 <nav>
   <div class="nav-inner">
@@ -1465,9 +1503,17 @@ html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
       <div class="aud aud-tof">
         <div class="eyebrow">Two-day hands-on masterclass · CVM</div>
         <h1 class="hero-h">Composite veneers, <em>made predictable.</em></h1>
+        <div class="hero-proof"><span class="hp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5 / 5 average across EDA cohorts</span><span class="hp-sep">&middot;</span><span>1,600+ dentists trained</span></div>
         <p class="hero-sub">Freehand layering, morphology, finishing and polishing, distilled into a repeatable system you can run on the cases walking through your door on Monday. Two days, fully hands-on, taught by clinicians who place these every week.</p>
+        <div class="hero-book">
+          <div class="hero-book-label">2027 dates &middot; <span data-offer>$2,318.18</span><span data-after-offer>$2,727.27</span> + GST</div>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-melbourne-may-2027/tickets?widget=popup" data-date="2027-05-16"><span class="hb-city">Melbourne</span><span class="hb-when">15-16 May 2027</span><span class="hb-go">Book &rarr;</span></a>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-perth-june-2027/tickets?widget=popup" data-date="2027-06-20"><span class="hb-city">Perth</span><span class="hb-when">19-20 June 2027</span><span class="hb-go">Book &rarr;</span></a>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-brisbane-july-2027/tickets?widget=popup" data-date="2027-07-25"><span class="hb-city">Brisbane</span><span class="hb-when">24-25 July 2027</span><span class="hb-go">Book &rarr;</span></a>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-sydney-august-2027/tickets?widget=popup" data-date="2027-08-29"><span class="hb-city">Sydney</span><span class="hb-when">28-29 August 2027</span><span class="hb-go">Book &rarr;</span></a>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-adelaide-november-2027/tickets?widget=popup" data-date="2027-11-28"><span class="hb-city">Adelaide</span><span class="hb-when">27-28 November 2027</span><span class="hb-go">Book &rarr;</span></a>
+        </div>
         <div class="hero-ctas">
-          <a href="#dates" class="btn-gold">See dates &amp; book <span>→</span></a>
           <a href="#syllabus" class="btn-ghost">View the syllabus</a>
         </div>
         <div class="hero-price-note"><strong><span data-offer><s class="was">$2,727.27</s>$2,318.18 + GST</span><span data-after-offer>$2,727.27 + GST</span></strong> · 2 days · small cohort · 16 hours CPD</div>
@@ -1477,9 +1523,17 @@ html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
       <div class="aud aud-mof">
         <div class="eyebrow">You know EDA · here's your next cohort</div>
         <h1 class="hero-h">Small cohorts. <em>The early dates fill first.</em></h1>
+        <div class="hero-proof"><span class="hp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5 / 5 average across EDA cohorts</span><span class="hp-sep">&middot;</span><span>1,600+ dentists trained</span></div>
         <p class="hero-sub">You've seen the work. CVM is the full freehand composite system, monoshade to layered, taught by clinicians who place these every week. Five cities in 2027, capped tight, and <strong style="color:var(--cream);font-weight:700">full refund up to 30 days out</strong>, so you can book now and decide later.</p>
+        <div class="hero-book">
+          <div class="hero-book-label">2027 dates &middot; <span data-offer>$2,318.18</span><span data-after-offer>$2,727.27</span> + GST</div>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-melbourne-may-2027/tickets?widget=popup" data-date="2027-05-16"><span class="hb-city">Melbourne</span><span class="hb-when">15-16 May 2027</span><span class="hb-go">Book &rarr;</span></a>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-perth-june-2027/tickets?widget=popup" data-date="2027-06-20"><span class="hb-city">Perth</span><span class="hb-when">19-20 June 2027</span><span class="hb-go">Book &rarr;</span></a>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-brisbane-july-2027/tickets?widget=popup" data-date="2027-07-25"><span class="hb-city">Brisbane</span><span class="hb-when">24-25 July 2027</span><span class="hb-go">Book &rarr;</span></a>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-sydney-august-2027/tickets?widget=popup" data-date="2027-08-29"><span class="hb-city">Sydney</span><span class="hb-when">28-29 August 2027</span><span class="hb-go">Book &rarr;</span></a>
+          <a class="hb-row" href="https://events.humanitix.com/composite-veneer-adelaide-november-2027/tickets?widget=popup" data-date="2027-11-28"><span class="hb-city">Adelaide</span><span class="hb-when">27-28 November 2027</span><span class="hb-go">Book &rarr;</span></a>
+        </div>
         <div class="hero-ctas">
-          <a href="#dates" class="btn-gold">Secure your seat <span>→</span></a>
           <a href="#results" class="btn-ghost">See graduate results</a>
         </div>
         <div class="hero-urgency">
@@ -1488,15 +1542,7 @@ html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
         </div>
       </div>
 
-      <div class="hero-cities">
-        <div class="hero-offer" data-offer><b>15% off</b> until 31 December 2026</div>
-        <div class="hero-cities-label">2027 cohorts &middot; tap a city to book</div>
-        <a href="#dates" class="city-pill"><span>●</span> Melbourne <em>15 May</em></a>
-        <a href="#dates" class="city-pill"><span>●</span> Perth <em>19 Jun</em></a>
-        <a href="#dates" class="city-pill"><span>●</span> Brisbane <em>24 Jul</em></a>
-        <a href="#dates" class="city-pill"><span>●</span> Sydney <em>28 Aug</em></a>
-        <a href="#dates" class="city-pill"><span>●</span> Adelaide <em>27 Nov</em></a>
-      </div>
+      <p class="hero-quote">&ldquo;When a patient comes in asking for veneers, I'm not out of my depth anymore.&rdquo;<b>Dr Lewis Daly · CVM graduate, Sunshine Coast</b></p>
     </div>
 
     <div class="hero-photo-wrap">
@@ -2025,12 +2071,60 @@ html[data-pal="logo1"] .dates .section-lede{margin-bottom:26px}
 
 <!-- MOBILE STICKY BAR -->
 <div class="mobile-cta-bar">
-  <div class="mcta-info">
-    <span class="mcta-label">Next cohort</span>
-    <span class="mcta-text">CVM · <em>2027 dates</em></span>
+  <div class="mcta-set" data-date="2027-05-16">
+    <div class="mcta-info">
+      <span class="mcta-label">Next cohort</span>
+      <span class="mcta-text">Melbourne 15-16 May &middot; <em><span data-offer>$2,318.18</span><span data-after-offer>$2,727.27</span> + GST</em></span>
+    </div>
+    <a href="https://events.humanitix.com/composite-veneer-melbourne-may-2027/tickets?widget=popup" class="mcta-button">Book</a>
   </div>
-  <a href="#dates" class="mcta-button">Book</a>
+  <div class="mcta-set" data-date="2027-06-20" hidden>
+    <div class="mcta-info">
+      <span class="mcta-label">Next cohort</span>
+      <span class="mcta-text">Perth 19-20 Jun &middot; <em><span data-offer>$2,318.18</span><span data-after-offer>$2,727.27</span> + GST</em></span>
+    </div>
+    <a href="https://events.humanitix.com/composite-veneer-perth-june-2027/tickets?widget=popup" class="mcta-button">Book</a>
+  </div>
+  <div class="mcta-set" data-date="2027-07-25" hidden>
+    <div class="mcta-info">
+      <span class="mcta-label">Next cohort</span>
+      <span class="mcta-text">Brisbane 24-25 Jul &middot; <em><span data-offer>$2,318.18</span><span data-after-offer>$2,727.27</span> + GST</em></span>
+    </div>
+    <a href="https://events.humanitix.com/composite-veneer-brisbane-july-2027/tickets?widget=popup" class="mcta-button">Book</a>
+  </div>
+  <div class="mcta-set" data-date="2027-08-29" hidden>
+    <div class="mcta-info">
+      <span class="mcta-label">Next cohort</span>
+      <span class="mcta-text">Sydney 28-29 Aug &middot; <em><span data-offer>$2,318.18</span><span data-after-offer>$2,727.27</span> + GST</em></span>
+    </div>
+    <a href="https://events.humanitix.com/composite-veneer-sydney-august-2027/tickets?widget=popup" class="mcta-button">Book</a>
+  </div>
+  <div class="mcta-set" data-date="2027-11-28" hidden>
+    <div class="mcta-info">
+      <span class="mcta-label">Next cohort</span>
+      <span class="mcta-text">Adelaide 27-28 Nov &middot; <em><span data-offer>$2,318.18</span><span data-after-offer>$2,727.27</span> + GST</em></span>
+    </div>
+    <a href="https://events.humanitix.com/composite-veneer-adelaide-november-2027/tickets?widget=popup" class="mcta-button">Book</a>
+  </div>
+  <div class="mcta-set mcta-fallback" hidden>
+    <div class="mcta-info">
+      <span class="mcta-label">Next cohort</span>
+      <span class="mcta-text">CVM · <em>2027 dates</em></span>
+    </div>
+    <a href="#dates" class="mcta-button">Book</a>
+  </div>
 </div>
+<script>
+/* Hide dates that have run, and keep the phone booking bar on the next cohort. */
+(function(){try{
+  var now=new Date(Date.now()+11*36e5).toISOString().slice(0,10);
+  [].forEach.call(document.querySelectorAll('.hb-row[data-date]'),function(a){if(a.getAttribute('data-date')<now)a.hidden=true;});
+  var shown=false;
+  [].forEach.call(document.querySelectorAll('.mcta-set[data-date]'),function(s){var ok=!shown&&s.getAttribute('data-date')>=now;s.hidden=!ok;if(ok)shown=true;});
+  var fb=document.querySelector('.mcta-fallback');if(fb)fb.hidden=shown;
+}catch(e){}})();
+</script>
+
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 /* Audience toggle, swaps hero framing for cold (TOF) vs returning (MOF)
