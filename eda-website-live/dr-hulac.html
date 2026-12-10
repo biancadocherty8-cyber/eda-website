@@ -41,6 +41,7 @@
      BEFORE LAUNCH: switch ON "Disable analytics integrations" on the Humanitix
      widget and regenerate the widget code, or purchases are counted twice. -->
 <script src="https://static.humanitix.com/ticketing/echo.js" async></script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="events.humanitix.com/"]');if(a&&window.fbq){fbq('track','InitiateCheckout');}},true);</script>
 
 <style>
 :root{

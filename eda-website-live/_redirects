@@ -4,4 +4,10 @@
 /theendoupdate  /the-endo-update  301
 /endo-update  /the-endo-update  301
 /aesthetic-rehabilitation  /full-mouth-rehabilitation  301
-/aar  /full-mouth-rehab  301
+/aar  /full-mouth-rehabilitation  301
+/full-mouth-rehab  /full-mouth-rehabilitation  302
+/epv  /porcelain-veneers  302
+/epv-perth  /porcelain-veneers  302
+/mse  /surgical-extractions  302
+/cvm  /composite-veneers  302
+/implant-roadmap  /implants  302
