@@ -848,8 +848,9 @@ footer .foot-col a:hover{color:var(--violet)}
 })();
 </script>
 
-<!-- Trackable links: a visitor who arrives with ?ref=code keeps that code for 30 days, and it is passed to the
-     Humanitix checkout as its affiliate code (c=code) so the sale shows against that link in Humanitix reports. -->
-<script>(function(){var K='edaRef',c=null,m=/[?&]ref=([a-z0-9-]{1,20})(?=&|#|$)/i.exec(location.search);try{if(m){c=m[1].toLowerCase();localStorage.setItem(K,c+'|'+Date.now())}else{var s=(localStorage.getItem(K)||'').split('|');if(/^[a-z0-9-]{1,20}$/.test(s[0])&&Date.now()-s[1]<2592e6)c=s[0]}}catch(e){if(m)c=m[1].toLowerCase()}if(!c)return;var a=document.querySelectorAll('a[href*="events.humanitix.com/"]');for(var i=0;i<a.length;i++){var h=a[i].getAttribute('href');if(!/[?&]c=/.test(h))a[i].setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'c='+c)}})();</script>
+<!-- Trackable links: a visitor who arrives with ?ref=code (or from a Klaviyo email, utm_source=klaviyo, counted as "edm")
+     keeps that code for 30 days, and it is passed to the Humanitix checkout as its affiliate code (c=code) so the sale
+     shows against that link in Humanitix reports. -->
+<script>(function(){var K='edaRef',q=location.search,c=null,m=/[?&]ref=([a-z0-9-]{1,20})(?=&|#|$)/i.exec(q);if(m)c=m[1].toLowerCase();else if(/[?&]utm_source=klaviyo(?=&|#|$)/i.test(q))c='edm';try{if(c){localStorage.setItem(K,c+'|'+Date.now())}else{var s=(localStorage.getItem(K)||'').split('|');if(/^[a-z0-9-]{1,20}$/.test(s[0])&&Date.now()-s[1]<2592e6)c=s[0]}}catch(e){}if(!c)return;var a=document.querySelectorAll('a[href*="events.humanitix.com/"]');for(var i=0;i<a.length;i++){var h=a[i].getAttribute('href');if(!/[?&]c=/.test(h))a[i].setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'c='+c)}})();</script>
 </body>
 </html>
