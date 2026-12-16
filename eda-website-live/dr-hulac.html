@@ -318,6 +318,18 @@ footer .foot-col a:hover{color:var(--ink)}
   .sticky .btn{min-height:50px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* ---------- payment plan panel ---------- */
+.pplan{margin-top:56px;border:1px solid var(--rule-strong);border-radius:22px;background:var(--card);padding:36px 36px 28px;display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:start}
+.pplan h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,36px);letter-spacing:-.01em;text-transform:none;line-height:1.1;color:var(--ink);margin-bottom:14px}
+.pplan p{font-size:15.5px;margin:0 0 10px}
+.pplan ul{list-style:none;margin:0;padding:0}
+.pplan li{position:relative;padding:11px 0 11px 34px;border-bottom:1px solid var(--rule);font-size:15px;color:var(--lede)}
+.pplan li:last-child{border-bottom:0}
+.pplan li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.pplan li::after{content:"";position:absolute;left:7px;top:18px;width:5px;height:8px;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pplan .pplan-fine{grid-column:1/-1;font-size:13px;line-height:1.55;color:var(--dim);margin:0;max-width:none}
+@media(max-width:940px){.pplan{grid-template-columns:1fr}}
+@media(max-width:720px){.pplan{margin-top:40px;padding:26px 22px 22px}}
 </style>
 <!-- 2027 launch offer: wording marked data-offer takes itself down when the offer ends -->
 <script>try{if(Date.now()>=Date.parse('2027-01-01T00:00:00+11:00'))document.documentElement.className+=' offer-over';}catch(e){}</script>
@@ -626,6 +638,24 @@ footer .foot-col a:hover{color:var(--ink)}
       <p class="reg-plan">Monthly payment plan available</p>
       <a class="btn btn-primary" href="https://events.humanitix.com/rehabilitation-residency-sandra-hulac-melbourne-2027/tickets?widget=popup">Secure your place</a>
       <p class="reg-fine">Full refund more than 30 days before the course. Questions? Email <a href="mailto:info@exceptionaldentalacademy.com">info@exceptionaldentalacademy.com</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pplan" id="payment-plan">
+      <div>
+        <div class="kicker">Payment plan</div>
+        <h3>Plan Your Education. Pay Monthly.</h3>
+        <p>Spread your registration across monthly payments.</p>
+        <p>Simply select the monthly payment option at checkout.</p>
+      </div>
+      <ul>
+        <li>20% deposit when you register</li>
+        <li>Automatic monthly instalments</li>
+        <li>Final payment due one month before the course</li>
+        <li>Option to pay off the balance early</li>
+        <li>$12 Humanitix payment plan fee, spread across instalments</li>
+      </ul>
+      <p class="pplan-fine">The amount due when you register and the date of each payment are shown at checkout before you confirm. The monthly option appears while the payments can be completed one month before the course. A payment plan cannot be combined with Humanitix refund protection, and the course cancellation policy applies to payment plan orders.</p>
     </div>
   </div>
 </section>
