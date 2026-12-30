@@ -2124,6 +2124,11 @@ html[data-corners="curved"] .cal-off{border-radius:999px}
 .course-card-foot .price{text-align:right}
 .reg-price .was{font-size:.5em;vertical-align:middle}
 </style>
+<style>/* live demand labels on the calendar */
+.cal-tag.cal-tag-hot{background:rgba(194,57,63,.11);color:#B0333A}
+.cal-tag.cal-tag-sold{background:rgba(74,70,64,.13);color:#4A4640}
+@media (max-width:760px){html:not(.offer-over) .cal-row .cal-tag-live.cal-tag-hot:has(+ .cal-off){display:inline-block}}
+</style>
 </head>
 <body>
 
@@ -2210,19 +2215,19 @@ html[data-corners="curved"] .cal-off{border-radius:999px}
     <ol class="cal-list" id="calList">
       <li class="cal-row" data-card="The Endo Update, Sydney" data-course="endo" data-city="Sydney" data-end="2027-02-28" data-short="27-28 Feb &middot; Sydney">
         <div class="cal-date"><b>27-28 Feb</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="the-endo-update.html">The Endo Update with Dr Omar Ikram</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, 16 CPD hours</span></small></div>
+        <div class="cal-course"><a href="the-endo-update.html">The Endo Update with Dr Omar Ikram</a><span class="cal-tag cal-tag-sold">Sold out</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, 16 CPD hours</span></small></div>
         <div class="cal-city">Sydney</div>
-        <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="the-endo-update.html" aria-label="Book The Endo Update with Dr Omar Ikram, Sydney, 27-28 February 2027"><span>Book now</span></a></div>
+        <div class="cal-cta"><a class="cal-btn" href="#waitlist" data-interest="The Endo Update, Sydney 27-28 Feb" aria-label="Join the waitlist for The Endo Update with Dr Omar Ikram"><span>Waitlist</span></a></div>
       </li>
       <li class="cal-row" data-course="epv" data-city="Sydney" data-end="2027-03-07" data-short="6-7 Mar &middot; Sydney">
         <div class="cal-date"><b>6-7 Mar</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="porcelain-veneers.html">Exceptional Porcelain Veneers</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-course"><a href="porcelain-veneers.html">Exceptional Porcelain Veneers</a><span class="cal-tag cal-tag-live cal-tag-hot">Selling fast</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
         <div class="cal-city">Sydney</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="porcelain-veneers.html" aria-label="Book Exceptional Porcelain Veneers, Sydney, 6-7 March 2027"><span>Book now</span></a></div>
       </li>
       <li class="cal-row" data-card="The Rehabilitation Intensive, Melbourne" data-course="hulac" data-city="Melbourne" data-end="2027-03-14" data-short="13-14 Mar &middot; Melbourne">
         <div class="cal-date"><b>13-14 Mar</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="dr-hulac.html">The Rehabilitation Intensive with Dr Sandra Hulac</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, 16 CPD hours</span></small></div>
+        <div class="cal-course"><a href="dr-hulac.html">The Rehabilitation Intensive with Dr Sandra Hulac</a><span class="cal-tag cal-tag-live cal-tag-hot">Selling fast</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, 16 CPD hours</span></small></div>
         <div class="cal-city">Melbourne</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="dr-hulac.html" aria-label="Book The Rehabilitation Intensive with Dr Sandra Hulac, Melbourne, 13-14 March 2027"><span>Book now</span></a></div>
       </li>
@@ -2240,7 +2245,7 @@ html[data-corners="curved"] .cal-off{border-radius:999px}
       </li>
       <li class="cal-row" data-course="mse" data-city="Melbourne" data-end="2027-05-02" data-short="1-2 May &middot; Melbourne">
         <div class="cal-date"><b>1-2 May</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-course"><a href="surgical-extractions.html">Mastering Surgical Extractions</a><span class="cal-tag cal-tag-live cal-tag-hot">Selling fast</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
         <div class="cal-city">Melbourne</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="surgical-extractions.html" aria-label="Book Mastering Surgical Extractions, Melbourne, 1-2 May 2027"><span>Book now</span></a></div>
       </li>
@@ -2258,7 +2263,7 @@ html[data-corners="curved"] .cal-off{border-radius:999px}
       </li>
       <li class="cal-row" data-course="aar" data-city="Melbourne" data-end="2027-07-04" data-short="3-4 Jul &middot; Melbourne">
         <div class="cal-date"><b>3-4 Jul</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="full-mouth-rehabilitation.html">Full Mouth Rehabilitation</a><span class="cal-tag cal-tag-live">Booking open</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
+        <div class="cal-course"><a href="full-mouth-rehabilitation.html">Full Mouth Rehabilitation</a><span class="cal-tag cal-tag-live cal-tag-hot">Selling fast</span><span class="cal-off" data-offer>15% off</span><small><span class="cal-m">Melbourne &middot; </span><span class="cal-nw">2 days, hands-on</span></small></div>
         <div class="cal-city">Melbourne</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="full-mouth-rehabilitation.html" aria-label="Book Full Mouth Rehabilitation, Melbourne, 3-4 July 2027"><span>Book now</span></a></div>
       </li>
@@ -2300,7 +2305,7 @@ html[data-corners="curved"] .cal-off{border-radius:999px}
       </li>
       <li class="cal-row" data-card="Anterior Composite Intensive, Sydney" data-course="sche" data-city="Sydney" data-end="2027-11-21" data-short="20-21 Nov &middot; Sydney">
         <div class="cal-date"><b>20-21 Nov</b><span>Sat to Sun</span></div>
-        <div class="cal-course"><a href="dr-sche.html">Anterior Composite Intensive with Dr Viktor Sche</a><span class="cal-tag cal-tag-live">Booking open</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, 26 CPD hours</span></small></div>
+        <div class="cal-course"><a href="dr-sche.html">Anterior Composite Intensive with Dr Viktor Sche</a><span class="cal-tag cal-tag-live cal-tag-hot">Selling fast</span><small><span class="cal-m">Sydney &middot; </span><span class="cal-nw">2 days, 26 CPD hours</span></small></div>
         <div class="cal-city">Sydney</div>
         <div class="cal-cta"><a class="cal-btn cal-btn-solid" href="dr-sche.html" aria-label="Book Anterior Composite Intensive with Dr Viktor Sche, Sydney, 20-21 November 2027"><span>Book now</span></a></div>
       </li>
@@ -2532,7 +2537,7 @@ html[data-corners="curved"] .cal-off{border-radius:999px}
 
       <a href="the-endo-update.html" class="course-card">
         <div class="course-card-img">
-          <span class="course-card-tag tag-new">New for 2027</span>
+          <span class="course-card-tag tag-new">Sold out</span>
           <img loading="lazy" decoding="async" src="assets/ikram/omar-headshot.jpg" alt="Dr Omar Ikram" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;">
         </div>
         <div class="course-card-body">
